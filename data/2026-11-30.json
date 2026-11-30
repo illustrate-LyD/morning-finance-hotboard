@@ -1,0 +1,498 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-11-30T09:40:00+08:00",
+  "columns": [
+    {
+      "id": "us_stocks",
+      "title": "美股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美股期货与亚太股市同步走高：标普500期货涨0.5%，纳指期货涨0.8%；日经225涨1.6%，韩国综指涨2.7%",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "CNA在北京时间09:00左右的稿件称，这是感恩节后第一个完整交易周的亚洲早盘定价。MSCI亚太除日本指数涨0.7%；欧洲斯托克50期货涨0.6%，德国DAX期货涨0.5%。美股现金市场要到北京时间22:30才开盘，周一也是11月最后一个交易日。"
+        },
+        {
+          "rank": 2,
+          "title": "上周五半日交易收高，但11月跌幅尚未收复：标普500涨1.60%报7297.49，纳指涨2.31%报24129.50，道指涨1.18%报50774.94",
+          "href": "https://www.investing.com/news/stock-market-news/us-stock-index-futures-rise-as-markets-look-to-bigger-rebound-in-tech-5054779",
+          "note": "全周标普涨5.6%、纳指涨约6.7%，为2025年4月以来最佳一周。但截至周五，标普11月仍跌3.7%，纳指跌5.1%，道指跌1.9%，标普和纳指都朝着连续第三个月收跌前进。财联社援引道琼斯数据称，标普仍较10月6日收盘纪录低6.7%，纳指低12.6%。"
+        },
+        {
+          "rank": 3,
+          "title": "芯片与AI股仍是反弹主线：上周五费城半导体指数涨4.69%，闪迪涨15.96%，美光涨7.60%，英伟达收涨0.80%",
+          "href": "https://www.investing.com/news/stock-market-news/us-stock-index-futures-rise-as-markets-look-to-bigger-rebound-in-tech-5054779",
+          "note": "特斯拉涨5.22%，Anthropic涨10.98%报91.88美元。CNA称，英伟达上周反弹约20%，但11月仍跌26%，市值较10月高点少了约2.2万亿美元。标普已将英伟达评级列入负面观察，本周国会行程和开发者大会仍是风险点。"
+        },
+        {
+          "rank": 4,
+          "title": "利率市场几乎完全定价12月加息：期货隐含概率约99%；本周焦点转向周五非农",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "分析师预计11月非农增加9万人、失业率维持4.1%，前值是10月新增16.5万人。摩根大通预计未来三次会议各加息25个基点，但市场对这三次会议只定价约57个基点。10年期美债收益率报4.936%，本月变化不大。"
+        },
+        {
+          "rank": 5,
+          "title": "美联储已进入12月8日至9日议息静默期，本周没有官员讲话",
+          "href": "https://www.cls.cn/detail/2547641",
+          "note": "12月1日还将公布ISM制造业PMI。静默期内，就业和通胀数据对12月路径的影响会更大。预测市场上，12月加息25个基点仍约95%，24小时持平。"
+        },
+        {
+          "rank": 6,
+          "title": "比特币周一早晨跌至约58859美元，仍低于6万美元；美国现货比特币ETF 11月净流出约57.8亿美元，创单月纪录",
+          "href": "https://biz.chosun.com/en/en-finance/2026/11/30/CPSSWWS7EJE6TGOTSVLPTGW7AQ/",
+          "note": "朝鲜日报称，截至30日上午8:15，比特币24小时跌0.89%。现货ETF截至11月27日已连续8个交易日净流出。恐惧与贪婪指数前一日为11，仍在“极度恐惧”区间。"
+        },
+        {
+          "rank": 7,
+          "title": "韩国股市显著高开，市场关注护盘基金是否扩容至约20万亿韩元",
+          "href": "https://money.udn.com/money/story/5599/9909986",
+          "note": "经济日报援引彭博称，韩股涨3.5%，日股早盘涨1.71%，MSCI亚太指数涨1%。当地金融业已就缴纳此前承诺的10.76万亿韩元证券市场稳定基金达成共识，并考虑将出资最多提高至约两倍。总统李在明表示，有必要因应市场异常波动。"
+        },
+        {
+          "rank": 8,
+          "title": "欧元对西班牙大选结果反应平淡，报1.0940美元，仍接近近期20个月低点1.0881美元",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "标普上周五将法国信用评级展望调整为“负面”，理由是预算压力上升。欧洲央行下月加息25个基点的概率约95%；日本央行12月18日加息的概率约70%。美元兑日元报159.57，市场仍不愿轻易上冲160。"
+        },
+        {
+          "rank": 9,
+          "title": "隔夜指数互换显示，到明年3月加息两次的概率为100%，到明年年中第三次加息接近90%，但押注较两周前有所下降",
+          "href": "https://www.cls.cn/detail/2547611",
+          "note": "这与“12月几乎锁定加25个基点、但1月之后路径未定”是同一条主线。本周非农若明显偏离预期，可能首先改写的是1月和3月的定价，而不是12月本身。"
+        },
+        {
+          "rank": 10,
+          "title": "11月最后一个交易日，投资者仍需判断科技股反弹能否在正常流动性下延续",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "CNA援引deVere Group首席执行官Nigel Green称，基准情形是AI股票至少到明年年中仍会上下剧烈摆动。黄仁勋本周将在华盛顿出席开发者大会，并在周二闭门、周四公开接受国会问询。"
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "title": "X · AI",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "黄仁勋本周行程开启：英伟达开发者大会今天在华盛顿举行，他将于周二闭门会见议员，周四出席参议院银行委员会公开听证",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "这是假期后第一个完整交易周最大的个股事件。市场关注的问题包括高端芯片如何流入中国，以及公司的治理风险。上周五英伟达收涨0.80%，但11月跌幅仍深。"
+        },
+        {
+          "rank": 2,
+          "title": "英伟达上周反弹约20%，但11月仍跌约26%，市值较10月高点少了约2.2万亿美元",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "CNA称，治理担忧已促使标普将其评级列入下调观察。尽管科技股上周五继续反弹，英伟达仍被看作亚洲市场情绪的风险点。"
+        },
+        {
+          "rank": 3,
+          "title": "标普全球已将英伟达AA评级列入CreditWatch负面观察，治理风险仍是本周听证的背景",
+          "href": "https://www.cnbc.com/2026/11/26/nvidia-market-governance-risk.html",
+          "note": "CNBC 11月26日报道了这一评级行动。上周五的科技股反弹，并没有把出口管制和治理疑问从定价里拿掉。"
+        },
+        {
+          "rank": 4,
+          "title": "OpenAI反诉苹果，指控其窃取商业秘密，并向共同供应商施压、限制其获得工程人才",
+          "href": "https://www.reuters.com/5f374b32b07b/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27/",
+          "note": "路透援引英国《金融时报》报道。苹果回应称，这是转移视线，并指法院已要求OpenAI停止使用苹果机密信息。两家公司2024年还曾合作把ChatGPT接入Siri。"
+        },
+        {
+          "rank": 5,
+          "title": "英伟达暂停向马来西亚、新加坡、泰国和印尼出货AI服务器的措施仍未解除",
+          "href": "https://www.channelnewsasia.com/asia/nvidia-halts-chip-shipments-southeast-asia-6584351",
+          "note": "此前报道指，这是为配合美国商务部新的出口管制、防止芯片流向中国。暂停会持续多久仍不明确，东南亚数据中心和服务器供应链的政策风险还在。"
+        },
+        {
+          "rank": 6,
+          "title": "上周五AI交易先行反弹：Anthropic涨10.98%报91.88美元，闪迪涨15.96%，美光涨7.60%",
+          "href": "https://www.investing.com/news/stock-market-news/us-stock-index-futures-rise-as-markets-look-to-bigger-rebound-in-tech-5054779",
+          "note": "特斯拉涨5.22%。这是周一亚洲股市和美股期货走高的直接牵引力，也对应着今日A股开盘时光刻机、存储和半导体板块高开。"
+        },
+        {
+          "rank": 7,
+          "title": "deVere Group首席执行官Nigel Green：基准情形是AI股票至少到明年年中仍会像过山车一样双向剧烈波动",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "他对CNA表示，市场一度按“完美情景”给AI定价，现在又在一次性计入所有疑虑；已经能赚到钱的企业和仍在“卖承诺”的企业之间，差距可能扩大。"
+        },
+        {
+          "rank": 8,
+          "title": "亚洲科技股跟随买盘回流：韩股与日股早盘走强，半导体股是主要推动力",
+          "href": "https://money.udn.com/money/story/5599/9909986",
+          "note": "经济日报称，韩股涨3.5%，日股早盘涨1.71%。分析认为，这波反弹能否持续，关键仍在AI资本开支回报的疑虑是否缓解，以及黄仁勋本周听证结果。"
+        },
+        {
+          "rank": 9,
+          "title": "A股开盘时光刻机、存储芯片和半导体板块高开，与周五美股芯片反弹形成联动",
+          "href": "https://www.gelonghui.com/live/2785208",
+          "note": "格隆汇称，三大指数开盘涨跌不一，但上述成长板块明显偏强。上周五费城半导体指数涨4.69%，是这一联动的直接背景。"
+        },
+        {
+          "rank": 10,
+          "title": "本周非农和国会听证，将决定AI反弹更像技术性回补，还是趋势扭转",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "假期后流动性恢复，波动可能大于上周五的半日交易。利率市场几乎锁定12月加息，也意味着科技股反弹仍要面对限制性政策的约束。"
+        }
+      ]
+    },
+    {
+      "id": "a_shares",
+      "title": "A 股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "A股开盘涨跌不一：沪指低开0.16%报3600.54点，深成指高开0.36%，创业板指低开0.06%",
+          "href": "https://www.gelonghui.com/live/2785208",
+          "note": "格隆汇称，光刻机、存储芯片、半导体板块高开。上周五沪指刚收在3606.49点。开盘几乎同时，国家统计局公布了11月PMI，融资保证金比例下调也从今日起实施。"
+        },
+        {
+          "rank": 2,
+          "title": "国家统计局：11月官方制造业PMI为49.4%，比上月上升0.1个百分点，仍低于荣枯线",
+          "href": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html",
+          "note": "非制造业商务活动指数为49.7%，与上月持平；综合PMI产出指数为50.0%，上升0.3个百分点，升至临界点。生产指数升至50.5%，新订单指数49.4%、与上月持平。数据于北京时间09:30发布。"
+        },
+        {
+          "rank": 3,
+          "title": "霍丽慧解读：高技术制造业PMI为50.9%，已连续22个月位于扩张区间；主要原材料购进价格指数大降7.3个百分点至49.5%",
+          "href": "https://www.stats.gov.cn/sj/sjjd/202611/t20261130_1965954.html",
+          "note": "装备制造业PMI为50.3%。大型企业PMI回落0.6个百分点至49.6%，中型、小型企业分别上升1.4个和0.3个百分点至49.8%和47.8%。出厂价格指数降至46.3%。建筑业商务活动指数回升1.5个百分点至49.5%，服务业回落0.3个百分点至49.7%，零售和房地产仍低于临界点。"
+        },
+        {
+          "rank": 4,
+          "title": "融资保证金比例今日起由100%下调至80%",
+          "href": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+          "note": "沪深北交易所11月22日发布通知，经证监会批准，新规自11月30日起施行。尚未了结的融资合约，证券公司也可以按新规计算保证金可用余额。通知同时要求，对存在异常交易行为的投资者从严适用风控指标。"
+        },
+        {
+          "rank": 5,
+          "title": "上周五A股放量大涨，为今日开盘提供高基数：沪指涨3.73%报3606.49点，深成指涨7.24%报10814.02点，创业板指涨11.61%报2443.96点",
+          "href": "https://www.chinanews.com.cn/cj/2026/11-27/10738905.shtml",
+          "note": "沪深两市成交总额约19998亿元，较上一交易日放量约6824亿元。中新社称，国务院常务会议再提完善稳市机制、加力发挥“国家队”作用，是当天走强的重要原因。"
+        },
+        {
+          "rank": 6,
+          "title": "国常会五大稳市信号仍是本周政策主线：“国家队”表述首次出现在国常会新闻稿中，并要求提供充足流动性保障",
+          "href": "https://www.gov.cn/zhengce/202611/content_7087485.htm",
+          "note": "新华社解读称，会议还提出实施好存量政策、谋划出台增量政策，优化中央汇金类“平准基金”功能，完善保险、企业年金、社保基金等中长期资金入市政策，并加强输入性风险防范。"
+        },
+        {
+          "rank": 7,
+          "title": "港股开盘跟涨：恒生指数涨0.5%，恒生科技指数涨1.14%",
+          "href": "https://www.cls.cn/detail/2547683",
+          "note": "财联社09:21报道，MiniMax涨超4%，智谱涨超3%，美团、网易涨超2%，京东、蔚来、腾讯控股涨超1%。上周五恒指已涨2.11%报22694.77点。"
+        },
+        {
+          "rank": 8,
+          "title": "中国人民银行《中国金融稳定报告（2026）》提出，研究建立特定情景下向非银机构提供流动性的机制性安排",
+          "href": "https://finance.cnr.cn/ycbd/20261130/t20261130_527887179.shtml",
+          "note": "报告还提到，发挥好两项支持资本市场的货币政策工具，丰富中长期资金来源，营造“长钱长投”的市场生态。这与国常会的稳市部署方向一致，但并不是新的降准降息。"
+        },
+        {
+          "rank": 9,
+          "title": "证监会已在周末会议中部署落实国常会精神，要求落细存量政策、抓紧研究增量政策",
+          "href": "https://www.cls.cn/detail/2547611",
+          "note": "财联社早间精选提到，吴清11月27日主持召开党委（扩大）会议。对今日盘面而言，市场要观察的是政策表态之后，成交和主线能否在高开低走的常见格局里延续。"
+        },
+        {
+          "rank": 10,
+          "title": "摩尔线程拟以5亿元至10亿元回购股份，回购价格不超过511元/股",
+          "href": "https://www.cls.cn/detail/2547611",
+          "note": "公司公告称，将以自有和/或自筹资金、通过集中竞价方式回购。财联社早间精选还提到，湘财股份与大智慧终止换股吸收合并，贵州茅台拟每股派现25.6元、合计约320亿元。"
+        }
+      ]
+    },
+    {
+      "id": "central_banks",
+      "title": "央行 · 财政",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美联储已于11月28日进入12月议息静默期，下一次利率决定在12月8日至9日",
+          "href": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "note": "这是带有经济预测摘要的会议。从周六起，官员公开讨论政策的窗口关闭，市场将更多依赖本周的ISM、非农和已有定价。"
+        },
+        {
+          "rank": 2,
+          "title": "期货市场隐含12月加息概率约99%；预测市场上，加息25个基点仍约95%，24小时持平",
+          "href": "https://predictrips.com/odds/q/fed-decision-in-december",
+          "note": "PredictRips显示，截至11月30日01:27 UTC，“不变动”约4%，“加息50个基点或以上”约2%。该合约总成交约7090万美元，过去24小时约120万美元，7日上行约4个百分点。"
+        },
+        {
+          "rank": 3,
+          "title": "本周关键数据是周五非农：分析师预计新增9万人、失业率维持4.1%",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "10月非农新增16.5万人。摩根大通预计未来三次会议各加息25个基点，但市场对这三次会议只定价约57个基点。12月1日的ISM制造业PMI，会是静默期内较早公布的数据。"
+        },
+        {
+          "rank": 4,
+          "title": "预测市场把分歧后移：1月加息25个基点约54%，3月约53%，后者24小时上行4个百分点，为美联储相关合约当日最大变动",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "截至11月30日01:15 UTC，2026年降息次数为0次的定价约99%；2026年底利率为4.25%的定价约94%，24小时上行1个百分点。3月合约成交约50.2万美元，体量远小于12月合约。"
+        },
+        {
+          "rank": 5,
+          "title": "10年期美债收益率报4.936%，本月变化不大",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "CNA称，这一水平仍明显低于此前5.174%的高点。曲线仍在为限制性政策定价，也是12月加息几乎被锁定后的常态。"
+        },
+        {
+          "rank": 6,
+          "title": "欧洲央行下月加息25个基点的概率约95%，日本央行12月18日加息的概率约70%",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "美元兑日元报159.57，市场仍不愿轻易上冲160。标普上周五将法国信用评级展望调整为“负面”。欧元对西班牙大选结果几乎没有反应，报1.0940美元。"
+        },
+        {
+          "rank": 7,
+          "title": "中国稳市部署偏改革和存量工具，国常会要求加力发挥“国家队”作用，并不是降准降息式的总量宽松",
+          "href": "https://www.gov.cn/zhengce/202611/content_7087485.htm",
+          "note": "新华社解读强调，会议提出提供充足流动性保障，并优化中央汇金类“平准基金”功能。对央行和财政来说，当前更突出的是稳市机制、中长期资金和输入性风险防范。"
+        },
+        {
+          "rank": 8,
+          "title": "沪深北交易所下调融资保证金比例今日起实施，最低比例由100%调至80%",
+          "href": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+          "note": "这是已公布的逆周期调节安排落地，不是新的货币宽松。交易所称，近期融资交易活跃度下降、整体杠杆水平不高，适当下调有助于释放融资空间、提升流动性。"
+        },
+        {
+          "rank": 9,
+          "title": "央行《中国金融稳定报告（2026）》提出，研究建立特定情景下向非银机构提供流动性的机制性安排",
+          "href": "https://finance.cnr.cn/ycbd/20261130/t20261130_527887179.shtml",
+          "note": "报告还提到，发挥好两项支持资本市场的货币政策工具，持续丰富中长期资金来源。这更像是应急和结构安排，而不是即时的总量投放。"
+        },
+        {
+          "rank": 10,
+          "title": "央行公布《大额存单管理办法》：个人认购起点不低于10万元，机构不低于500万元，自2027年3月21日起施行",
+          "href": "https://finance.cnr.cn/ycbd/20261130/t20261130_527887179.shtml",
+          "note": "这是负债端管理规则的更新，属于已公布、待实施的制度安排，不会在今日盘面上直接改变流动性。"
+        }
+      ]
+    },
+    {
+      "id": "commodities",
+      "title": "商品 · 期货",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "OPEC+周日未能就2027年产量目标达成一致，伊拉克卡住产能评估，现有目标先维持不变",
+          "href": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+          "note": "阿尔及利亚会后表示，当前产量目标保持不变，代表称将延续到2027年一季度。CNBC称，会后声明没有列出明年适用的配额，与以往做法不同。周日会谈被描述为复杂而艰难。"
+        },
+        {
+          "rank": 2,
+          "title": "OPEC+官方声明：有成员国要求就产能评估继续磋商，须在2027年3月底前完成；后续产量将在2027年6月6日的会议上、或更早再做决定",
+          "href": "https://www.opec.org/pr-detail/2063628-29-november-2026.html",
+          "note": "声明把最大可持续产能评估作为确定2027年产量基线的参考，但明确部分成员国还要与独立顾问继续讨论。第43次欧佩克与非欧佩克部长级会议定于2027年6月6日举行。联合部长级监督委员会仍每两个月开会一次。"
+        },
+        {
+          "rank": 3,
+          "title": "伊拉克不满约490万桶/日的产能评估并警告可能退出，哈萨克斯坦也认为评估偏低",
+          "href": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+          "note": "阿联酋已在5月退出OPEC+。Rystad Energy分析师Jorge Leon认为，集团只是争取了时间，并没有解决最困难的问题。美国据报仍在利用联盟内部分歧。"
+        },
+        {
+          "rank": 4,
+          "title": "俄罗斯副总理诺瓦克称，OPEC+认为市场不稳定，霍尔木兹仍未恢复正常，约400万桶/日原油和油品仍无法到达市场",
+          "href": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+          "note": "他表示，这大约相当于全球石油需求的4%。霍尔木兹在今年2月伊朗战事开始后一直受到扰动。这一供应中断，是油价仍带有溢价、但市场又开始交易2027年过剩的背景。"
+        },
+        {
+          "rank": 5,
+          "title": "油价周一表现分化：2月布伦特期货跌0.2%报90.70美元，美国原油期货涨0.2%报83.25美元",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "CNA称，这是在OPEC+周日未能就新配额达成一致后的早盘定价。上周五，布伦特收跌1.2%报95.44美元，WTI报83.08美元。两份报价对应的合约月份不同，不宜直接读成隔夜暴跌。"
+        },
+        {
+          "rank": 6,
+          "title": "彭博稿称，布伦特本月跌幅约20%，有望录得6月以来首次月跌，因中东出口回升、俄油供应仍高",
+          "href": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-set-first-monthly-drop-june-global-supply-rises-nears-pre-iran-war-levels",
+          "note": "《商业时报》11月30日转述彭博报道称，布伦特跌向95美元，WTI接近83美元。国际能源署预计，全球石油过剩可能最早在本季度出现。中期选举后，大规模打击伊朗的预期降温，也削弱了一部分战争溢价。"
+        },
+        {
+          "rank": 7,
+          "title": "黄金上涨1.0%报3689美元/盎司，但本月仍跌4.8%",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "这是CNA在亚洲早盘给出的现货定价。上周五COMEX黄金已先收高，今日继续上涨，但仍没有收复11月的跌幅。"
+        },
+        {
+          "rank": 8,
+          "title": "全球最大钴生产国刚果（金）自11月30日起再次全面暂停钴出口，直至监管机构正式解除",
+          "href": "https://www.cnbcafrica.com/2026/congo-halts-cobalt-exports-again-to-tackle-oversupply-support-prices-industry-regulator-says",
+          "note": "路透11月23日报道，战略矿产监管机构ARECOMS宣布，暂停覆盖工业和手工开采的全部钴出口，以应对需求疲弱、库存上升和供应过剩。四个月后将进行评估，但评估不会自动恢复出口，重启需要另行决定配额和条件。"
+        },
+        {
+          "rank": 9,
+          "title": "比特币周一早晨报约58859美元，24小时跌0.89%；美国现货比特币ETF 11月净流出约57.8亿美元，创单月纪录",
+          "href": "https://biz.chosun.com/en/en-finance/2026/11/30/CPSSWWS7EJE6TGOTSVLPTGW7AQ/",
+          "note": "朝鲜日报称，现货ETF截至11月27日已连续8个交易日净流出。以太坊报约1624美元，跌1.33%。恐惧与贪婪指数前一日为11，仍在“极度恐惧”区间。"
+        },
+        {
+          "rank": 10,
+          "title": "伊朗海军司令伊拉尼表示，霍尔木兹海峡将继续关闭，直到美国承认伊朗力量并给予尊重",
+          "href": "https://www.dawn.com/news/2047881",
+          "note": "黎明报11月29日援引Press TV报道。他警告，伊朗军队已做好应对准备，必要时会在大洋深处采取行动。霍尔木兹通航仍未恢复，是油价溢价和OPEC+强调市场不稳定的共同背景。"
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "title": "地缘政治",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "西班牙人民党赢得周日大选，预计与极右翼Vox组成多数联盟，极右翼有望自佛朗哥之后首次进入中央政府",
+          "href": "https://www.reuters.com/3fec1b0a85a0/world/europe/spain-heads-polls-with-far-right-sight-power-2026-11-29/",
+          "note": "路透称，在约99.7%选票统计后，内政部预测人民党134席、Vox 52席，合计186席，超过过半所需的176席；执政的工人社会党为116席。人民党与Vox已在四个自治区联合执政。"
+        },
+        {
+          "rank": 2,
+          "title": "首相桑切斯已致电人民党领袖费霍祝贺，并发表讲话承认败选；投票率79.5%，为1982年以来最高",
+          "href": "https://www.reuters.com/3fec1b0a85a0/world/europe/spain-heads-polls-with-far-right-sight-power-2026-11-29/",
+          "note": "桑切斯自2018年以来一直依靠脆弱的少数派联盟执政。新政府仍需完成正式投资程序，现政府在此之前继续看守。"
+        },
+        {
+          "rank": 3,
+          "title": "路透称，这是未来一年欧洲多场选举中极右翼可能进一步得势的第一站，法国大选将在4月举行",
+          "href": "https://www.reuters.com/3fec1b0a85a0/world/europe/spain-heads-polls-with-far-right-sight-power-2026-11-29/",
+          "note": "欧元对选举结果几乎没有反应，报1.0940美元，仍接近近期20个月低点。市场当天更关心的是组阁谈判，而不是即时的汇率冲击。"
+        },
+        {
+          "rank": 4,
+          "title": "OPEC+周日会议暴露内部分歧：伊拉克因产能评估不满并警告可能退出，2027年配额决定被推迟",
+          "href": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+          "note": "阿联酋已在5月退出。伊朗战事、华盛顿的压力和配额之争，被放在同一时间点上。官方声明把后续产量决定留到2027年6月6日，或更早召开的会议。"
+        },
+        {
+          "rank": 5,
+          "title": "泽连斯基表示，乌克兰准备沿当前接触线停火，以便与俄方展开外交谈判",
+          "href": "https://kyivindependent.com/ukraine-ready-for-ceasefire-along-current-front-line-zelensky-says/",
+          "note": "他11月29日对半岛电视台表示，这会是“非常大的妥协”，但基辅已准备好“停在我们现在所在的位置”。俄方仍要求乌克兰在顿巴斯让出领土；由美国牵头的阿布扎比和谈此前未能达成具体协议。"
+        },
+        {
+          "rank": 6,
+          "title": "伊朗海军司令伊拉尼：霍尔木兹海峡将继续关闭，直到美国承认伊朗力量并给予尊重",
+          "href": "https://www.dawn.com/news/2047881",
+          "note": "黎明报11月29日援引Press TV报道。他称军队已做好防御和反击准备。这一表态发生在OPEC+强调市场不稳定、约400万桶/日油品仍无法正常外运的同一周末。"
+        },
+        {
+          "rank": 7,
+          "title": "预测市场：以色列与伊朗停火持续至12月15日约90%，24小时上行1个百分点",
+          "href": "https://predictrips.com/odds/polymarket/geopolitics",
+          "note": "截至11月30日01:24 UTC，该合约成交约6390万美元，是目前成交最大的地缘合约之一。11月30日到期的停火合约已经结束，定价转到下一个期限。局部袭击和航运中断仍可能反复出现，但全面停火破裂还没有成为基准情形。"
+        },
+        {
+          "rank": 8,
+          "title": "伊朗领导层在2027年6月30日前变更：约17%，24小时上行1个百分点",
+          "href": "https://predictrips.com/odds/polymarket/geopolitics",
+          "note": "成交约3100万美元。这一合约仍然显示，市场并没有把伊朗政权更迭当成近期主情景，尽管霍尔木兹关闭和地区冲突仍在持续。"
+        },
+        {
+          "rank": 9,
+          "title": "西班牙大选结果对欧元冲击有限，市场把更多注意力留在组阁和后续欧洲选举",
+          "href": "https://www.channelnewsasia.com/business/asia-shares-extend-rally-nvidia-remains-risk-6591621",
+          "note": "CNA称，欧元报1.0940美元，仍接近近期低点1.0881美元。标普上周五已将法国信用评级展望调为负面，欧洲的财政和选举风险并没有因为西班牙投票结束而消失。"
+        },
+        {
+          "rank": 10,
+          "title": "中东航运风险与2027年石油过剩预期同时存在：霍尔木兹保持关闭，但油价已在交易供应回升",
+          "href": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-set-first-monthly-drop-june-global-supply-rises-nears-pre-iran-war-levels",
+          "note": "《商业时报》转述彭博称，中东出口已接近伊朗战事之前的水平，国际能源署预计过剩可能最早在本季度出现。与此同时，伊朗官方媒体还报道霍尔木兹有油轮起火。溢价还在，但已经不再是单向抬升。"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "title": "Polymarket",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "西班牙大选“赢得最多议席”：人民党高于99%，其余主要选项均低于1%",
+          "href": "https://polymarket.com/event/spain-general-election-winner",
+          "note": "截至11月30日01:32 UTC，该合约成交约390万美元，过去24小时约200万美元。这一定价的是“获得最多议席”，并不直接等于单独过半；组阁仍取决于人民党与Vox的谈判。"
+        },
+        {
+          "rank": 2,
+          "title": "12月美联储决议：加息25个基点约95%，24小时持平",
+          "href": "https://predictrips.com/odds/q/fed-decision-in-december",
+          "note": "截至11月30日01:27 UTC，“不变动”约4%，“加息50个基点或以上”约2%。总成交约7090万美元，过去24小时约120万美元，7日上行约4个百分点。"
+        },
+        {
+          "rank": 3,
+          "title": "2026年美联储降息次数：0次约99%，24小时持平",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "截至11月30日01:15 UTC，该合约成交约5660万美元，是仅次于12月决议的第二大美联储合约。它说明市场几乎不再交易年内转向宽松。"
+        },
+        {
+          "rank": 4,
+          "title": "2026年底联邦基金利率：4.25%约94%，24小时上行1个百分点",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "成交约730万美元。这一价格与“12月加息25个基点约95%”是同一条路径上的不同表达，指向年底前再完成一轮加息后的利率水平。"
+        },
+        {
+          "rank": 5,
+          "title": "1月美联储决议：加息25个基点约54%",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "成交约550万美元。12月几乎锁定后，市场分歧已经转到明年1月是否再加一次。本周五的非农，更可能先改写这条合约，而不是12月合约。"
+        },
+        {
+          "rank": 6,
+          "title": "3月美联储决议：加息25个基点约53%，24小时上行4个百分点，为美联储相关合约当日最大变动",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "成交约50.2万美元，体量明显小于12月合约，因此周末价格弹性更大。它是当日最大变动，但还不能单独被读成3月路径已经切换。"
+        },
+        {
+          "rank": 7,
+          "title": "2026年美联储加息次数：2次（50个基点）约94%；“2026年还会再加息一次”约96%",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "这两条合约的成交分别约200万美元和260万美元。它们需要放在一起读：市场几乎不再定价年内降息，而是在为年底前的累计加息做定价。"
+        },
+        {
+          "rank": 8,
+          "title": "美联储首次降息时点：2027年7月会议约49%",
+          "href": "https://predictrips.com/odds/polymarket/fed",
+          "note": "成交约390万美元。结合“2026年降息次数为0约99%”，市场把首次降息放到了明年年中之后，而不是今年年底。"
+        },
+        {
+          "rank": 9,
+          "title": "以色列与伊朗停火持续至12月15日：约90%，24小时上行1个百分点",
+          "href": "https://predictrips.com/odds/polymarket/geopolitics",
+          "note": "截至11月30日01:24 UTC，成交约6390万美元，过去24小时地缘合约合计成交约32.4万美元。11月30日到期的停火合约已经结束，定价转到下一个期限。"
+        },
+        {
+          "rank": 10,
+          "title": "伊朗领导层在2027年6月30日前变更：约17%，24小时上行1个百分点",
+          "href": "https://predictrips.com/odds/polymarket/geopolitics",
+          "note": "成交约3100万美元。尽管霍尔木兹关闭表态和地区冲突仍在，这条中期政治合约只是小幅上修，并没有出现跳跃式重定价。"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "name": "华尔街见闻",
+      "sub": "快讯 / 热门",
+      "href": "https://wallstreetcn.com/"
+    },
+    {
+      "name": "财联社",
+      "sub": "电报 / 话题",
+      "href": "https://www.cls.cn/"
+    },
+    {
+      "name": "Reuters",
+      "sub": "Markets",
+      "href": "https://www.reuters.com/markets/"
+    },
+    {
+      "name": "Bloomberg",
+      "sub": "Markets",
+      "href": "https://www.bloomberg.com/markets"
+    }
+  ]
+}
