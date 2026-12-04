@@ -1,0 +1,498 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-05T07:15:00+08:00",
+  "columns": [
+    {
+      "id": "us_stocks",
+      "title": "美股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美股周五收跌、周线转负：道指跌0.77%报50760.79点，标普跌1.47%报7297.07点，纳指跌2.37%报24186.78点",
+          "href": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+          "note": "CNBC与AP一致：AI相关抛售抹掉本周涨幅。道指下跌396.08点；标普跌108.91点；纳指跌586.24点。AP强调，指数大跌同时标普内部上涨家数仍多于下跌，说明杀跌集中在权重科技。"
+        },
+        {
+          "rank": 2,
+          "title": "英伟达跌近8%，博通与AMD各跌约8%，美光跌4%，SOXX跌6%，CoreWeave跌12%",
+          "href": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+          "note": "触发因素叠加：Semafor称英伟达或推迟10-Q，随后华尔街日报确认因内部控制“重大缺陷”延误季报；华尔街日报另称OpenAI四季度营收进度不及内部目标。半导体与AI云股同日共振下跌。"
+        },
+        {
+          "rank": 3,
+          "title": "11月非农意外减少6000人，远低于道琼斯调查预期的增8.6万；失业率降至4.0%",
+          "href": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+          "note": "BLS周五数据：平均时薪环比+0.2%、同比+3%；劳动力减少17.8万，参与率降至61.8%。9月、10月合计下修约7.8万，三个月均值仅约4.7万。CNBC称这给下周议息前的就业图景蒙上阴影，但期指仍定价加息。"
+        },
+        {
+          "rank": 4,
+          "title": "VIX飙升约17%至21.5附近，恐慌情绪回升；科技板块领跌防御板块相对抗跌",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "阿纳多卢通讯社报VIX涨16.68%至21.54；Ainance晨报写+17.12%至21.62。美股科技板块约跌3.7%，资金向防御板块与黄金倾斜，显示这是主题交易拆解，而非全面流动性危机。"
+        },
+        {
+          "rank": 5,
+          "title": "比特币跌破5万美元：多家稿件报约4.8万美元，24小时跌幅约7%；以太坊跌约5%至约1520美元",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+          "note": "Yahoo与AA均确认跌破5万美元关口，为2024年2月以来首次。背景仍是上周量子/加密安全担忧余波，叠加AI估值质疑与现货ETF资金流出。加密波动放大了风险偏好回落。"
+        },
+        {
+          "rank": 6,
+          "title": "10年期美债收益率回落约6个基点至约5.016%；2年期约4.804%",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "弱非农后收益率明显回落。盘中CNBC仍写10年期在5.08%附近徘徊，尾盘则随就业数据重新定价。收益率下行有助于缓释金融条件，但并未扭转对下周加息的主流定价。"
+        },
+        {
+          "rank": 7,
+          "title": "亚洲周一开盘承压预览：日经周五已跌2.70%，韩国综合指数跌5.01%，恒生跌1.17%",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "纳指与费城半导体隔夜大跌后，亚太科技链面临开盘压力。Ainance汇总：台湾加权跌2.57%，上证周五已跌1.24%。周末情绪将影响周一A股与港股对美股映射。"
+        },
+        {
+          "rank": 8,
+          "title": "Anthropic相关交易相对抗跌，收涨；微软联合创始人盖茨致信国会称AI将很快在多数任务上超过人类",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+          "note": "Yahoo指出同日Anthropic股价上涨，与OpenAI承压形成对照。盖茨信函叠加国安会对加密体系风险的提示，继续强化“AI能力上升但商业变现与安全治理承压”的叙事。"
+        },
+        {
+          "rank": 9,
+          "title": "美元指数约104.92，微跌0.12%；欧元兑美元约1.0829，日元约160.65",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "弱就业抑制美元进一步冲高，但美元仍处相对高位。汇率变动会继续影响黄金计价、日本央行政策讨论以及新兴市场资本流，不过单日波动幅度不大。"
+        },
+        {
+          "rank": 10,
+          "title": "欧洲STOXX 600接近持平；布伦特跌约1.5%至约91.5美元，WTI约83美元",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "欧美股市分化：美股科技杀估值，欧洲指数基本走平。原油下跌与库存/供应担忧有关，也对能源板块构成拖累，但尚未改变下周美联储会议的主线关注。"
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "title": "X · AI",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "华尔街日报确认：英伟达因内部控制“重大缺陷”推迟季度报告（10-Q）",
+          "href": "https://x.com/WSJ/status/2128973991758954894",
+          "note": "WSJ官方账号周五晚间帖文：“Breaking: Nvidia has delayed its quarterly report due to what it said were material weaknesses in its internal controls”。此前Semafor已爆料可能延误，市场据此抛售。"
+        },
+        {
+          "rank": 2,
+          "title": "Semafor scoop：英伟达很可能推迟季报文件，CFO此前仍向投资者保证能按时提交",
+          "href": "https://x.com/semafor/status/2128906438298722793",
+          "note": "Semafor盘中帖文称“likely to delay its quarterly earnings filing”。随后其账号转发确认帖。延误本身不等于财务造假，但10-Q具有法律效力，延误足以触发信任折价。"
+        },
+        {
+          "rank": 3,
+          "title": "华尔街日报：OpenAI四季度内部营收目标承压，11月年化营收约500亿美元、近两月基本持平",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+          "note": "Yahoo援引华尔街日报：年化营收约500亿美元，较公司本季度内部预期低近20%。X上大量转发“OpenAI tells staff to start focusing on generating revenue”。商业化节奏成为AI估值核心争议。"
+        },
+        {
+          "rank": 4,
+          "title": "黄仁勋参议院质询余波：WSJ称其“一人公司”形象在三小时质询中受损",
+          "href": "https://x.com/WSJ/status/2128908707744371191",
+          "note": "WSJ帖文总结周四听证：参议员激烈追问后，外界对黄仁勋不可替代叙事出现裂痕。Polymarket上其再度卸任CEO的概率随之抬升，并反馈到周五英伟达股价。"
+        },
+        {
+          "rank": 5,
+          "title": "Semafor：黄仁勋风波不影响英伟达收购Hugging Face，后者CEO确认交易仍推进",
+          "href": "https://x.com/semafor/status/2128921044790423903",
+          "note": "开源平台CEO对Semafor表示收购仍按计划。这说明治理与监管噪音未必立刻打断产业并购，但投资者仍优先交易“文件延误+营收质疑”两条更硬的负面。"
+        },
+        {
+          "rank": 6,
+          "title": "盖茨致信国会：AI将很快在多数任务上超过人类，呼吁立法者提前准备",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+          "note": "Yahoo将其与国安会关于AI可能暴露加密弱点的警示并列。安全与治理叙事连续两日压制风险资产，尤其是加密与高估值AI股。"
+        },
+        {
+          "rank": 7,
+          "title": "八家大型科技公司呼吁加速迁移至后量子密码；A股量子/网络安全题材同步发酵",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "财联社指出Anthropic、谷歌、微软等联合倡议催化国内量子科技与网安股。海外是安全迁移讨论，A股更多是事件驱动炒作；多家公司已提示相关业务收入贡献有限。"
+        },
+        {
+          "rank": 8,
+          "title": "X热议英伟达收盘约138.81美元、跌约7.8%，与财报高增长形成反差",
+          "href": "https://x.com/tomskeyz/status/2128987965619576964",
+          "note": "讨论焦点是：上季度营收仍报约1158亿美元、同比翻倍，但市场交易的是治理与文件风险，而非当期业绩。高增长无法自动对冲信任折价。"
+        },
+        {
+          "rank": 9,
+          "title": "中国电信柯瑞文：坚持“国芯训国模”，全国已有6个万卡级国产智算集群",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "财联社收评援引数智科技生态大会：10月Token调用较年初增15倍，智能服务收入突破80亿元。这是国产算力政策与运营商资本开支线索，和美股AI杀估值形成对照。"
+        },
+        {
+          "rank": 10,
+          "title": "OpenAI广告收入口径遭质疑：有帖文称CFO所提约30亿美元年化广告收入或由单日推算×365",
+          "href": "https://x.com/mikaelstclair/status/2128987929058128202",
+          "note": "属社交平台流传口径，需与正式财报/监管文件交叉验证。它反映市场对OpenAI变现指标可信度的敏感，而不是已审计事实。"
+        }
+      ]
+    },
+    {
+      "id": "a_shares",
+      "title": "A 股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "A股周五放量普跌：沪指3618.69点跌1.24%，深成指跌3.03%，创业板指跌4.48%",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261204_3320282.shtml",
+          "note": "中国经济网收评与21世纪经济报道一致。创业板领跌反映成长/算力链抛压。三大指数集体收跌，短线重回整理。"
+        },
+        {
+          "rank": 2,
+          "title": "沪深京成交约2.02万亿–2.04万亿，较前一日放量约3950亿元；近5100只个股下跌",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "财联社：冲高回落后亏钱效应放大。放量下跌说明并非单纯缩量阴跌，而是风险偏好回落、热点快速轮动下的主动减仓。"
+        },
+        {
+          "rank": 3,
+          "title": "算力硬件深度调整：天孚通信跌超10%，中际旭创、新易盛、光迅科技等核心股跌超8%",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "通信设备行业资金净流出约110.6亿元。海外AI杀估值通过光模块/算力硬件映射到A股，成为当日成长股主要拖累。"
+        },
+        {
+          "rank": 4,
+          "title": "电子特气大跌：中船特气、华特气体跌超15%，和远气体跌停，题材持续性偏弱",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "财联社指前日强势题材次日大幅回吐，显示游资接力弱、热点切换快。对指数带动有限，更适合当作情绪温度计而非趋势主线。"
+        },
+        {
+          "rank": 5,
+          "title": "白酒逆势反弹：金徽酒涨停，贵州茅台收复1500元并创近10个月新高",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "防御消费成避风港。四川省商务厅推进川酒消费券平台遴选，券商称报表底部特征显现。银行、家电同步相对抗跌。"
+        },
+        {
+          "rank": 6,
+          "title": "家用电器板块涨约1.36%居申万一级前列；食品饮料涨约1.34%，银行涨约0.86%",
+          "href": "https://finance.sina.com.cn/jjxw/2026-12-04/doc-inkayizu5549841.shtml",
+          "note": "证券日报援引万得：长虹美菱、小熊电器、四川长虹等涨停或大涨。风格切换到低估值/红利与消费防御，对应成长股回撤。"
+        },
+        {
+          "rank": 7,
+          "title": "量子科技与网络安全活跃：格尔软件5天4板，电科网安5天3板，大唐电信3连板",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "催化来自海外后量子密码倡议。财联社提醒属事件驱动、板块容量小；多家公司异动公告称相关业务收入贡献有限。"
+        },
+        {
+          "rank": 8,
+          "title": "华为产业链仍有活口：华胜天成、四川长虹6天4板，创意信息3天2板",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "在算力硬件普跌背景下，国产算力/华为链成为少数情绪锚点。下周能否继续凝聚共识，是观察风险偏好是否修复的关键。"
+        },
+        {
+          "rank": 9,
+          "title": "宽基ETF爆量：沪深300ETF华泰柏瑞成交约159亿，易方达510310放量超10倍",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "科创50ETF、中证500ETF亦显著放量。爆量常见于调仓与对冲需求上升，提示机构在指数层面积极管理敞口。"
+        },
+        {
+          "rank": 10,
+          "title": "周末外盘压力：纳指跌2.37%、费城半导体跌约6.4%，周一A股科技/光通信承压预期升温",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "富时A50期指夜盘仅小幅波动，但情绪映射仍偏空。需区分外盘冲击与国内政策/流动性对冲，避免线性外推。"
+        }
+      ]
+    },
+    {
+      "id": "central_banks",
+      "title": "央行 · 财政",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美联储12月8–9日议息，声明预计美东时间12月9日14:00公布；市场仍高概率定价加息25bp",
+          "href": "https://polymarket.com/all/fed",
+          "note": "Polymarket“Fed Decision in December”显示加息25bp约97%，不变约2%。弱非农令部分叙事松动，但主流定价尚未转向降息或按兵不动。"
+        },
+        {
+          "rank": 2,
+          "title": "11月非农-6000打乱“就业稳健”叙事，却未立刻推翻加息路径",
+          "href": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+          "note": "CNBC：联储更关注失业率（降至4.0%）与通胀。2026年迄今月均就业约7.1万，偏低但劳动力收缩抑制失业率上升。会议前关键是鲍威尔如何权衡一次性疲软数据。"
+        },
+        {
+          "rank": 3,
+          "title": "中国央行12月4日开展8000亿元3个月买断式逆回购，为加量续作约3000亿元",
+          "href": "https://www.news.cn/20261203/736941e82782451e8d410d388098e5cd/c.html",
+          "note": "新华社：固定数量、利率招标、多重价位中标，期限91天，对冲12月到期的5000亿元。目的是保持银行体系流动性充裕，不等于下调政策利率。"
+        },
+        {
+          "rank": 4,
+          "title": "央行12月3日开展4510亿元隔夜逆回购，操作利率1.25%",
+          "href": "https://www.news.cn/20261203/736941e82782451e8d410d388098e5cd/c.html",
+          "note": "隔夜利率锚定短期资金成本。结合买断式逆回购加量，显示年末流动性维稳优先于大幅降息。市场仍讨论净息差约束下全面降息的空间。"
+        },
+        {
+          "rank": 5,
+          "title": "10年期美债收益率回落至约5.016%，2年期约4.804%，弱数据后金融条件略松",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "收益率下行有助于缓解按揭与企业融资成本预期，但若联储仍加息25bp，曲线可能在议息后重新定价。关注点阵图与鲍威尔记者会措辞。"
+        },
+        {
+          "rank": 6,
+          "title": "联邦基金目标区间目前为3.75%–4.00%；若加息25bp将升至4.00%–4.25%",
+          "href": "https://macrobullseye.com/news/fomc-decision-2026-12-09/",
+          "note": "这是12月会议的基准情景。预测市场对“2026年再降息”定价极低，对年内累计加息路径仍偏鹰。数据依赖不等于路径已经转向。"
+        },
+        {
+          "rank": 7,
+          "title": "财政与资金落地线索：专项债、结存限额与“六张网”项目推进仍是国内稳增长观察点",
+          "href": "https://www.news.cn/20261203/736941e82782451e8d410d388098e5cd/c.html",
+          "note": "与央行流动性工具并行，财政端更影响基建实物工作量。周末无重大新财政文件，但年末资金拨付节奏仍会影响债市与银行间流动性。"
+        },
+        {
+          "rank": 8,
+          "title": "美元指数高位回落至约104.92，欧元、日元小幅反弹",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "弱非农抑制美元单边走强。若联储按计划加息而就业继续走弱，跨资产可能出现“政策鹰、数据鸽”的两难定价。"
+        },
+        {
+          "rank": 9,
+          "title": "日本财务省与美方外汇沟通余波仍在：美元/日元约160.65，对干预预期保持敏感",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "汇价仍在当局高度关注区间。周末无新干预官宣，但美债收益率回落短期减轻日元贬值压力，不代表风险解除。"
+        },
+        {
+          "rank": 10,
+          "title": "欧股平稳、美股波动放大：跨大西洋政策差与风险偏好差同步体现",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "STOXX 600接近收平，说明欧洲更多交易本地数据与能源，而非美股AI杀估值的镜像。下周欧央行路径仍需看通胀与工资数据。"
+        }
+      ]
+    },
+    {
+      "id": "commodities",
+      "title": "商品 · 期货",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "现货黄金上涨：AA报涨1.32%至3783.26美元/盎司；Ainance期货口径约3811.70美元",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "弱就业+风险偏好回落支撑黄金。银价约46美元附近。避险买盘与实际利率预期回落是主因，不等于趋势性牛市已确认。"
+        },
+        {
+          "rank": 2,
+          "title": "原油下跌：WTI约83.0–83.2美元，布伦特约91.5–91.6美元，跌幅约1.4%–1.6%",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "Ainance指库存累积、供应宽松担忧与美国暖冬预期压制天然气与原油。油价回落利好通胀叙事，但地缘溢价仍在。"
+        },
+        {
+          "rank": 3,
+          "title": "比特币跌破5万美元至约4.8万美元，24小时跌约7%；加密总市值约1.80万亿美元",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "伴随现货ETF流出与交易所流入上升。量子/加密安全叙事与AI风险偏好回落共振。波动率高，现货价不同来源略有出入。"
+        },
+        {
+          "rank": 4,
+          "title": "以太坊跌约5%至约1520–1538美元；Solana、XRP跌幅更大",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "山寨币跌幅普遍深于比特币，显示去杠杆与风险偏好收缩。这与周四闪崩后的延续抛售一致，不宜解读为单一协议基本面突变。"
+        },
+        {
+          "rank": 5,
+          "title": "天然气跌约2.7%至约3.56美元；铜价约5.65美元/磅，微跌",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "暖冬预期打击天然气；铜价小幅回落反映增长担忧升温但仍处相对高位。工业金属对“弱就业是否外溢到全球需求”更敏感。"
+        },
+        {
+          "rank": 6,
+          "title": "白银约46.1–46.4美元，跟涨黄金但弹性小于金",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "贵金属内部分化：金更受避险与利率预期驱动，银同时受工业需求影响。单日跟涨不足以确认金银比修复交易。"
+        },
+        {
+          "rank": 7,
+          "title": "A股能源金属、电池链调整，与国际风险资产回撤同步",
+          "href": "https://www.cls.cn/detail/2553224",
+          "note": "财联社点名电池产业链个股下挫。内外盘风险偏好回落时，高贝塔资源与新能源链常率先减仓。"
+        },
+        {
+          "rank": 8,
+          "title": "周四比特币相关现货ETF曾录得约7.16亿美元流出（晨报口径），加剧周五跌势",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "资金流是价格加速器而非基本面本身。若周末情绪稳定，流出是否延续将决定下周加密开盘弹性。"
+        },
+        {
+          "rank": 9,
+          "title": "美元高位震荡下，黄金上涨更多来自实际利率预期与避险，而非美元崩塌",
+          "href": "https://aeroxy.github.io/ainance/",
+          "note": "美元指数仅微跌。金价上涨与美股/加密下跌并行，是典型的风险平价再平衡，而不是外汇危机交易。"
+        },
+        {
+          "rank": 10,
+          "title": "周末关注：下周联储议息前，油金与美债收益率的联动将主导商品定价",
+          "href": "https://macrobullseye.com/news/fomc-decision-2026-12-09/",
+          "note": "若加息落地且点阵图偏鹰，金油可能再波动；若声明转向数据依赖、弱化持续紧缩，贵金属或更受支撑。"
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "title": "地缘政治",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "乌克兰西方盟友巴黎峰会：法英牵头加强对俄罗斯“影子船队”登临、检查与制裁",
+          "href": "https://www.aljazeera.com/news/2026/12/4/ukraines-western-allies-vow-tougher-clampdown-on-russias-shadow-fleet",
+          "note": "Al Jazeera：约40国与会，联合声明强调协调登船检查并堵住方便旗、保险与港口服务漏洞。目标是削弱俄石油出口对战争的融资能力。"
+        },
+        {
+          "rank": 2,
+          "title": "特朗普称不预期普京出席本月美国G20，莫斯科将派高级别代表",
+          "href": "https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-5-2026",
+          "note": "海峡时报汇总AFP：G20定于12月14–15日在迈阿密Doral举行。两人11月APEC见过面，但跟进会晤未宣布。峰会缺席影响外交议程密度。"
+        },
+        {
+          "rank": 3,
+          "title": "路透披露：中国10月曾进行卫星射弹拦截地基导弹试验（消息人士）",
+          "href": "https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-5-2026",
+          "note": "报道称这是已知首次公开描述的天基反导演示，反映中美太空军备竞争升温。属匿名消息来源，需等待更多官方确认。"
+        },
+        {
+          "rank": 4,
+          "title": "ISW：解放军东部战区12月2日东海战备巡航，对日本强化防务政策施压",
+          "href": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-4-2026/",
+          "note": "日本防卫省称H-6与Y-9飞向西南诸岛但未侵入领空。背景包括高市政府修订安保三文件讨论、钓鱼岛对峙与核动力潜艇讨论等。"
+        },
+        {
+          "rank": 5,
+          "title": "美中贸易休战据报将于2027年1月10日到期，关税与G20期间元首互动成焦点",
+          "href": "https://www.aei.org/commentary/china-taiwan-update-december-4-2026/",
+          "note": "公开评论指华盛顿讨论新关税选项，同时双方准备在G20场合接触。贸易与台海、对日施压议题叠加，提升年末政策不确定性。"
+        },
+        {
+          "rank": 6,
+          "title": "FDD等简报称鲁比奥向北约外交官表示俄方对乌克兰和谈并不认真",
+          "href": "https://www.fdd.org/overnight-brief/december-4-2026/",
+          "note": "与行政部门对国会更乐观的表述形成落差。和谈预期若降温，欧洲防务开支与能源制裁执行力度可能继续加强。"
+        },
+        {
+          "rank": 7,
+          "title": "影子船队执法升级或抬升海运与保险成本，间接影响俄油折价与欧洲能源进口结构",
+          "href": "https://www.aljazeera.com/news/2026/12/4/ukraines-western-allies-vow-tougher-clampdown-on-russias-shadow-fleet",
+          "note": "英国称已制裁655艘、欧盟677艘，但仍有数百艘游离。执法从“清单”转向“登临与港口服务切断”，对原油贸易摩擦溢价更直接。"
+        },
+        {
+          "rank": 8,
+          "title": "巴菲特12月3日举行小型葬礼，子女与在世姐妹出席；公开追悼或放到2027年伯克希尔年会",
+          "href": "https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-5-2026",
+          "note": "地缘栏目收录是因为市场象征意义：一代价值投资旗帜落幕。对当日风险资产定价影响有限，但对长期资本文化讨论有冲击。"
+        },
+        {
+          "rank": 9,
+          "title": "台海与半导体管制执法持续：台湾加强对中国大陆相关半导体企业执法的公开讨论仍在",
+          "href": "https://understandingwar.org/research/china-taiwan/china-taiwan-update-december-4-2026/",
+          "note": "与AI芯片供应链、出口管制共振。科技股杀估值时，地缘管制是中长期风险溢价来源，而非单日行情唯一驱动。"
+        },
+        {
+          "rank": 10,
+          "title": "周末到G20前观察窗口：乌克兰能源设施遇袭、中东航运风险与美伊谈判预期仍并存",
+          "href": "https://link.cfr.org/public/44962651",
+          "note": "公开地缘简报持续提示霍尔木兹附近航运风险与多边斡旋。能源价格周末波动需同时看军事事件与库存数据。"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "title": "Polymarket",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "Fed Decision in December：加息25bp约97%，不变约2%，成交额约1.04亿美元",
+          "href": "https://polymarket.com/all/fed",
+          "note": "弱非农后概率仍极高，说明预测市场把这次会议视为“几乎锁定的加息”。关注议息日是否出现尾部的“不变”扫货。"
+        },
+        {
+          "rank": 2,
+          "title": "What price will Bitcoin hit in December：跌破45000美元概率>99%，跌破42500约74%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "同时“升至52500”约58%。市场在交易高波动路径：下行阈值已大幅计价，反弹阈值仍有争议。12月事件成交活跃。"
+        },
+        {
+          "rank": 3,
+          "title": "比特币2026年价格市场：跌破45000显示约100%，跌破40000约51%，成交约1.09亿美元",
+          "href": "https://polymarket.com/",
+          "note": "首页精选显示年度市场交易极深。与现货跌破5万美元互相强化，但预测市场合约规则以指定交易所K线为准，需注意结算细节。"
+        },
+        {
+          "rank": 4,
+          "title": "Jensen Huang out as NVIDIA CEO again：2027年底前约47%，2027年中约42%，2026年底约16%",
+          "href": "https://polymarket.com/",
+          "note": "参议院质询与10-Q风波后概率抬升。这是治理风险交易，不是对公司芯片需求的直接投票；与NVDA股价波动正相关。"
+        },
+        {
+          "rank": 5,
+          "title": "How many Fed rate cuts in 2026：0次约99%；Another Fed rate hike in 2026：约98%",
+          "href": "https://polymarket.com/all/fed",
+          "note": "预测市场几乎排除年内降息，并认为仍有加息。与部分宏观评论的“数据转弱即转向”形成鲜明对照。"
+        },
+        {
+          "rank": 6,
+          "title": "Fed Decision in January：加息25bp约55%，不变约43%",
+          "href": "https://polymarket.com/all/fed",
+          "note": "相较12月近乎锁定，1月分歧显著更大。说明交易员认为12月加息后，后续更依赖数据与点阵图。"
+        },
+        {
+          "rank": 7,
+          "title": "Venezuela leader end of 2026：马杜罗连任/留任概率约93%–94%",
+          "href": "https://polymarket.com/event/venezuela-leader-end-of-2026",
+          "note": "高置信度政治市场，成交活跃。对油市而言，意味着委内瑞拉供应政策突变的概率被定价较低。"
+        },
+        {
+          "rank": 8,
+          "title": "以色列下次选举后总理：Gadi Eizenkot约89%，内塔尼亚胡约10%",
+          "href": "https://polymarket.com/",
+          "note": "首页显示该市场成交额约1.02亿美元量级。中东政治走向通过安全溢价影响能源与避险资产，但短期仍受战场与外交谈判驱动。"
+        },
+        {
+          "rank": 9,
+          "title": "Will the RSA-2048 challenge number be factored：2028年底前约27%，2027年底前约17%",
+          "href": "https://polymarket.com/",
+          "note": "与后量子密码叙事呼应。概率仍低，但因AI/量子安全新闻而受到关注；更多是主题交易风向标。"
+        },
+        {
+          "rank": 10,
+          "title": "TIME Person of the Year 2026：James Talarico约23%，Abdul El-Sayed约19%",
+          "href": "https://polymarket.com/",
+          "note": "文娱/政治热度盘，对资产定价影响弱，但反映平台资金分散到非宏观主题。周末流动性可能更向体育与短线盘口倾斜。"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "name": "华尔街见闻",
+      "sub": "快讯 / 热门",
+      "href": "https://wallstreetcn.com/"
+    },
+    {
+      "name": "财联社",
+      "sub": "电报 / 深度",
+      "href": "https://www.cls.cn/"
+    },
+    {
+      "name": "Reuters",
+      "sub": "World / Markets",
+      "href": "https://www.reuters.com/"
+    },
+    {
+      "name": "Bloomberg",
+      "sub": "Markets / Economics",
+      "href": "https://www.bloomberg.com/"
+    }
+  ]
+}
