@@ -1,0 +1,498 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-06T07:02:00+08:00",
+  "columns": [
+    {
+      "id": "us_stocks",
+      "title": "美股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "周末休市，交易员消化周五科技杀跌：道指跌0.77%报50760.79点，标普跌1.47%报7297.07点，纳指跌2.37%报24186.78点，周线近乎走平",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "路透周末前瞻：标普仍较10月6日纪录高点低约7%，今年迄今仍涨约7%。现金市场要到周一才重新定价，周末变量主要是比特币续跌、英伟达晚间文件细节，以及霍尔木兹油轮事件对风险偏好的外溢。"
+        },
+        {
+          "rank": 2,
+          "title": "纳斯达克今日起推出23/5交易：美东周日21:00开启新的全球时段（至次日04:00），与既有盘前盘后一起覆盖约23小时",
+          "href": "https://www.nasdaq.com/23-5-trading",
+          "note": "官网：常规开收盘仍是美东09:30–16:00的竞价交叉；每日20:00–21:00暂停一小时。对中国投资者而言，周日21:00 ET约合周一上午10:00（北京时间）。中国经济网亦提醒，跨市场联动可能放大A股盘中波动。"
+        },
+        {
+          "rank": 3,
+          "title": "本周最大考验是美联储12月8–9日议息：主席沃什（Kevin Warsh）记者会与点阵图，将决定反弹能否延续",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "路透：CME联邦基金期货周五已接近完全定价加息25个基点，并残留小幅加息50个基点的可能。AllianceBernstein的Winograd称，若点阵图显示明年加息超过两次，将被视为偏鹰信号。"
+        },
+        {
+          "rank": 4,
+          "title": "英伟达周五收跌约8%报138.81美元，延长交易再跌3.5%；公司已向SEC递交10-Q延期通知",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "路透：延误发生在Semafor盘中爆料之后。公司称内部控制存在重大缺陷，但过往报表没有错报，并计划在5天宽限期内提交。AI权重股的治理折价，仍是周一开盘的首要映射。"
+        },
+        {
+          "rank": 5,
+          "title": "特朗普周五称美联储需要改变思维方式、利率必须下调，与市场对周三加息的定价形成对撞",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "路透同时引述Wells Fargo的Samana：政策仍在收紧，但部分动能已经转负，疑虑正在上升。政治施压不会自动改写点阵图，却可能加大议息日的波动。"
+        },
+        {
+          "rank": 6,
+          "title": "博通定于12月9日盘后公布2026财年第四季度业绩，成为AI资本开支叙事的下一场压力测试",
+          "href": "https://www.fool.com/investing/2026/12/02/what-to-watch-when-broadcom-reports-on-dec-9/",
+          "note": "公司此前指引营收约348亿美元、同比增长93%，其中AI半导体收入约217亿美元、同比增长236%。市场将关注指引是否兑现，以及对谷歌等大客户需求的表态。"
+        },
+        {
+          "rank": 7,
+          "title": "周四将公布美国CPI；路透称该数据赶不上本次议息，但是今年最后一批关键通胀读数之一",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "10月核心PCE同比仍为3.3%，高于2%目标。弱非农改变的是2027年路径的争论，而不是本次会议本身。CPI若再超预期，可能强化“加完12月、1月怎么办”的定价分歧。"
+        },
+        {
+          "rank": 8,
+          "title": "周五科技与加密相关个股领跌：甲骨文跌9.44%，AMD跌8.01%，ARM跌10.15%，CoreWeave跌12.23%，Strategy跌9.24%",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "Investing转载的涨跌幅表与路透叙事一致：杀跌仍集中在AI算力与比特币杠杆代理，而不是所有板块同步崩盘。这与AP对周五“指数大跌但上涨家数仍可能多于下跌”的观察相符。"
+        },
+        {
+          "rank": 9,
+          "title": "比特币周末进一步下探，CNBC称Strategy近一个月已跌约50%、本周跌约21%，加密股权或继续扰动周一风险偏好",
+          "href": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "note": "现货加密周末仍在交易，美股要到周一才补定价。若开盘前比特币继续失守整万美元关口，高贝塔科技与矿企/持币公司可能先于指数出现缺口。"
+        },
+        {
+          "rank": 10,
+          "title": "情绪偏脆：路透引述称市场“非常脆弱”，叠加明年1月民主党主导国会后的AI监管不确定性",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "1950年以来12月曾是标普平均涨幅排名第三的月份，但今年季节性面对的是估值修复、治理风险与利率路径三重噪音。基准情形更接近高波动区间震荡，而不是单边年终行情。"
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "title": "X · AI",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "OpenAI与Anthropic12月5日发表联合声明：未发布模型分别发现现有互联网密码学弱点，已向美国政府报告",
+          "href": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "note": "两家公司称弱点存在于底层数学、并非新植入，不影响NIST后量子标准，也“不构成对公众的即时威胁”。迁移自身系统的时间表被提前到2027年上半年，关键系统更早完成；同时收紧最强模型安全措施，不公布方法与确切发现时间。"
+        },
+        {
+          "rank": 2,
+          "title": "英伟达向SEC提交12b-25：无法按期提交截至10月25日季度的10-Q，认定内部控制存在重大缺陷",
+          "href": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "note": "文件写明：高管未能建立适当的“高层基调”，也未按行为准则与利益冲突政策报告相关关系。公司称这些缺陷并未导致既有报表错报，但普华永道对截至1月25日内部控制有效性的报告不应再被依赖；并计划在5天宽限期内提交10-Q。"
+        },
+        {
+          "rank": 3,
+          "title": "路透梳理调查范围：董事会在查黄仁勋与前Megaspeed高管Alice Huang的关系，以及可能的出口管制问题",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "美方情报界曾指Alice Huang为中方间谍，北京否认；黄仁勋周四对议员表示自己不相信该指控，且是经媒体报道才知晓相关怀疑。调查还包括他与英伟达员工的关系，以及前全球销售主管Ajay Puri与超微（Super Micro）前销售负责人的关系；公司并在重新评估部分在台受控产品出货。"
+        },
+        {
+          "rank": 4,
+          "title": "CFO Colette Kress日前仍称季报文件进度正常，但周五盘后延期消息传出后，英伟达延长交易再跌3.5%",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "市场交易的是信任与披露风险，而不是当期已公布的业绩本身。10-Q具有法律效力，延误本身就会带来折价；宽限期内能否按时提交、以及风险因素披露的尺度，将是下周观察点。"
+        },
+        {
+          "rank": 5,
+          "title": "特朗普周五仍表态支持黄仁勋：到目前为止还没看到能让他离开公司的东西",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "路透引述其原话，并称他也表示已告知共和党议员可自行决定如何质询。政治背书能缓释“立即离职”交易，但无法自动消除内部控制缺陷与出口管制调查的定价。"
+        },
+        {
+          "rank": 6,
+          "title": "黄仁勋将于12月10日出席众议院情报委员会闭门听证，这是相关报道出现后他第三次到国会作证",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "周四参议院质询已聚焦芯片流向中国、董事会重新任命、婚外关系及公司对其个人依赖。闭门听证更偏国安与出口管制，对股价的信息冲击可能不亚于公开会议。"
+        },
+        {
+          "rank": 7,
+          "title": "路透指出英伟达运作33年没有专职首席合规官，直到上个月才新增这一岗位以覆盖出口管制",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "这强化了“治理与合规补课”叙事。对投资者而言，新增岗位是 Remediation 的起点，但重大缺陷是否已整改、何时能恢复内部控制有效性意见，仍要等正式10-Q与审计更新。"
+        },
+        {
+          "rank": 8,
+          "title": "CNBC：比特币周六一度跌破4.1万美元，渣打把2027年比特币预测从20万美元下调至10万美元",
+          "href": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "note": "触发逻辑是NSA警示与科技公司呼吁加快迁移后量子密码。渣打的Kendrick认为，比特币去中心化治理使升级更难协调，在风险被缓解前其主导地位可能下降。现货抛售已反馈到Strategy等加密股权。"
+        },
+        {
+          "rank": 9,
+          "title": "A股视角：中国经济网将MATCH法案最终文本能否落地，与美联储决议并列为下周两大外部变量",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "该法案被市场理解为进一步收紧对华半导体设备与维护限制。在英伟达治理风波与AI杀估值叠加时，国产设备替代是中长期逻辑，短线更可能先表现为波动和主题交易，而不是单日趋势反转。"
+        },
+        {
+          "rank": 10,
+          "title": "Polymarket：黄仁勋在2026年底前再次卸任CEO约15.8%，2027年底前升至约50.5%",
+          "href": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+          "note": "与昨晨相比，年底前概率大致持平，但2027年底合约升至约五成，显示交易员把更多风险放到中期治理结果，而不是周末立即离职。这是人事/治理盘，不是对芯片需求的直接投票。"
+        }
+      ]
+    },
+    {
+      "id": "a_shares",
+      "title": "A 股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "周一承压预览：上周五沪指收3618.69点跌1.24%，深成指跌3.03%，创业板指跌4.48%报2354.09点",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "中国经济网转引《国际金融报》：全天5096只个股收跌、62只跌停，仅460只收涨。这是周末定价的起点，也是观察周一低开后能否快速企稳的参照。"
+        },
+        {
+          "rank": 2,
+          "title": "上周五沪深京成交放量至2.04万亿元，较前一日增加约3959亿元；北证50跌5.73%，科创50跌1.6%",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "放量下跌说明不是单纯缩量阴跌，而是风险偏好回落、获利盘集中离场。上证50仅微跌0.34%，风格仍偏向权重防御、成长承压。"
+        },
+        {
+          "rank": 3,
+          "title": "受访人士：下周盯紧MATCH法案最终文本与美联储决议；基准情景是上半周弱势震荡、下半周有望见底回升",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "若外围扰动持续、政策对冲不及预期，大盘也可能继续横盘。操作建议高度一致：不追高、不加杠杆，把仓位控制在可承受回撤之内。"
+        },
+        {
+          "rank": 4,
+          "title": "行业结构：31个申万一级行业仅家电、食品饮料、银行收红；通信跌逾6%，电子、电力设备、机械跌近4%",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "导火索被归因为OpenAI经营不及预期等外部利空，科技与通信获利盘集中退出。周一若美股期货或港股科技继续偏弱，这一结构大概率延续。"
+        },
+        {
+          "rank": 5,
+          "title": "截至12月3日两融余额升至2.24万亿元，杠杆资金在调整前仍处高位",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "高杠杆叠加放量下跌，容易放大亏钱效应和被动减仓。短线更需观察融资余额是否开始回落，以及成交能否从2万亿水平缩量企稳。"
+        },
+        {
+          "rank": 6,
+          "title": "策略师提醒：若美股AI产业链继续杀估值，A股科技很难走出独立行情",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "童第轶建议把持仓分成三类：有订单业绩支撑的国产算力与半导体设备材料可留底仓；纯题材高位股逢反弹减仓；无现金流亏损标的优先清理。并用红利、食品饮料做对冲。"
+        },
+        {
+          "rank": 7,
+          "title": "纳斯达克自12月6日起延长至约23小时交易，中国经济网称跨市场联动可能放大A股盘中波动",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "新的全球时段于美东周日21:00开启，约合北京时间周一10:00，正好覆盖A股午盘前后。这意味着以往要等美股夜盘的信息，可能更早进入A股定价。"
+        },
+        {
+          "rank": 8,
+          "title": "港股日历：恒生科技指数12月7日由30只扩容至50只，为推出以来最大一次调整",
+          "href": "https://www.caixinglobal.com/2026-12-05/the-week-ahead-dec-7-13-fed-rate-decision-hang-seng-tech-expansion-102511935.html",
+          "note": "财新：这是本周港股结构事件。扩容本身不改变基本面，但可能带来权重再平衡与被动资金调仓，从而影响中资科技股的短期波动和A/H溢价交易。"
+        },
+        {
+          "rank": 9,
+          "title": "周末外部变量增加：比特币续跌、霍尔木兹油轮事件尚待核实，周一开盘需同时看风险偏好与能源价格",
+          "href": "https://www.aa.com.tr/en/middle-east/explosions-fires-reported-aboard-5-oil-tankers-in-strait-of-hormuz-iran/4149162",
+          "note": "A股能源、航空与高贝塔成长对这两条线索都敏感。若只是主题情绪、油价并未大幅跳涨，冲击可能有限；若油价显著重定价，则通胀与风险溢价会一起进入国内定价。"
+        },
+        {
+          "rank": 10,
+          "title": "中期配置口径仍偏分化：超跌硬件科技可关注，同时用高股息和景气顺周期做平衡",
+          "href": "http://finance.ce.cn/stock/gsgdbd/202612/t20261205_3320927.shtml",
+          "note": "受访人士提到光模块、PCB、半导体设备材料，以及创新药、船舶、电力设备、非银等中期方向。AI仍是长周期主线，但内部正在分化，短线更适合等回踩确认，而不是抢反弹。"
+        }
+      ]
+    },
+    {
+      "id": "central_banks",
+      "title": "央行 · 财政",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美联储12月8–9日召开年内最后一次议息，声明料在美东12月9日发布；焦点是沃什记者会与经济预测",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "路透：联储9月三年来首次加息，10月将联邦基金目标区间维持在3.75%–4.00%。市场几乎确定本次再加25个基点至4.00%–4.25%；真正的风险是2027年路径，而不是此次是否行动。"
+        },
+        {
+          "rank": 2,
+          "title": "Polymarket周末定价：12月加息25个基点约96.7%，不变约1.6%，加息50个基点约1.2%，事件成交额约1.08亿美元",
+          "href": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+          "note": "与昨晨约97%/2%相比几乎没有转向。弱非农没有改写这次会议，只是把争论推向“加完这次之后还要走多远”。"
+        },
+        {
+          "rank": 3,
+          "title": "特朗普周五公开要求降低利率，与联储为对抗高通胀而准备加息的主流定价相反",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "路透引述Deutsche的Vedda：市场认为联储落后于曲线，必须加息以重新领先，接着才是“还要加几次”的问题。政治表态会增加噪音，但点阵图仍是机构交易的硬锚。"
+        },
+        {
+          "rank": 4,
+          "title": "11月非农减少6000人、失业率降至4.0%，路透称这不足以阻止下周加息，但会让明年还能加多少变得更可疑",
+          "href": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+          "note": "就业放缓与核心PCE同比3.3%并存，形成“数据转弱、通胀仍高”的两难。若声明或点阵图忽略就业降温、强化持续紧缩，债市和科技股可能同时承压。"
+        },
+        {
+          "rank": 5,
+          "title": "周四美国CPI将公布，赶不上本次议息，但是年末定价2027年路径的关键读数",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "顺序很重要：先议息和点阵图，再看CPI。若两者方向相反，1月合约的波动会大于12月本身。"
+        },
+        {
+          "rank": 6,
+          "title": "印度储备银行周五意外加息50个基点至6.00%，高于路透调查预期的25个基点",
+          "href": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
+          "note": "CNBC：行长Sanjay Malhotra称通胀压力更趋固化和广度上升，主要来自食品与燃料。RBI预计未来三个季度通胀仍高于或接近6%；10年期国债收益率上行约6个基点至7.355%，股市当日仍涨约0.5%。"
+        },
+        {
+          "rank": 7,
+          "title": "渣打认为RBI通胀预测偏鹰，并暗示至少还有两次加息；该行自身仍预计终点利率6.25%，2月再加25个基点",
+          "href": "https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html",
+          "note": "印度10月零售通胀已达6.09%，连续12个月上升；经济增长仍强，二、三季度分别约7.8%、7.9%。这是全球少数仍在加快收紧的主要央行，与美联储“再加一次、路径待定”形成对照。"
+        },
+        {
+          "rank": 8,
+          "title": "Polymarket：2026年不再降息约98.8%；2026年还会再加息约98.6%；2027年1月加息25个基点约53.5%，不变约40.5%",
+          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+          "note": "12月近乎锁定，1月明显分裂。这与路透“弱就业开始动摇明年加息幅度、但挡不住这次行动”的分析一致。议息后若点阵图偏鹰，1月加息概率可能先动。"
+        },
+        {
+          "rank": 9,
+          "title": "中国央行周五已开展8000亿元3个月买断式逆回购（加量续作约3000亿元），周末无新的政策利率调整",
+          "href": "https://www.news.cn/20261203/736941e82782451e8d410d388098e5cd/c.html",
+          "note": "这是年末流动性维稳，不等于下调政策利率。对本周A股和债市而言，国内资金面仍是对冲外部波动的缓冲，而不是新的宽松信号。"
+        },
+        {
+          "rank": 10,
+          "title": "利率市场背景：10年期美债周五回落至约5.02%；本次会议后收益率是重新上行还是继续回落，将决定股债和黄金的联动",
+          "href": "https://m.economictimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+          "note": "弱非农一度缓和金融条件，但若沃什强调通胀风险、点阵图上修2027年利率，收益率可能迅速收回周五降幅。这对成长股估值和黄金周末涨幅能否保持都关键。"
+        }
+      ]
+    },
+    {
+      "id": "commodities",
+      "title": "商品 · 期货",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "比特币周末续跌：CNBC称周六早盘最低见40906.74美元，约一个月内腰斩；周日上午Coinbase现货约43115美元",
+          "href": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "note": "CNBC援引Coin Metrics：该低点为2024年1月以来未见，较11月4日高点约跌50%；稿件刊出时回升至约42887美元。路透周六另报41399.77美元、跌13.8%。不同平台价格有出入，方向一致：跌破5万美元后并未在周末止住。"
+        },
+        {
+          "rank": 2,
+          "title": "抛售主线是AI/量子加密担忧：NSA警示后，渣打将2027年比特币预测从20万美元下调至10万美元",
+          "href": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "note": "OpenAI与Anthropic周六的联合声明，使“加快迁移后量子密码”的叙事继续发酵。渣打强调比特币去中心化治理会让安全升级更难协调。这是主题冲击，不是单日供需数据能解释的波动。"
+        },
+        {
+          "rank": 3,
+          "title": "以太坊周日上午Coinbase现货约1324美元，较周五简报中的约1520–1538美元再下一台阶",
+          "href": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "note": "山寨币与以太坊通常比比特币弹性更大、跌幅也更深。现货周末持续交易，等于把风险资产的压力提前打到周一开盘前。"
+        },
+        {
+          "rank": 4,
+          "title": "加密股权已先受伤：Strategy周五跌9.24%报64.40美元；CNBC称其近一个月跌约50%、本周跌约21%",
+          "href": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "note": "比特币代理股票会在周一补定价。若现货在4.1万–4.3万美元区间震荡，相关个股的缺口和波动可能大于指数本身。"
+        },
+        {
+          "rank": 5,
+          "title": "现货黄金周五上涨：阿纳多卢通讯社报涨1.32%至3783.26美元/盎司；商品市场周末休市",
+          "href": "https://www.aa.com.tr/en/economy/us-stocks-close-sharply-lower-on-surprise-job-losses-ai-sell-off/4148472",
+          "note": "支撑来自弱非农、美债收益率回落和风险偏好下降。周线亦有口径显示黄金连续两周上涨、本周涨幅约3%–4%，但具体合约略有出入。周一若油价因霍尔木兹消息跳涨，黄金可能同时交易避险与实际利率。"
+        },
+        {
+          "rank": 6,
+          "title": "原油周五收跌：WTI约83.15美元跌约1.4%，布伦特约91.63美元跌约1.4%；布伦特周线约跌4%",
+          "href": "https://sharetrader.com.au/news/2026-12-05-gold-and-silver-extend-rebound-after-us-payrolls-fall-while-brent-retreats-the-week-in-commodities",
+          "note": "周五定价时，市场还在消化库存与和谈预期。周六伊朗称霍尔木兹以东五艘油轮起火爆炸后，这一周末收盘价可能在周日夜间期货重开时被重新评估。需把“已经发生的结算价”和“尚未交易的地缘溢价”分开看。"
+        },
+        {
+          "rank": 7,
+          "title": "白银周五仍在约46美元附近；有周报口径称本周涨约5.8%，弹性大于黄金",
+          "href": "https://sharetrader.com.au/news/2026-12-05-gold-and-silver-extend-rebound-after-us-payrolls-fall-while-brent-retreats-the-week-in-commodities",
+          "note": "金银都受益于弱就业后的利率预期回落，但白银还带工业属性。合约和结算时点不同会导致报价不一，不宜把单一周报数字当成所有市场的统一收盘价。"
+        },
+        {
+          "rank": 8,
+          "title": "天然气与铜的周线仍偏强：亨利港周涨约2.7%至约3.58美元，铜周涨约1.1%至约5.58美元/磅",
+          "href": "https://sharetrader.com.au/news/2026-12-05-gold-and-silver-extend-rebound-after-us-payrolls-fall-while-brent-retreats-the-week-in-commodities",
+          "note": "这与周五盘中的短线回落并不矛盾：天然气仍受库存去化等季节因素支撑，铜则对全球需求更敏感。下周若增长担忧升温，工业金属可能比黄金更先走弱。"
+        },
+        {
+          "rank": 9,
+          "title": "Polymarket比特币12月价格盘：跌至4.5万与4.25万美元已100%计价，再跌至4万美元约70%，3.75万美元约50%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "升至5.25万美元的概率回落至约41.5%。预测市场已承认本轮下跌穿越了此前的关键阈值，正在交易下一道整万美元关口，而不是迅速V型反转。"
+        },
+        {
+          "rank": 10,
+          "title": "周末商品期货休市，关注周日夜间重开后油金是否对霍尔木兹消息重新定价",
+          "href": "https://www.aa.com.tr/en/middle-east/explosions-fires-reported-aboard-5-oil-tankers-in-strait-of-hormuz-iran/4149162",
+          "note": "若事件被独立证实并影响通航，油价可能收回部分周线跌幅；若只是单一声明、航运未中断，溢价也可能很快回吐。对国内商品与能源股，这是周一早盘最需要核对的外部价格。"
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "title": "地缘政治",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "伊朗革命卫队海军称，周六晚间霍尔木兹海峡以东五艘油轮在船对船过驳时发生爆炸并严重起火",
+          "href": "https://www.aa.com.tr/en/middle-east/explosions-fires-reported-aboard-5-oil-tankers-in-strait-of-hormuz-iran/4149162",
+          "note": "伊方称这些船只关闭追踪系统、走“未经授权”航线，但未公布船名、原因和伤亡。阿纳多卢通讯社转发了这份声明。这是周末最重要的能源地缘线索，但尚待独立核实。"
+        },
+        {
+          "rank": 2,
+          "title": "德国之声指出伊方说法未能独立证实；英国海上贸易行动处（UKMTO）则通报该区域有三艘船只遇袭",
+          "href": "https://www.dw.com/en/iran-says-5-tankers-struck-by-explosions-in-strait-of-hormuz/a-80151330",
+          "note": "两则口径在数量上并不完全对应，是否为同一批事件仍不清楚。DW并称，自美以今年2月开战以来，霍尔木兹大部分时间接近关闭，通航已较战前大幅下降。对油市而言，关键是通航是否进一步中断，而不是声明本身。"
+        },
+        {
+          "rank": 3,
+          "title": "特朗普周五仍未给出对台140亿美元军售时间表，只称“我们会做决定”",
+          "href": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/06/2003868971",
+          "note": "《台北时报》引述中央社：他是在里根总统图书馆相关行程中回答提问。外界担心华盛顿偏离1982年“六项保证”、就对台军售咨询北京。习近平原定本月中旬赴佛罗里达出席由美方主办的G20，军售决定可能继续被放到峰会互动中权衡。"
+        },
+        {
+          "rank": 4,
+          "title": "特朗普周五还出席了台积电凤凰城扩建开工仪式，随后在里根国防论坛发表讲话",
+          "href": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/06/2003868971",
+          "note": "半导体供应链“在地化”与对台军售、对华出口管制是同一组议题的不同面。在英伟达出口调查升温的周末，这条生产线新闻的象征意义大于即时订单冲击。"
+        },
+        {
+          "rank": 5,
+          "title": "乌克兰首都遇袭：基辅警方称，自12月4日晚起的袭击已造成2人死亡、17人受伤，波及四个区",
+          "href": "https://www.ukrinform.net/rubric-ato/4191932-russian-attacks-on-kyiv-kill-two-injure-17-across-four-districts.html",
+          "note": "乌克兰国家通讯社：死者为第聂伯区两名55岁和62岁男子，伤者年龄在15至83岁之间，包括一名15岁男孩；住宅、行政建筑、车辆和基础设施受损。报道称俄军使用弹道导弹。"
+        },
+        {
+          "rank": 6,
+          "title": "本周外交日历：德国外长12月7日访华，波兰总理12月7–9日访华；G20将于12月中旬在佛罗里达举行",
+          "href": "https://www.caixinglobal.com/2026-12-05/the-week-ahead-dec-7-13-fed-rate-decision-hang-seng-tech-expansion-102511935.html",
+          "note": "财新：德国外长Wadephul将参加第九轮中德外交与安全战略磋商。在对台军售、贸易休战和年末峰会之前，欧洲领导人访华是观察北京外交日程密度的窗口。"
+        },
+        {
+          "rank": 7,
+          "title": "美中贸易休战据先前公开讨论将于2027年1月10日到期，G20期间的元首互动仍是关税路径的观察点",
+          "href": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/06/2003868971",
+          "note": "两人已在5月北京、9月华盛顿和上月深圳APEC多次会面。军售、出口管制与关税若在峰会前同时升温，会对风险资产的政策溢价形成叠加，而不是单一议题定价。"
+        },
+        {
+          "rank": 8,
+          "title": "黄仁勋12月10日将再赴国会闭门听证，出口管制与芯片流向问题已从公司调查延伸到中美技术竞争主线",
+          "href": "https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539",
+          "note": "路透：英伟达在重新评估部分在台受控产品出货，并审查国会听证后的信息披露。这对亚洲半导体供应链的含义，可能不亚于一次常规财报。"
+        },
+        {
+          "rank": 9,
+          "title": "欧洲对俄罗斯“影子船队”的登临与制裁，仍是上周巴黎峰会后的政策执行窗口",
+          "href": "https://www.aljazeera.com/news/2026/12/04/ukraines-western-allies-vow-tougher-clampdown-on-russias-shadow-fleet",
+          "note": "周末没有看到推翻该声明的新官方文件。若霍尔木兹再出航运事故，全球海运与保险成本可能同时受到中东和俄油两条线挤压。"
+        },
+        {
+          "rank": 10,
+          "title": "对市场的含义：周一最先重新定价的是油运风险，其次才是台海军售与年末峰会的中期溢价",
+          "href": "https://www.dw.com/en/iran-says-5-tankers-struck-by-explosions-in-strait-of-hormuz/a-80151330",
+          "note": "在独立核实完成前，不应把伊方五艘油轮的说法直接写成既成封锁升级。但UKMTO已经提到该区域有船只遇袭，足以成为能源期货重开时的风险溢价来源。"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "title": "Polymarket",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "Fed Decision in December：加息25bp约96.7%，不变约1.6%，加息50bp约1.2%，事件成交额约1.08亿美元",
+          "href": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+          "note": "接口读取时间约为北京时间周日早晨。24小时成交仍活跃。弱非农之后，这次会议的定价几乎没有松动，说明预测市场仍把它视为“近乎锁定的加息”。"
+        },
+        {
+          "rank": 2,
+          "title": "What price will Bitcoin hit in December：跌至4.5万与4.25万美元已按100%计价，再跌至4万美元约69.7%，3.75万美元约50.0%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "事件成交约299万美元。升至5.25万美元约41.5%，较昨晨约58%明显下降。阈值已经下移：市场承认4.25万已被击穿，开始交易4万关口，而不是快速回到5万美元上方。"
+        },
+        {
+          "rank": 3,
+          "title": "Jensen Huang out as NVIDIA CEO again：2026年底前约15.8%，2027年3月底约38.5%，6月底约43.5%，2027年底前约50.5%",
+          "href": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+          "note": "年底前合约接近昨晨的16%，但2027年底前升至约五成；当日附近成交明显放量。特朗普仍表态留人，预测市场却把中期离职风险抬高，两者并不矛盾。"
+        },
+        {
+          "rank": 4,
+          "title": "Fed Decision in January（2027年1月）：加息25bp约53.5%，不变约40.5%，降息25bp约1.7%",
+          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+          "note": "相较12月的一边倒，1月仍是最分裂的近端会议。这是议息周真正的尾部风险：如果点阵图偏鹰，1月加息概率可能先上修；如果沃什强调数据依赖，不变合约可能获得买盘。"
+        },
+        {
+          "rank": 5,
+          "title": "How many Fed rate cuts in 2026：0次约98.8%；Another Fed rate hike in 2026：约98.6%",
+          "href": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2026",
+          "note": "预测市场几乎排除年内降息，并认为在12月这次之外仍可能再加。这与特朗普公开要求降息的政治叙事完全相反，也提醒不要把总统表态直接换成利率路径。"
+        },
+        {
+          "rank": 6,
+          "title": "Quantum breaks Bitcoin：2026年底前仅约1.4%，2027年3月底前约4.7%，2027年底前约7.5%",
+          "href": "https://polymarket.com/event/quantum-breaks-bitcoin-by",
+          "note": "现货因加密安全叙事大跌，但预测市场仍认为“量子/AI在短期内真正攻破比特币”的概率不高。更合理的解读是：市场在交易升级协调风险和情绪冲击，而不是已经定价协议被破解。"
+        },
+        {
+          "rank": 7,
+          "title": "Venezuela leader end of 2026：马杜罗留任约94.9%，成交额仍约1.02亿美元量级",
+          "href": "https://polymarket.com/event/venezuela-leader-end-of-2026",
+          "note": "高置信度政治盘，周末变动不大。对油市的含义仍是：委内瑞拉供应政策突变的概率被定价较低，周末油价线索更应看霍尔木兹，而不是加拉加斯。"
+        },
+        {
+          "rank": 8,
+          "title": "12月比特币反弹盘偏弱：升至6万美元约15.3%，升至7万美元约4.3%，升至10万美元约0.7%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "在现货已跌破4.3万美元后，上方反弹阈值被大幅下调。若只看这些合约，市场给的是“继续寻底或高波动横盘”，不是年底前回到牛市区间。"
+        },
+        {
+          "rank": 9,
+          "title": "12月加息事件近24小时成交仍达数百万美元量级，显示周末预测市场并未因现金股市休市而停摆",
+          "href": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+          "note": "利率、比特币和黄仁勋去留是本轮最深的三个盘口。它们提供的是交易员即时赔率，不是官方预测；与现货、期货对照看会更有用。"
+        },
+        {
+          "rank": 10,
+          "title": "综合读法：12月加息几乎锁死，1月分裂，比特币下行阈值已下修，英伟达人事风险被放到2027年",
+          "href": "https://polymarket.com/",
+          "note": "若周三点阵图或记者会打破其中任何一条主线，相关合约会比现金指数更早移动。对热榜读者，这几个盘口是本周最值得对照的实时温度计。"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "name": "华尔街见闻",
+      "sub": "快讯 / 热门",
+      "href": "https://wallstreetcn.com/"
+    },
+    {
+      "name": "财联社",
+      "sub": "电报 / 深度",
+      "href": "https://www.cls.cn/"
+    },
+    {
+      "name": "Reuters",
+      "sub": "World / Markets",
+      "href": "https://www.reuters.com/"
+    },
+    {
+      "name": "Bloomberg",
+      "sub": "Markets / Economics",
+      "href": "https://www.bloomberg.com/"
+    }
+  ]
+}
