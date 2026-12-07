@@ -1,0 +1,498 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-07T07:09:00+08:00",
+  "columns": [
+    {
+      "id": "us_stocks",
+      "title": "美股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "CME期指周日18:00 ET刚重开，公开行情此时仍是周五结算：标普7305点跌1.49%，纳指26937.75点跌2.60%，道指50809点跌0.84%",
+          "href": "https://www.regardsofwallstreet.com/premarket",
+          "note": "现金市场周五收盘为道指50760.79点跌0.77%、标普7297.07点跌1.47%、纳指24186.78点跌2.37%。Yahoo报价的最后成交时间仍是周五约16:00 ET，不宜把尚未出现的跳空写成既成事实。真正的重定价要看随后数小时的Globex成交，以及北京时间10:00开始的股票23/5时段。"
+        },
+        {
+          "rank": 2,
+          "title": "纳斯达克与纽交所Arca等将于美东周日21:00（北京时间周一10:00）开启23/5全球时段，与A股第一次同屏交易",
+          "href": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+          "note": "官方安排是新增约21:00–03:55 ET的全球时段，叠加既有盘前盘后，覆盖约23小时，每日20:00–21:00暂停一小时；常规开收盘仍是09:30–16:00的竞价交叉。CNBC引述分析指出，隔夜流动性可能偏薄、价差走阔，首日更要把夜盘波动与官方收盘区分开。"
+        },
+        {
+          "rank": 3,
+          "title": "本周最大考验仍是美联储12月8–9日议息：声明料在北京时间10日凌晨3点发布，焦点是沃什记者会与点阵图",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "目标区间料由3.75%–4.00%上调25个基点至4.00%–4.25%。Polymarket对加息25个基点的定价约96.9%，周末几乎没有松动。弱非农未能改写此次会议，市场更关心2027年还要加几次。"
+        },
+        {
+          "rank": 4,
+          "title": "英伟达周五收跌7.81%报138.81美元，盘后又跌3.73%报133.63美元；10-Q宽限期截止周三12月9日，与议息同一天",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "公司周五提交12b-25，披露内部控制存在重大缺陷，并计划在5天宽限期内提交季报。截至周末仍未见10-Q入库。23/5开盘后，这份治理折价可能比指数期货更早被交易。"
+        },
+        {
+          "rank": 5,
+          "title": "黄仁勋周四参议院听证披露新细节：他首次公开承认英伟达芯片被走私进入中国，并称与Alice Huang的关系始于公司已在调查Megaspeed之后",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "Yahoo引述其向委员会主席Tim Scott表示：“遗憾的是，我确实相信，装有我们芯片的计算机正在被走私。”参议员Warren当场警告，若证词涉及犯罪应被依法起诉。这些内容会继续影响本周的合规折价，而不只是周末已经消化的延期文件本身。"
+        },
+        {
+          "rank": 6,
+          "title": "博通定于美东12月9日盘后公布2026财年第四季度及全年业绩，电话会约在北京时间10日6时",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "财联社将AI芯片订单与下一财季指引列为主要看点。这是议息和英伟达文件之外，本周对AI资本开支叙事的又一次压力测试。"
+        },
+        {
+          "rank": 7,
+          "title": "周四将公布美国11月CPI；Yahoo引述预期为同比约3.7%、核心约2.9%，该数据赶不上本次议息，但会影响会后路径交易",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "11月非农减少6000人、远低于预期增加约9万人，仍未能降低此次加息概率。JPMorgan的Berro称加息“基本已定价”，真正要看的是2027年还需要怎样的后续收紧。"
+        },
+        {
+          "rank": 8,
+          "title": "比特币周一早晨反弹至约4.61万美元，较前值约4.30万美元上涨约7.3%，高贝塔科技与加密股权或在开盘前先行补定价",
+          "href": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "note": "CNBC引述Coin Metrics：周六早盘一度跌至40906.74美元；Yahoo/Coinbase/Kraken在北京时间约07:06的现货报价约46130–46160美元，当日高点约4.71万–4.73万美元。这是周末唯一已经完成连续交易的风险资产，对周一美股开盘的映射可能先于期指本身。"
+        },
+        {
+          "rank": 9,
+          "title": "台积电将于12月10日公布11月营收，黄仁勋同日出席众议院情报委员会闭门听证，芯片日历在议息后并不空窗",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "财联社称，台积电10月合并营收为新台币5868.9亿元，环比增14.7%、同比增59.7%，创当时新高。11月营收将提供AI需求的最新高频验证，而闭门听证更偏国安与出口管制。"
+        },
+        {
+          "rank": 10,
+          "title": "交易框架：周五科技杀跌后的首个交易日，叠加23/5开局、议息周和英伟达文件截止，基准情形仍是高波动，而不是单边年终行情",
+          "href": "https://www.barrons.com/articles/stock-futures-23-hour-trading-fed-rate-nvidia-huang-c7e39ef0",
+          "note": "现金市场要到美东09:30才重新定价。若只是期货和加密反弹、10-Q或点阵图再出利空，开盘情绪可能很快翻转。先看流动性，再看方向。"
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "title": "X · AI",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "OpenAI与Anthropic联合声明后的新后续：多家科技公司公开支持加速迁移NIST后量子标准，CNBC称比特币周六低点约4.09万美元、周日早约4.40万美元",
+          "href": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "note": "CNBC报道，Amazon、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle和Anthropic等发表声明，支持美国政府敦促尽快迁移到NIST后量子密码标准。两家实验室仍称发现的是既有数学弱点、不构成对公众的即时威胁，也未影响NIST后量子标准，并且不公布方法与确切发现时间。"
+        },
+        {
+          "rank": 2,
+          "title": "路透：NSA正考虑限制AI密码学研究，包括安全许可与重大发现审查，或成为1990年代以来最严的加密管制尝试",
+          "href": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html",
+          "note": "消息人士称，Anthropic相关工作已暂停近两个月。OpenAI与Anthropic在声明中写道，美国实验室并非唯一的研究机构，“放慢正当研究并不会阻止对手做出类似发现”。独立专家则担心，对数学研究施加许可制难以形成垄断。"
+        },
+        {
+          "rank": 3,
+          "title": "Axios：白宫在X上转发两家公司的联合声明，国家情报总监Clayton称这种合作对美国商业领导力与国家安全都必不可少",
+          "href": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models",
+          "note": "Axios还写道，三家前沿实验室曾向NSA表示，在有助于解锁加密的数学上进展快于预期，但并未破解加密；特朗普政府随后要求实验室暂停这一方向的工作。这把周末的安全叙事从“模型发现弱点”推进到了“监管与研究边界”。"
+        },
+        {
+          "rank": 4,
+          "title": "Google宣布，Chrome将自2027年3月15日起不再信任含ECDSA P-256证书机构密钥的证书链，并显示整页警告",
+          "href": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+          "note": "这是联合声明之后，浏览器层面对现有互联网密码学风险的一次具体工程响应。它并不等于“加密已被攻破”，但说明大型平台已开始提前切换信任根，网站需要在期限前更换非P-256的证书。"
+        },
+        {
+          "rank": 5,
+          "title": "英伟达10-Q仍未提交，宽限期截止12月9日；公司已认定内部控制存在重大缺陷，并称普华永道此前对内控有效性的意见不应再被依赖",
+          "href": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "note": "12b-25写明：董事会在调查黄仁勋与前Megaspeed高管Alice Huang的关系、他与公司员工的关系，以及前全球销售主管Ajay Puri与超微前销售负责人的关系，并审查是否违反出口管制。文件称这些缺陷并未导致既有报表错报，但延误本身就是定价因素。"
+        },
+        {
+          "rank": 6,
+          "title": "听证细节成为新的定价材料：黄仁勋承认芯片被走私进入中国，并称相关私人关系始于内部调查启动之后",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "Yahoo写道，这是他首次就此公开作证，现场多次显得不适。对投资者而言，这强化的是出口管制与治理风险，而不是当季已经公布的芯片需求本身。12月10日的众议院情报委员会闭门听证，信息冲击可能不亚于公开会议。"
+        },
+        {
+          "rank": 7,
+          "title": "比特币自加密安全叙事冲击中反弹至约4.61万美元，但仍远低于一个月前水平；渣打上周五已把2027年预测从20万美元下调至10万美元",
+          "href": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "note": "CNBC称，周六低点是2024年1月以来最低，较11月4日高点约跌50%。周一早晨的反弹更像超卖修复：预测市场仍不认为量子或AI会在短期内真正“攻破”比特币，但升级协调风险和情绪冲击还在。"
+        },
+        {
+          "rank": 8,
+          "title": "Politico：旨在收紧对华半导体设备出口的MATCH法案，可能被推迟到明年、等待新一届国会修改过于宽泛的条款",
+          "href": "https://www.politico.com/news/2026/12/06/bill-to-clamp-down-on-chipmaking-equipment-to-china-could-slip-to-next-year-01195097",
+          "note": "参议员Ruben Gallego给出的口径，降低了“本周就会看到最终文本”的短期概率。对A股国产设备主题而言，这更像预期降温，而不是逻辑证伪；真正的外部变量本周仍是美联储和英伟达文件。"
+        },
+        {
+          "rank": 9,
+          "title": "博通业绩与台积电11月营收，将在本周后半段继续检验AI资本开支是否正在放缓",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "在OpenAI经营前景和英伟达治理折价同时存在时，供应链公司的订单和指引，会比实验室安全声明更直接地影响硬件股定价。"
+        },
+        {
+          "rank": 10,
+          "title": "Polymarket：黄仁勋在2026年底前再卸任CEO约12.7%，2027年底前约45.0%，较昨晨明显回落",
+          "href": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+          "note": "昨晨对应合约约为15.8%和50.5%。周末没有出现新的离职消息，预测市场把部分短期人事风险吐了回去，但仍把中期治理结果视为开放问题。这是人事/治理盘，不是对芯片需求的直接投票。"
+        }
+      ]
+    },
+    {
+      "id": "a_shares",
+      "title": "A 股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "周一尚未开盘：上周五沪指收3618.69点跌1.24%，深成指跌3.03%，创业板指跌4.48%报2354.09点，两市成交约2.04万亿元",
+          "href": "https://finance.sina.cn/tech/2026-12-07/detail-inkcfpch6996496.d.html",
+          "note": "新浪早评称开盘情绪大概率偏谨慎，并给出沪指支撑3588点、压力3650点，创业板支撑2310点、压力2400点。这是今日定价的起点，不是已经发生的低开或跌破。"
+        },
+        {
+          "rank": 2,
+          "title": "今日10:00起，纳斯达克等美股交易所的23/5全球时段与A股第一次同屏，午盘前后的跨市场联动可能放大波动",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "财联社提醒，新机制从北京时间12月7日上午10点启动。这意味着以往要等美股夜盘的信息，可能更早进入A股定价，尤其是英伟达、加密相关科技和风险偏好变化。"
+        },
+        {
+          "rank": 3,
+          "title": "恒生科技指数今日开盘起由30只扩容至50只，一次纳入宁德时代、中际旭创、立讯精密、优必选、禾赛等20只，无成分股被剔除",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "21世纪经济报道列出的新纳入名单还包括建滔集团、瑞声科技、胜宏科技、英诺赛科、金山云、壁仞科技、澜起科技、长飞光纤等。扩容本身不改变基本面，但可能带来权重再平衡与被动资金调仓，影响中资科技的短期波动和A/H溢价。"
+        },
+        {
+          "rank": 4,
+          "title": "周末外部变量出现切换：MATCH法案或被推迟到明年，本周A股更需要盯美联储、港股科技和美股夜盘，而不是法案文本落地",
+          "href": "https://www.politico.com/news/2026/12/06/bill-to-clamp-down-on-chipmaking-equipment-to-china-could-slip-to-next-year-01195097",
+          "note": "上周五受访人士曾把MATCH最终文本与美联储决议并列为本周两大外部变量。若法案节奏放缓，短线主题催化减弱，成长股仍要面对海外AI杀估值的情绪传导。"
+        },
+        {
+          "rank": 5,
+          "title": "今日日历：央行与外汇局将公布11月末官方储备资产，发布时间约在16:00；数据出炉前不要把前值当成新读数",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "此前10月末黄金储备7830万盎司，为连续第24个月增持。外汇储备前值约为3.40518万亿美元。这是今日盘中可对证的官方数据，而不是开盘前已经公布的结果。"
+        },
+        {
+          "rank": 6,
+          "title": "本周国内数据窗口：海关总署12月8日公布11月进出口，统计局12月9日公布11月CPI和PPI",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "这两项都会影响对国内需求和物价的定价，但都在美联储决议前后揭晓，市场可能先交易外围、再回看国内数据。"
+        },
+        {
+          "rank": 7,
+          "title": "摩尔线程成为本周最显眼的个股事件：公司称面向大模型训练的全功能GPU已实现2万卡交付，同时面临约506.73亿元解禁",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "财联社转引Wind：下周32股解禁合计超900亿元，摩尔线程-U规模最大，约1.86亿股上市流通，主要为首发原股东和战略配售股份。订单消息与解禁压力可能对国产算力情绪同时发力。"
+        },
+        {
+          "rank": 8,
+          "title": "上周五结构仍是权重防御、成长承压：通信、电子、电力设备和机械领跌，早评认为只要资金继续涌向防御，科技修复就很难一蹴而就",
+          "href": "https://finance.sina.cn/tech/2026-12-07/detail-inkcfpch6996496.d.html",
+          "note": "若港股科技因扩容调仓或外围AI情绪继续偏弱，这一结构周一仍可能延续。操作上更适合观察低开后的承接，而不是抢反弹。"
+        },
+        {
+          "rank": 9,
+          "title": "红利事件：中国银行10派1.19元、交通银行10派1.68元，股权登记日均为12月10日",
+          "href": "https://finance.sina.cn/tech/2026-12-07/detail-inkcfpch6996496.d.html",
+          "note": "在成长承压的环境下，高股息板块仍有短期事件催化。它不能单独决定指数方向，但有助于解释权重相对抗跌的结构。"
+        },
+        {
+          "rank": 10,
+          "title": "指数样本调整将在本周末临近：沪深300更换30只、中证500更换50只、中证1000更换100只，于12月11日收市后生效、14日起交易",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "深市相关指数调整于12月14日单独实施。这更影响周内被动资金和部分个股波动，不是今日开盘的主线，但属于本周A股自己的结构事件。"
+        }
+      ]
+    },
+    {
+      "id": "central_banks",
+      "title": "央行 · 财政",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美联储12月8–9日召开年内最后一次议息，声明料在北京时间12月10日凌晨3点发布，随后沃什举行记者会并公布经济预测与点阵图",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "市场普遍预计加息25个基点，将联邦基金目标区间从3.75%–4.00%上调至4.00%–4.25%。联储9月三年来首次加息，10月暂停。真正的风险是2027年路径，而不是此次是否行动。"
+        },
+        {
+          "rank": 2,
+          "title": "Polymarket周末定价几乎锁定：12月加息25个基点约96.9%，不变约1.7%，加息50个基点约1.1%，事件成交额约1.12亿美元",
+          "href": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+          "note": "接口读取时间约为北京时间周一早晨。近24小时成交约316万美元，说明预测市场并未因现金股市休市而停摆。与昨晨的约96.7%、1.6%、1.2%相比，只是微调，不是方向扭转。"
+        },
+        {
+          "rank": 3,
+          "title": "1月会议仍然分裂：加息25个基点约53.5%，不变约40.5%，降息25个基点约1.4%",
+          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+          "note": "这是议息周真正的尾部风险。若点阵图偏鹰，1月加息概率可能先上修；若沃什强调数据依赖，不变合约可能获得买盘。12月“锁死”、1月“分裂”的格局并未被弱非农打破。"
+        },
+        {
+          "rank": 4,
+          "title": "How many Fed rate cuts in 2026：0次约99.1%；Another Fed rate hike in 2026：约98.3%",
+          "href": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2026",
+          "note": "预测市场几乎排除年内降息，并认为在12月这次之外仍可能再加。这与特朗普公开要求降息的政治叙事完全相反，也提醒不要把总统表态直接换成利率路径。"
+        },
+        {
+          "rank": 5,
+          "title": "11月非农减少6000人、远低于预期增加约9万人，仍不足以改写此次加息定价",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "Yahoo引述JPMorgan的Berro：加息“基本已定价”，因为“通胀仍然太高”，且裁员尚未大面积出现。劳动市场被暂时放到了次要位置，除非下行风险变得更明显。"
+        },
+        {
+          "rank": 6,
+          "title": "周四美国11月CPI是会后交易的关键数据；Yahoo引述预期同比约3.7%、核心约2.9%",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "该数据赶不上本次会议，但会成为检验点阵图是否站得住的第一份物价读数。若再超预期，争论将迅速转到“加完12月、1月怎么办”。"
+        },
+        {
+          "rank": 7,
+          "title": "共同社：日本央行已告知政府，拟在12月17–18日将政策利率从1.25%上调至1.5%，这将是37年来首次在单一年内三次加息",
+          "href": "https://english.kyodonews.net/articles/-/93644",
+          "note": "报道称，若落地，短期政策利率将升至1995年以来最高；背景是油价和日元贬值可能把物价推得更高。最终决定仍要评估包括股市波动在内的市场条件，因此这是高概率指引，还不是已经公布的决议。"
+        },
+        {
+          "rank": 8,
+          "title": "本周是“超级央行周”：除美联储外，加拿大央行12月9日公布决议，澳大利亚、新西兰、瑞士等也将在前后窗口公布利率决定",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "若美日同步收紧、其他央行路径分化，美元和美债的定价仍会更向美联储倾斜，但日元和全球债券波动可能一起上升。"
+        },
+        {
+          "rank": 9,
+          "title": "中国方面，今日先看11月末官方储备资产，11月CPI和PPI要到12月9日才公布，进出口则在12月8日",
+          "href": "https://www.cls.cn/detail/2554149",
+          "note": "不要把尚未发布的物价读数提前写成事实。对国内债券和汇率，储备数据和后续物价、贸易数据是本周自己的日历，不必完全被美联储日程淹没。"
+        },
+        {
+          "rank": 10,
+          "title": "政治与市场的温差仍在：特朗普继续要求降息，预测市场却几乎锁死12月加息，并认为2026年不会出现降息",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "政治施压不会自动改写点阵图，却可能加大议息日的波动。对交易员来说，更需听沃什如何表述2027年，而不是总统希望利率在哪里。"
+        }
+      ]
+    },
+    {
+      "id": "commodities",
+      "title": "商品 · 期货",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "油市带着周末地缘风险重开，但公开行情此时仍是周五结算：WTI 83.15美元，布伦特91.63美元",
+          "href": "https://www.thehindu.com/news/international/two-tankers-catch-fire-off-uae-after-attacks-maritime-agencies/article71780485.ece",
+          "note": "布伦特上周五约跌1.4%，当周约跌4%，说明此前战争溢价并不高。Yahoo在北京时间07:00前后仍显示周五收盘，周末自媒体暗盘不宜当成官方跳空。关键是随后数小时能否把富查伊拉和霍尔木兹消息交易成持续溢价。"
+        },
+        {
+          "rank": 2,
+          "title": "已获独立确认：印度籍油轮MT Desh Viraat 12月5日在阿联酋富查伊拉以东遭不明投射物袭击起火，33名船员全部安全",
+          "href": "https://www.thehindu.com/news/international/two-tankers-catch-fire-off-uae-after-attacks-maritime-agencies/article71780485.ece",
+          "note": "印度港口、航运和水利部长Sonowal确认船员无伤亡。海事机构把事发位置放在富查伊拉以东约18海里，火势随后被扑灭，并称未见环境影响。富查伊拉是绕开霍尔木兹的重要出口，这个地点比未证实的海峡内声明更值得油市优先定价。"
+        },
+        {
+          "rank": 3,
+          "title": "伊革卫周日晚称，一艘关闭追踪、试图在美方空中掩护下离开霍尔木兹的油轮在海峡以东触雷爆炸；船名和伤亡仍未公布，尚待独立核实",
+          "href": "https://aa.com.tr/en/middle-east/iran-says-oil-tanker-exploded-after-hitting-naval-mine-east-of-strait-of-hormuz/4149943",
+          "note": "这是周六“五艘油轮在船对船过驳时起火”声明之后的新口径。UKMTO等机构对近期事件更倾向“投射物袭击”而非水雷，两套说法不要合并写成已经证实的封锁升级。"
+        },
+        {
+          "rank": 4,
+          "title": "红海一侧同时升温：胡塞武装12月5日以弹道导弹击中沙特法拉桑港浮式码头，沙特称损失有限、无人员伤亡，并宣布“决定性军事回应”",
+          "href": "https://www.aljazeera.com/news/2026/12/05/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition",
+          "note": "半岛电视台报道，胡塞随后威胁打击利雅得地标和阿美设施，并警告航空公司沙特领空不安全。法拉桑不是主要出口港，但红海通道与霍尔木兹绕行路线同时承压，会抬升运费和保险的风险溢价。"
+        },
+        {
+          "rank": 5,
+          "title": "黄金期货周五结算3783.3美元；现货有口径称周五收于3795美元，当周上涨约3.84%",
+          "href": "https://www.21jingji.com/article/20261206/herald/b4b7d5c97976ddf539a75aa9e1c827c0.html",
+          "note": "金银同时受益于弱就业后的利率预期回落，以及周末地缘避险。合约、现货和所谓“暗盘”并不相同，开盘前仍应以交易所结算和随后的正式报价为准。"
+        },
+        {
+          "rank": 6,
+          "title": "其他金属与能源的周五结算：白银46.123美元，铜5.6555美元/磅，亨利港天然气3.584美元",
+          "href": "https://www.regardsofwallstreet.com/premarket",
+          "note": "铜价仍处相对高位，对全球需求和风险偏好更敏感；若增长担忧升温，工业金属可能比黄金更先走弱。天然气则更多受季节和库存因素支撑。"
+        },
+        {
+          "rank": 7,
+          "title": "比特币是周末唯一完成连续定价的大类资产：北京时间约07:06现货约46130–46160美元，24小时上涨约7.3%",
+          "href": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "note": "CNBC记录的周六低点约40906.74美元，Yahoo显示此后高点约47126美元。反弹幅度可观，但仍是从深度超卖中的修复，并不等于加密安全叙事已经解除。"
+        },
+        {
+          "rank": 8,
+          "title": "Polymarket比特币12月价格盘随反弹修正：跌至4.25万美元已100%计价，再跌至4万美元约53.7%，升至5.25万美元约53.5%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "昨晨对应的4万美元约为70%，5.25万美元约为41.5%。下行阈值概率明显回落，上方反弹阈值被重新打开，但市场仍给4万关口约一半的定价，并不是单边宣告V型反转结束。"
+        },
+        {
+          "rank": 9,
+          "title": "渣打上周五把2027年比特币预测从20万美元下调至10万美元的背景仍在，反弹更像仓位与情绪修复",
+          "href": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "note": "预测市场“量子/AI在短期内攻破比特币”的概率仍然不高。更合理的读法是：现货在交易升级协调风险和流动性冲击，而不是协议已经被破解。"
+        },
+        {
+          "rank": 10,
+          "title": "对国内商品与能源股：先核对原油是否对已确认的富查伊拉袭击重新定价，再看金银避险是否被跟随，不宜用周末非官方报价做开盘判断",
+          "href": "https://aa.com.tr/en/middle-east/iran-says-oil-tanker-exploded-after-hitting-naval-mine-east-of-strait-of-hormuz/4149943",
+          "note": "若只是声明、通航并未进一步中断，溢价也可能很快回吐。油运、航空和能源股对这两条路径都敏感，但需要价格本身给出证据。"
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "title": "地缘政治",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "周末最扎实的航运事实：印度籍油轮Desh Viraat在富查伊拉锚地附近遭不明投射物袭击，33名船员全部安全",
+          "href": "https://www.thehindu.com/news/international/two-tankers-catch-fire-off-uae-after-attacks-maritime-agencies/article71780485.ece",
+          "note": "印度部长和海事机构已确认这起12月5日的袭击。它发生在霍尔木兹的绕行出口，而不是尚未核实的海峡内部事件，因此对油运风险的含义更直接。"
+        },
+        {
+          "rank": 2,
+          "title": "伊革卫连续发布新声明：周六称五艘油轮在海峡以东过驳时起火，周日又称一艘油轮触雷爆炸，均未公布船名，仍待独立证实",
+          "href": "https://aa.com.tr/en/middle-east/iran-says-oil-tanker-exploded-after-hitting-naval-mine-east-of-strait-of-hormuz/4149943",
+          "note": "阿纳多卢通讯社转发了周日声明，伊方指责船只关闭追踪并寻求美方空中掩护。UKMTO等机构对近期事件的口径更接近投射物袭击，与“水雷”叙事并不自动等同。在核实完成前，不应写成既成的海峡封锁升级。"
+        },
+        {
+          "rank": 3,
+          "title": "沙特与胡塞的冲突在红海升级：法拉桑港浮式码头遭弹道导弹袭击后，联军宣布军事回应，胡塞威胁打击利雅得地标和阿美设施",
+          "href": "https://www.aljazeera.com/news/2026/12/05/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition",
+          "note": "沙特称此次港口袭击损失有限、无人员伤亡，同时拦截了针对发电设施的企图。胡塞还警告航空公司沙特领空不安全。这意味着海湾绕行通道和红海出口可能同时被卷入溢价交易。"
+        },
+        {
+          "rank": 4,
+          "title": "德国外长Wadephul今日访华，出席第九轮中德外交与安全战略磋商",
+          "href": "https://www.mfa.gov.cn/eng/xw/wsrc/202612/t20261204_12073296.html",
+          "note": "行程安排会见王毅，并同商务部和中联部相关负责人接触。议题包括贸易平衡、市场准入、关键矿产与技术，以及中国在推动俄乌谈判中的作用。这是今日开始的外交活动，开盘前不宜写成会谈已经结束。"
+        },
+        {
+          "rank": 5,
+          "title": "波兰总理图斯克12月7日至9日对我国进行正式访问，8日在北京会见赵乐际、习近平并与李强会谈，9日赴上海",
+          "href": "https://world.people.com.cn/n1/2026/1207/c1002-40846599.html",
+          "note": "人民网称此次访问应李强总理邀请。中波和中欧经贸、地区安全与国际形势料将是主要议题。它与德国外长访华叠在一起，是观察年底欧洲对华外交密度的窗口。"
+        },
+        {
+          "rank": 6,
+          "title": "乌克兰首都再遭袭击：12月6日夜间至7日，俄军无人机打击基辅，Desnianskyi区基础设施中弹起火，部分区域停电停暖",
+          "href": "https://newsukraine.rbc.ua/news/russian-strike-hits-infrastructure-facility-1796587625.html",
+          "note": "这是与上周四基辅遇袭不同的新一轮打击。目前关于伤亡的信息仍不完整，不宜把较早报道中的死亡数字直接套用到这次夜间袭击上。"
+        },
+        {
+          "rank": 7,
+          "title": "MATCH法案出现“可能拖到明年”的信号，对华半导体设备限制的短期立法风险下降",
+          "href": "https://www.politico.com/news/2026/12/06/bill-to-clamp-down-on-chipmaking-equipment-to-china-could-slip-to-next-year-01195097",
+          "note": "这并不等于出口管制本身放松，只是国会文本本周落地的概率降低。技术竞争主线仍在，只是日历从“本周看法案”转向“本周看英伟达听证和美联储”。"
+        },
+        {
+          "rank": 8,
+          "title": "黄仁勋12月10日将再赴国会闭门听证，出口管制与芯片流向问题已从公司调查延伸到中美技术竞争主线",
+          "href": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+          "note": "公开听证中他已承认芯片被走私进入中国。闭门会议更偏国安细节，对亚洲半导体供应链的信息冲击，可能不亚于一份常规财报。"
+        },
+        {
+          "rank": 9,
+          "title": "对台军售时间表与佛罗里达G20仍是中期外交溢价，周末没有看到新的官方时间表",
+          "href": "https://www.caixinglobal.com/2026-12-05/the-week-ahead-dec-7-13-fed-rate-decision-hang-seng-tech-expansion-102511935.html",
+          "note": "特朗普上周五仍未给出对台140亿美元军售的明确时点。在德波领导人访华和年末峰会之前，这类议题更可能继续被放到元首互动中权衡，而不是周一开盘的即时变量。"
+        },
+        {
+          "rank": 10,
+          "title": "对市场的含义：周一最先重新定价的是油运和绕行通道风险，欧洲领导人访华是背景，台海军售则仍是中期溢价",
+          "href": "https://www.thehindu.com/news/international/two-tankers-catch-fire-off-uae-after-attacks-maritime-agencies/article71780485.ece",
+          "note": "已经确认的是富查伊拉遇袭和红海港口遭击打；尚未确认的是伊方关于海峡内多艘油轮的具体说法。先交易已核实的事实，再等待船名、通航和保险市场的后续证据。"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "title": "Polymarket",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "Fed Decision in December：加息25bp约96.9%，不变约1.7%，加息50bp约1.1%，事件成交额约1.12亿美元",
+          "href": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+          "note": "接口读取时间约为北京时间周一早晨。近24小时成交约316万美元。弱非农和周末地缘都没有松动这次会议的定价，预测市场仍把它视为“近乎锁定的加息”。"
+        },
+        {
+          "rank": 2,
+          "title": "What price will Bitcoin hit in December：跌至4.25万美元已按100%计价，再跌至4万美元约53.7%，升至5.25万美元约53.5%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "事件成交约352万美元，近24小时约53万美元。与昨晨相比，4万美元合约从约70%回落，5.25万美元合约从约41.5%升至约五成。现货反弹已经被写进赔率，但4万关口仍未被市场放弃。"
+        },
+        {
+          "rank": 3,
+          "title": "Jensen Huang out as NVIDIA CEO again：2026年底前约12.7%，2027年3月底约32.5%，6月底约40.5%，2027年底前约45.0%",
+          "href": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+          "note": "较昨晨的约15.8%、38.5%、43.5%、50.5%全面回落；近24小时成交约24.4万美元。没有新的离职消息后，短期人事风险被吐回一部分，中期治理盘仍未关闭。"
+        },
+        {
+          "rank": 4,
+          "title": "Fed Decision in January（2027年1月）：加息25bp约53.5%，不变约40.5%，降息25bp约1.4%",
+          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+          "note": "与12月的一边倒相比，1月仍是最分裂的近端会议，也是点阵图最容易改写的合约。若沃什释放偏鹰信号，加息腿可能先动；若强调数据依赖，不变合约会更有吸引力。"
+        },
+        {
+          "rank": 5,
+          "title": "How many Fed rate cuts in 2026：0次约99.1%；Another Fed rate hike in 2026：约98.3%",
+          "href": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2026",
+          "note": "预测市场几乎排除年内降息，并认为12月之后仍可能再加。这与“总统要求降息”的政治叙事完全相反，也是本周最不宜用口号替代定价的一组合约。"
+        },
+        {
+          "rank": 6,
+          "title": "12月比特币反弹盘被重新打开：升至5万美元约68.5%，升至6万美元约19.2%，升至7万美元约5.5%，升至10万美元约1.3%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "昨晨上方阈值更弱，当时6万美元约15.3%、7万美元约4.3%、10万美元约0.7%。反弹改善了赔率，但高位合约仍然便宜，说明市场给的是“超卖修复”，不是迅速回到牛市区间。"
+        },
+        {
+          "rank": 7,
+          "title": "Quantum breaks Bitcoin：2026年底前约2.0%，2027年3月底前约4.9%，2027年底前约10.5%",
+          "href": "https://polymarket.com/event/quantum-breaks-bitcoin-by",
+          "note": "较昨晨的约1.4%、4.7%、7.5%略有上升，但绝对水平仍然不高。现货大跌和大涨，更多是在交易安全叙事和流动性，而不是“协议已被破解”本身。"
+        },
+        {
+          "rank": 8,
+          "title": "Venezuela leader end of 2026：马杜罗留任约94.4%，Delcy Rodríguez约5.0%，事件成交额仍约1.02亿美元",
+          "href": "https://polymarket.com/event/venezuela-leader-end-of-2026",
+          "note": "马杜罗合约较昨晨约94.9%略降，次席合约仍远低于主要人物。对油市的含义不变：委内瑞拉供应政策突变的概率被定价较低，周末油价线索更应看海湾与红海航运，而不是加拉加斯。"
+        },
+        {
+          "rank": 9,
+          "title": "12月加息事件近24小时成交约316万美元，比特币价格盘约53万美元，显示周末预测市场仍然活跃",
+          "href": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+          "note": "利率、比特币和黄仁勋去留仍是本轮最深的三个盘口。它们提供的是交易员即时赔率，不是官方预测；与现货、期货对照看会更有用。"
+        },
+        {
+          "rank": 10,
+          "title": "综合读法：12月加息几乎锁死，1月继续分裂，比特币赔率随反弹修正，英伟达人事风险周末回落但仍指向2027年",
+          "href": "https://polymarket.com/",
+          "note": "若周三点阵图、英伟达10-Q或油运消息打破其中任何一条主线，相关合约会比现金指数更早移动。对热榜读者，这几个盘口仍是本周最值得对照的实时温度计。"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "name": "华尔街见闻",
+      "sub": "快讯 / 热门",
+      "href": "https://wallstreetcn.com/"
+    },
+    {
+      "name": "财联社",
+      "sub": "电报 / 深度",
+      "href": "https://www.cls.cn/"
+    },
+    {
+      "name": "Reuters",
+      "sub": "World / Markets",
+      "href": "https://www.reuters.com/"
+    },
+    {
+      "name": "Bloomberg",
+      "sub": "Markets / Economics",
+      "href": "https://www.bloomberg.com/"
+    }
+  ]
+}
