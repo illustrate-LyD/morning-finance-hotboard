@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-18T07:08:00+08:00",
+  "updated_at": "2026-12-19T07:08:00+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -10,63 +10,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "美股全线暴涨：标普500涨3.19%报7196.60点，纳指飙升4.14%报24420.18点，道指大涨1057点（+2.21%）报48973.79点",
-          "href": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html",
-          "note": "CNBC 12月17日收盘；科技与AI板块引领美股连续第二个交易日强势反弹。"
+          "title": "美股三连涨、周线全线收红：标普500涨1.46%报7301.33点，纳指涨1.92%报24888.18点，道指大涨600.84点（+1.23%）报49574.63点",
+          "href": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
+          "note": "CNBC / AP 12月18日收盘；全周标普涨3.33%、纳指涨5.51%、道指涨1.19%，科技股领跑反弹。"
         },
         {
           "rank": 2,
-          "title": "科技股单日市值激增1.5万亿美元：美商务部长卢特尼克称英伟达芯片“不太可能”直接流入中国，英伟达大涨约10%-12%",
-          "href": "https://www.nbcnews.com/business/markets/tech-stocks-gain-15-trillion-value-lutnick-says-unlikely-nvidia-chips-rcna615198",
-          "note": "NBC News / Yahoo Finance 12月17日；卢特尼克赴参议院银行委员会就AI芯片出口管制听证。"
+          "title": "Anthropic 市值突破 2 万亿美元并获纳入纳斯达克 100 指数，提振美股科技与 AI 情绪",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html",
+          "note": "Yahoo Finance 12月18日；成为纳指强势反弹的重要催化。"
         },
         {
           "rank": 3,
-          "title": "AI算力与基础设施链全面回暖：Astera Labs涨13%，Arm涨12%，Bloom Energy涨11%，Nebius涨9%，CoreWeave涨8%",
-          "href": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
-          "note": "CNBC 12月17日；前期回调后资金大举回流AI网络与电力基础设施标的。"
+          "title": "量子计算与网络安全股集体爆发：摩根大通据称定于7月推进后量子加密，Rigetti 涨约12%，IonQ、D-Wave 涨约8%，CrowdStrike 与 Zscaler 涨近6%",
+          "href": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
+          "note": "CNBC 12月18日；Fortinet 涨超5%、Palo Alto Networks 涨超4%，网安ETF（IHAK）大涨5%。"
         },
         {
           "rank": 4,
-          "title": "美光科技（MU）第一财季营收636.1亿美元、经调整EPS 39.93美元超预期并扩大360亿美元回购，但Q2指引仅小幅跑赢预期，盘后跌约5%",
-          "href": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
-          "note": "CNBC 12月17日盘后；预计Q2营收680±15亿美元（预期676.4亿）、经调整毛利率约87%。"
+          "title": "存储芯片板块逆势重挫：美光科技（MU）因Q2营收指引仅小幅超预期收跌约6%-8%，拖累闪迪跌约9%、西部数据跌5%、希捷跌4%",
+          "href": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html",
+          "note": "CNBC / Yahoo Finance 12月18日；Q1业绩超预期但指引未能进一步惊艳市场，引发获利回吐。"
         },
         {
           "rank": 5,
-          "title": "耐克（NKE）第二财季营收110.2亿美元、EPS 0.37美元双双不及预期，北美与大中华区销售额下滑，盘后跌约2%",
-          "href": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
-          "note": "CNBC 12月17日盘后；LSEG一致预期营收111.0亿美元、EPS 0.38美元。"
+          "title": "耐克（NKE）收跌约3%：第二财季营收与EPS双双不及预期，大中华区及北美销售承压",
+          "href": "https://www.newsquawk.com/headlines/daily-us-equity-opening-news-mu-slips-on-cautious-commentary--nke-earnings-disappoint",
+          "note": "Newsquawk / CNBC 12月18日；财报后股价延续盘前弱势。"
         },
         {
           "rank": 6,
-          "title": "Wolfspeed飙升约37%：与美光达成6亿美元300mm碳化硅先进封装合作，美光将租赁其纽约莫霍克谷洁净室",
-          "href": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
-          "note": "CNBC 12月17日；项目预计2028年起助力美光加速美国本土存储先进封装。"
+          "title": "嘉年华邮轮（CCL）大涨约7%：Q4经调整EPS 0.24美元超预期，并宣布将季度股息上调33%至每股0.20美元",
+          "href": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
+          "note": "CNBC 12月18日；Q4营收64.6亿美元基本符合FactSet预期的64.7亿美元，带动邮轮板块走高。"
         },
         {
           "rank": 7,
-          "title": "Moderna与默克联合开发的个体化癌症疫苗联用Keytruda在II期膀胱癌试验达临床扩展标准，两家公司股价走高",
-          "href": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
-          "note": "CNBC 12月17日；Moderna早盘一度大涨，INTerpath-005试验仍在进行中。"
+          "title": "达登餐厅（DRI）飙升近7%带动餐饮股普涨：Olive Garden 同店销售增3.7%超预期，并与 Uber Eats 达成独家合作",
+          "href": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
+          "note": "CNBC 12月18日；Wingstop 涨6%，Dine Brands 涨超5%，Bloomin' Brands 涨超4%。"
         },
         {
           "rank": 8,
-          "title": "苹果（AAPL）收涨0.66%报328.73美元，受85亿美元美光存储芯片协议及科技股普涨带动",
-          "href": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound/",
-          "note": "The Motley Fool 12月17日；大盘科技股反弹背景下稳步收红。"
+          "title": "AppLovin（APP）收涨近7%：Evercore ISI 将目标价由540美元上调至600美元，瑞穗首予“跑赢大盘”及550美元目标价",
+          "href": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
+          "note": "CNBC 12月18日；华尔街多家投行看好其手游广告护城河与消费广告第二增长曲线。"
         },
         {
           "rank": 9,
-          "title": "纽柯钢铁（Nucor）发布强劲四季度盈利指引，预计EPS 6.70-6.80美元远超市场预期的6.30美元，股价涨约3%",
-          "href": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
-          "note": "CNBC 12月17日；钢厂板块盈利能力改善成为主要驱动力。"
+          "title": "Progress Software 因业绩指引疲弱大跌约15%，成为周五跌幅居前的软件股",
+          "href": "https://www.proactiveinvestors.com/companies/news/1103847/market-movers-micron-nike-sandisk-progress-software-1103847.html",
+          "note": "Proactive Investors / CNBC 12月18日；指引逊于市场预期触发抛售。"
         },
         {
           "rank": 10,
-          "title": "哈雷戴维森获富国银行上调评级至“持股观望”、目标价由25美元升至28美元，股价涨4%（年内累涨43%）",
-          "href": "https://www.cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html",
-          "note": "CNBC 12月17日；富国银行看好其销售趋势改善与入门级新车发布。"
+          "title": "埃森哲（ACN）走高，加密概念股随比特币承压回落",
+          "href": "https://www.investing.com/news/stock-market-news/micron-nike-cryptoexposed-stocks-slip-premarket-accenture-rises-5094871",
+          "note": "Investing.com 12月18日；板块轮动明显，资金从存储与加密转向软件、网安及消费。"
         }
       ]
     },
@@ -77,63 +77,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "@AnthropicAI：发布“Claude Conjectures”分子生物学候选发现计划，首批公开数百项科学假设并提供最高1亿美元实验资助",
-          "href": "https://x.com/AnthropicAI/status/2133613460378243115",
-          "note": "发帖账号 @AnthropicAI（12月18日01:21 CST）；CEO @DarioAmodei 亦发帖强调AI发掘生物学数据规律的潜力。"
+          "title": "@OpenAI：发布 GPT-Live-1.2 多模态语音模型，支持实时视频输入、手机屏幕共享及15种新语音，已上线 ChatGPT、Codex 与 API",
+          "href": "https://x.com/OpenAI/status/2133960979360985268",
+          "note": "X 原帖 12月18日（超1.8万赞、240万浏览）；可同时“听、说、看”，推理与指令遵循全面升级。"
         },
         {
           "rank": 2,
-          "title": "@claudeai：Claude桌面端公测“Quick Write”语音输入与代写功能，按住快捷键即可在电脑几乎任意应用中语音转写或起草回复",
-          "href": "https://x.com/claudeai/status/2133624240683589660",
-          "note": "发帖账号 @claudeai（12月18日02:03 CST）；面向Free、Pro、Max与Ultra用户开启公测。"
+          "title": "@GoogleDeepMind：正式发布 Gemini Helium 模型，主打极速与高 token 效率，全面强化编程、推理及多步工作流能力",
+          "href": "https://x.com/GoogleDeepMind/status/2133963958016999919",
+          "note": "X 原帖 12月18日（超1.1万赞）；@demishassabis 称其适合高吞吐与并行子代理，即日起推送至 GeminiApp 与 Antigravity。"
         },
         {
           "rank": 3,
-          "title": "@MistralAI：开源发布Mistral 5 Nano与Flash（代号“NemoChonks”），主打同体量最强开源权重并同步释出磁力链",
-          "href": "https://x.com/MistralAI/status/2133629913743663493",
-          "note": "发帖账号 @MistralAI（12月18日02:26 CST）；另在主帖前已先行公布NemoChonk MXFP4磁力链接。"
+          "title": "@AIatMeta：开源 30B 参数模型 Muse Glimmer 1.5，主打顶级 Agent 与编程性能，支持单张消费级 GPU 的 Mac/PC 本地运行",
+          "href": "https://x.com/AIatMeta/status/2134035004175028414",
+          "note": "X 原帖 12月18日（超3600赞）；延续 Muse Glimmer 高效架构，降低本地部署门槛。"
         },
         {
           "rank": 4,
-          "title": "@OpenAI：发布首份《公共利益影响报告》（Public Benefit Impact Report），围绕推进AGI前沿等四大目标披露进展",
-          "href": "https://x.com/OpenAI/status/2133672576673026071",
-          "note": "发帖账号 @OpenAI（12月18日05:15 CST）；阐述确保AGI造福全人类的具体执行路径。"
+          "title": "@AnthropicAI：更新可验证推理原型 FlashProve，效率提升最高 30 倍，可证明安全护栏已执行且不泄露模型架构",
+          "href": "https://x.com/AnthropicAI/status/2133985631860846733",
+          "note": "X 原帖 12月18日（超3000赞）；面向模型提供方的“可证明推理”加密验证工具。"
         },
         {
           "rank": 5,
-          "title": "@GoogleDeepMind：推出基于Gemma 4的开源生物医学模型EmbeddingGemma for Biomedicine，支持医疗端统一检索X光片、病历与指南",
-          "href": "https://x.com/GoogleDeepMind/status/2133608262620561906",
-          "note": "发帖账号 @GoogleDeepMind（12月18日01:00 CST）；强调敏感医疗数据可保留在本地安全环境内。"
+          "title": "@OpenAI：与 @Etched 合作，AI 模型在28小时内针对训练数据之外的定制芯片架构从零编写并优化 Kimi-K3 MLA 内核至预估性能上限的97%",
+          "href": "https://x.com/OpenAI/status/2134053666172940345",
+          "note": "X 原帖 12月18日；展示前沿模型加速新硬件底层算子与内核开发的能力。"
         },
         {
           "rank": 6,
-          "title": "@perplexity_ai：推出“Perplexity for Engineering”编程智能体，打通本地、远程与云端开发环境并在单一工作区编排前沿模型",
-          "href": "https://x.com/perplexity_ai/status/2133618005741645871",
-          "note": "发帖账号 @perplexity_ai（12月18日01:39 CST）；支持持久化Teammates协同开发。"
+          "title": "@OpenAIDevs：宣布 Skydive（computer）现已支持 Windows 平台，并由 GPT-6.3 Astra 演示发布",
+          "href": "https://x.com/OpenAIDevs/status/2134039628982423836",
+          "note": "X 原帖 12月18日（近2800赞）；桌面端计算机使用能力从 macOS 扩展至 Windows。"
         },
         {
           "rank": 7,
-          "title": "@AIatMeta：通过Meta Model API向开发者开放Muse Realtime Voice端到端语音系统，融合对话语音与具备工具调用能力的推理后端",
-          "href": "https://x.com/AIatMeta/status/2133626130967965841",
-          "note": "发帖账号 @AIatMeta（12月18日02:11 CST）；为@Muse语音体验背后的同款实时语音架构。"
+          "title": "@OpenAI：分享关于“AI 辅助研究中的人类监督”早期研究成果，探讨在 Codex 参与研发时如何保持人类对关键决策的理解",
+          "href": "https://x.com/OpenAI/status/2134016302587035725",
+          "note": "X 原帖 12月18日（超1400赞）；基于 OpenAI 内部研发实践总结前沿 AI 可理解性挑战。"
         },
         {
           "rank": 8,
-          "title": "@nvidia：宣布Mistral新开源的两款NemoChonks模型基于NVIDIA Nemotron 4基础模型训练，其中一款可直接运行于桌面端硬件",
-          "href": "https://x.com/nvidia/status/2133634176046014569",
-          "note": "发帖账号 @nvidia（12月18日02:43 CST）；@NVIDIAAI 同步致谢Nemotron Coalition开源伙伴。"
+          "title": "@OpenAIDevs：发布 GPT-6.3 Astra 72小时世界构建挑战预告（“You can just build worlds. GPT-6.3 Astra. 72 hours.”）",
+          "href": "https://x.com/OpenAIDevs/status/2134018484606509530",
+          "note": "X 原帖 12月18日（超2400赞）；引发海外开发者社区围绕 GPT-6.3 Astra 创意生成的讨论。"
         },
         {
           "rank": 9,
-          "title": "@claudeai：Claude平台面向企业客户公测“零数据留存（ZDR）+ Enterprise Frontier Safeguards”",
-          "href": "https://x.com/claudeai/status/2133640163351777650",
-          "note": "发帖账号 @claudeai（12月18日03:07 CST）；帮助基于Claude平台构建产品的公司向合规客户提供零留存能力。"
+          "title": "@NVIDIAAI：联合学术界发布实时视频生成框架 Causal PDD，实现场景回访一致性并将30秒视频峰值显存直降72%",
+          "href": "https://x.com/NVIDIAAI/status/2134023139621568850",
+          "note": "X 原帖 12月18日；采用双教师蒸馏与每块4步采样，兼顾画质多样性与长时场景记忆。"
         },
         {
           "rank": 10,
-          "title": "@sama：Sam Altman发帖称团队做出了“6.3 astra”，可用140字符提示词生成迷你飞行汽车方案",
-          "href": "https://x.com/sama/status/2133338112294302061",
-          "note": "发帖账号 @sama（12月17日07:06 CST）；单帖获超2.3万点赞，引发海外AI圈热议。"
+          "title": "@mikeyk：宣布向 Claude Pro 用户开放 Claude Profiles 功能；同日 @vllm_project 展示 vLLM-Omni 实时语音打断能力",
+          "href": "https://x.com/mikeyk/status/2134019885009428724",
+          "note": "X 原帖 12月18日；Anthropic 产品负责人 Mike Krieger 宣布上线，面向订阅用户开放个人档案分享。"
         }
       ]
     },
@@ -144,63 +144,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "A股缩量震荡：沪指跌0.17%报3616.04点险守30日线，深成指涨0.07%，创业板指涨0.31%报2366.47点；两市成交1.35万亿元",
-          "href": "https://www.cls.cn/detail/2564806",
-          "note": "财联社12月17日收评；较前一交易日缩量503亿元。"
+          "title": "A股三大指数涨跌互现：沪指涨0.10%报3619.74点，深成指跌0.84%报10722.55点，创业板指跌1.19%报2338.39点",
+          "href": "https://www.cls.cn/detail/2565945",
+          "note": "财联社 12月18日收盘；创业板指高开低走，全市场超3700只个股下跌。"
         },
         {
           "rank": 2,
-          "title": "板块分化：端侧AI、人形机器人、网络安全、量子科技与消费电子领涨；华为算力链、农林牧渔、食品饮料及光伏走弱",
-          "href": "https://www.cls.cn/detail/2565076",
-          "note": "财联社12月17日焦点复盘；科技题材内部轮动加快。"
+          "title": "沪深两市全天成交额约13466亿元（含北交所约13565亿元），较前一交易日微幅缩量约47亿元",
+          "href": "https://finance.sina.com.cn/jjxw/2026-12-18/doc-inkepxni1204426.shtml",
+          "note": "新浪财经 12月18日；尾盘买盘回流托举沪指翻红，成交维持在1.35万亿元附近。"
         },
         {
           "rank": 3,
-          "title": "港股同步收跌：12月17日恒生指数跌0.38%报21872.67点，恒生科技指数微跌0.08%报3553.97点",
-          "href": "https://finance.eastmoney.com/a/202612173957932024.html",
-          "note": "东方财富 / 新华网12月17日港股收盘。"
+          "title": "海南自贸港全岛封关运作满周年叠加20国免签扩容：海南自贸、旅游酒店板块逆势爆发，康芝药业20cm涨停",
+          "href": "https://www.cls.cn/detail/2566156",
+          "note": "财联社 12月18日；国家移民管理局发布6项支持措施，海汽集团、双成药业等多股封板。"
         },
         {
           "rank": 4,
-          "title": "海南自贸港重磅利好：国家移民管理局推出6项支持措施，12月18日起新增摩尔多瓦、老挝等20国公民免签入境海南，停留不超30天",
-          "href": "https://www.cls.cn/detail/2564809",
-          "note": "财联社12月17日；旅游、免税、航空及海南本地股受关注。"
+          "title": "科技成长板块显著回调：AI硬件、CPO、人形机器人及房地产板块跌幅居前，电力板块逆势走强",
+          "href": "https://www.gelonghui.com/live/2818006",
+          "note": "格隆汇 12月18日；高位机器人产业链与算力硬件获利了结，资金转向消费与防御。"
         },
         {
           "rank": 5,
-          "title": "上海印发《加快上海市“人工智能+消费”发展行动方案（2026-2028年）》，加速AI手机、AI眼镜与消费级机器人融合",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "东方财富财经早餐12月18日；明确提出打响具有全球影响力的“上海终端品牌”。"
+          "title": "证监会主席吴清召开专家企业家座谈会，贯彻中央经济工作会议精神，强调稳市场、强监管、促高质量发展",
+          "href": "https://www.cls.cn/detail/2566409",
+          "note": "财联社 12月18日；进一步释放资本市场深化改革与防风险政策信号。"
         },
         {
           "rank": 6,
-          "title": "全国冬季用电负荷连创历史新高：12月15-16日最高达14.64亿千瓦，较上冬极值提高3100万千瓦",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "国家发改委披露；供暖季以来9个省级电网累计41次刷新负荷纪录。"
+          "title": "国有大行重磅出资：工商银行拟出资100亿元、农业银行拟出资50亿元投向中国互联网投资基金",
+          "href": "https://www.yicai.com/news/103497424.html",
+          "note": "第一财经 12月18日晚间公告汇总；两家大行合计150亿元加码数字经济与互联网产业投资。"
         },
         {
           "rank": 7,
-          "title": "红相股份及4名原高管被厦门检方提起公诉：涉连续六年财务造假、欺诈发行证券罪及违规披露重要信息罪",
-          "href": "https://www.cls.cn/detail/2565321",
-          "note": "财联社12月17日盘后公告集锦；四个年度虚增或虚减利润超当期披露总额30%。"
+          "title": "晚间资本运作密集：晶方科技拟发行H股赴港上市；德科立拟发可转债募资不超12亿元用于AI算力项目；裕太微定增获注册批复",
+          "href": "https://finance.eastmoney.com/news/1345,202612183959206040.html",
+          "note": "东方财富网 12月18日晚间公告；半导体与光通信产业链再融资及“A+H”布局提速。"
         },
         {
           "rank": 8,
-          "title": "立讯精密拟不超10亿元收购立铠精密5.0923%股权，持股比例将升至53.105%",
-          "href": "https://www.cls.cn/detail/2565321",
-          "note": "财联社12月17日盘后公告；进一步强化消费电子与精密制造产业链整合。"
+          "title": "强监管处罚与立案：天普股份因虚增营收利润等拟被罚500万元（中昊芯英拟罚850万元）；艾布鲁、扬帆新材控股股东遭证监会立案",
+          "href": "https://m.jrj.com.cn/madapter/stock/2026/12/18205959571655.shtml",
+          "note": "金融界 12月18日晚间公告；天普股份实控人表决权同时受限。"
         },
         {
           "rank": 9,
-          "title": "博实结披露已与两家具身智能企业开展人形机器人组件及灵巧手研发合作；千里科技澄清“JEPA”研究尚处初期探索、未商业化",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "东方财富12月18日早报；另金岭矿业拟1.85亿元转让金钢矿业股权，预计增厚利润1.77亿元。"
+          "title": "美邦服饰股价跌破1元面值，公司发布风险提示称面临面值退市风险",
+          "href": "https://finance.eastmoney.com/news/1345,202612183959206040.html",
+          "note": "东方财富网 12月18日晚间；低价微盘股出清压力持续显现。"
         },
         {
           "rank": 10,
-          "title": "山东披露“十五五”海洋经济目标：力争到2030年海洋生产总值突破2.4万亿元、海洋产业增加值破1万亿元",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "山东省发改委12月17日披露；叠加核技术应用产业指导意见发布，政策题材活跃。"
+          "title": "港股收盘：恒指高开低走收涨0.61%报22006.64点（周线三连跌），恒生科技指数微跌0.03%，南向资金单日净卖出超126亿港元",
+          "href": "https://www.cls.cn/detail/2566217",
+          "note": "财联社 12月18日；全日成交2134.57亿港元，海外加息预期压制港股成长风格弹性。"
         }
       ]
     },
@@ -211,63 +211,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "欧洲央行（ECB）加息25个基点至2.75%（年内第三次加息），以遏制伊朗战事推升的能源与通胀压力",
-          "href": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-          "note": "CNBC 12月17日；主要再融资与边际贷款利率同步升至2.90%与3.15%，市场完全消化再加息25bp预期。"
+          "title": "日本央行以7比2加息25个基点至1.5%，创31年新高且为年内第三次加息（1989年以来最密集紧缩）",
+          "href": "https://apnews.com/article/boj-japan-yen-rate-economy-655a56fd3df89ad97fb37e604f8f859c",
+          "note": "AP News / BBC 12月18日；日央行提及AI需求强劲、中东能源通胀与日元偏弱，暗示2027年仍可能继续收紧。"
         },
         {
           "rank": 2,
-          "title": "英国央行（BoE）意外按兵不动：维持基准利率在4.00%不变，行长贝利领导的委员会与欧央行加息形成分化",
-          "href": "https://apnews.com/article/europe-economy-interest-rates-inflation-59351b1c2d7fcb6d5c946516bd9c9164",
-          "note": "AP News 12月17日；此前市场普遍预期英国央行或跟随收紧。"
+          "title": "日本11月核心通胀升至2.6%、能源价格大涨7.7%，成为日本央行年末再度加息的直接推手",
+          "href": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+          "note": "CNBC 12月18日；通胀黏性与薪资传导支撑政策利率进一步正常化。"
         },
         {
           "rank": 3,
-          "title": "日本央行（BoJ）开启议息会议：市场普遍预计12月18日将加息25个基点至1.50%，创31年新高并释放更多加息信号",
-          "href": "https://www.channelnewsasia.com/business/bank-japan-raise-rates-31-year-high-signal-more-hikes-6724111",
-          "note": "CNA / NHK 12月17日；若落地将成为日本货币政策正常化关键节点。"
+          "title": "日元在日央行加息后仍在161关口附近承压波动，美元创2023年以来最强走势之一",
+          "href": "https://www.cnbc.com/2026/12/18/dollar-yen-price-today-forex-federal-reserve.html",
+          "note": "CNBC 12月18日；美日利差在美联储鹰派预期下依然宽阔，限制日元反弹幅度。"
         },
         {
           "rank": 4,
-          "title": "美国初请失业金人数降至18.1万，追平2026年年内最低水平，劳动力市场维持韧性",
-          "href": "https://apnews.com/article/unemployment-benefits-layoffs-employees-economy-5580b6db038c91dcd77b3406cb38111a",
-          "note": "AP News 12月17日；强劲就业数据令市场维持对美联储鹰派路径的定价。"
+          "title": "美债收益率连续三日走高：10年期美债收益率逼近5%大关报4.985%，2年期升至4.82%，30年期触及5.375%",
+          "href": "https://www.cnbc.com/2026/12/18/treasury-yields-bonds-fed.html",
+          "note": "CNBC 12月18日；市场消化全球央行“再紧缩”与下周PCE通胀数据风险。"
         },
         {
           "rank": 5,
-          "title": "美债收益率连续第二日攀升：10年期美债收益率涨7.42个基点报4.9772%，逼近5%心理关口",
-          "href": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html",
-          "note": "CNBC 12月17日；美股大涨叠加国际油价攀升共同推高长端利率，2年期报4.7956%。"
+          "title": "欧洲央行12月17日紧随美联储加息至2.75%（年内第三次），英国央行则以5比4意外按兵不动维持4%",
+          "href": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+          "note": "CNBC 12月17日；欧美主要央行政策节奏与票委分歧加剧。"
         },
         {
           "rank": 6,
-          "title": "欧美央行政策分化显现：美联储12月9日加息至4.00%-4.25%并暗示2027年继续加息，紧缩周期或长于欧洲",
-          "href": "https://www.axios.com/2026/12/17/fed-ecb-boe-rates-lagarde-bailey",
-          "note": "Axios / Yahoo Finance 12月17日；聚焦拉加德、贝利与美联储之间的政策背离。"
+          "title": "美联储鹰派基调延续：12月9日加息至4.00%-4.25%并暗示2027年再加息两次，市场聚焦下周核心PCE（预期同比+3.3%）",
+          "href": "https://www.investing.com/news/stock-market-news/fed-ecb-boe-and-boj-decisions-shape-global-rate-outlook-for-2027-93CH-5095579",
+          "note": "Investing.com / CNBC 12月18日；利率市场对1月继续加息定价升温。"
         },
         {
           "rank": 7,
-          "title": "欧债与英债收益率显著走高：德国10年期国债收益率涨9.2bp报3.195%，英国10年期站上5.046%",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "东方财富12月18日债市纵览；2年期德债大涨13bp至3.042%，打破12月以来下行通道。"
+          "title": "美国11月联邦预算赤字同比激增28%至1826亿美元，单月净利息支出高达1070亿美元",
+          "href": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
+          "note": "CNBC / 美财政部；高利率环境下债务付息成本持续推升美债供给压力。"
         },
         {
           "rank": 8,
-          "title": "美元指数跌0.54%报106.045，欧元兑美元升至1.0727、美元兑日元回落至161.45；在岸人民币收报6.7123",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "东方财富12月18日外汇市场；欧央行加息及日央行加息预期压低美元。"
+          "title": "中国财政部12月18日招标发行两期附息国债：3年期不超过1100亿元、10年期不超过800亿元",
+          "href": "https://www.cls.cn/detail/2565601",
+          "note": "财联社 12月18日；年末国债平稳发行配合积极财政落地。"
         },
         {
           "rank": 9,
-          "title": "中国财政部发布《政府会计准则制度解释第8号》；北京监管局部署推动财政金融协同促内需政策落地见效",
-          "href": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/index.htm",
-          "note": "财政部官网 / 东方财富12月17日。"
+          "title": "中国政策与美欧日明显分化：中央经济工作会议定调2027年延续“适度宽松”货币政策及更积极财政政策",
+          "href": "https://www.fxstreet.com/news/china-signals-further-monetary-easing-at-central-economic-work-conference-202612101025",
+          "note": "FXStreet；市场预期2027年中国人民银行仍有降准降息空间。"
         },
         {
           "rank": 10,
-          "title": "中国四部门联合出台常态化金融支持乡村振兴机制，帮扶小额信贷额度由5万元升至10万元；央行与证监会强化债市信用评级统一监管",
-          "href": "https://finance.eastmoney.com/a/202612173958058165.html",
-          "note": "12月17-18日；由央行、证监会、金融监管总局及农业农村部协同推进。"
+          "title": "全球进入“再紧缩”周期：美、欧、日三大央行年末接连加息，机构警告2027年高利率环境或超预期拉长",
+          "href": "https://www.bbc.com/news/articles/c5y4jj91yrlyo",
+          "note": "BBC / SBS News 12月18日；能源冲击与通胀反弹迫使发达经济体央行重新收紧。"
         }
       ]
     },
@@ -278,63 +278,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "国际油价强劲上涨：WTI收报80.63美元/桶（盘后至81.23美元、涨3.69%），布伦特报87.37美元/桶",
-          "href": "https://www.cnbc.com/2026/12/17/oil-price-today-wti-brent-hormuz.html",
-          "note": "CNBC 12月17日；霍尔木兹海峡油轮密集遇袭叠加EIA美国原油库存意外减少210万桶。"
+          "title": "国际油价高位分化、周线双双涨超5%：布伦特原油收涨0.40%报90.02美元/桶，WTI微跌0.32%报81.25美元/桶",
+          "href": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+          "note": "CNBC 12月18日结算；地缘风险溢价支撑布油守稳90美元整数关口。"
         },
         {
           "rank": 2,
-          "title": "OPEC重申不认为2027年全球原油市场将出现供应过剩，进一步支撑油价风险溢价",
-          "href": "https://commoditynews.morgandowney.com/news/2026-12-17",
-          "note": "Morgan Downey Commodity News 12月17日汇总。"
+          "title": "波斯湾航运危机升级：伊朗24小时内袭击至少8艘油轮（2月冲突以来单日最高），范围外溢至巴士拉与富查伊拉海域",
+          "href": "https://www.cnbc.com/2026/12/18/oil-price-today-wti-brent-hormuz.html",
+          "note": "CNBC 12月18日；原油运输保险费率与绕航成本预期再度攀升。"
         },
         {
           "rank": 3,
-          "title": "铜价强势重返12,000美元/吨上方：空头回补与美元回落共振，LME期铜收涨360美元报11,998美元/吨",
-          "href": "https://www.mining.com/copper-price-surges-back-above-12000-as-short-sellers-retreat/",
-          "note": "MINING.COM 12月17日；COMEX期铜同步走强至5.48美元/磅附近。"
+          "title": "贵金属承压回落：COMEX 2月黄金期货收跌1.52%报3677.90美元/盎司，3月白银期货跌1.33%报43.14美元/盎司",
+          "href": "https://edgeconsultancykw.com/commodities-wrap-18-december-2026/",
+          "note": "The Edge / CNBC Africa 12月18日；美元走强及美联储1月加息预期压制无息资产。"
         },
         {
           "rank": 4,
-          "title": "黄金大幅反弹：COMEX黄金期货涨2.29%报3,722.0美元/盎司，现货黄金涨1.15%重返3,700.35美元",
-          "href": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013494.html",
-          "note": "Yahoo Finance / AP 12月17日；中东战事升级与美元走软提振避险买盘。"
+          "title": "铜价高位震荡整固：COMEX 3月期铜微跌0.57%报5.45美元/磅，LME期铜在周四大涨3.2%后守稳12000美元/吨附近",
+          "href": "https://www.cnbcafrica.com/markets/commodities",
+          "note": "CNBC Africa / Goodman Macro 12月18日；AI电力与数据中心需求继续托底中长期铜市。"
         },
         {
           "rank": 5,
-          "title": "白银领涨贵金属：COMEX白银期货大涨4.65%报43.71美元/盎司，现货白银涨2.59%报43.50美元/盎司",
-          "href": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013494.html",
-          "note": "Yahoo Finance 12月17日；弹性显著强于黄金。"
+          "title": "铂钯走势分化：铂金期货微涨0.10%报1320.60美元/盎司，钯金期货收跌0.56%报918.30美元/盎司",
+          "href": "https://edgeconsultancykw.com/commodities-wrap-18-december-2026/",
+          "note": "The Edge / CNBC Africa 12月18日结算；贵金属板块整体随金价回调。"
         },
         {
           "rank": 6,
-          "title": "EIA美国天然气库存单周下降550亿立方英尺（55 Bcf），降幅大于市场预期的420亿立方英尺；欧洲TTF气价约68欧元/兆瓦时",
-          "href": "https://www.tipranks.com/news/the-fly-commod/natural-gas-storage-draw-exceeds-forecasts-even-as-futures-slide",
-          "note": "TipRanks / EIA 12月17日；LNG出口需求仍维持高位。"
+          "title": "美国天然气期货收跌1.00%报3.57美元/百万英热，欧洲TTF气价受分化天气模型压制维持区间震荡",
+          "href": "https://www.newsquawk.com/headlines/market-analysis-crude-pares-a-little-of-thursdays-surge-as-the-usd-firms-gold-slips-beneath-thursdays-low-ttf-contained-on-mixed-weather-models",
+          "note": "Newsquawk 12月18日；北半球冬季供暖需求预期出现分歧。"
         },
         {
           "rank": 7,
-          "title": "伦敦基本金属普涨：LME期锡大涨1,440美元报41,728美元/吨，期锌涨116美元报3,508美元/吨，期铝报2,706美元/吨",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "东方财富12月18日商品期货汇总；LME期镍涨170美元报15,057美元/吨。"
+          "title": "EIA 周报显示截至12月11日当周美国商业原油库存减少207.4万桶；OPEC 淡化过剩预测并强调需求韧性",
+          "href": "https://www.goodman-macro.com/en/articles/20261218-commodities/",
+          "note": "Goodman Macro / Morgan Downey 12月18日；基本面去库叠加地缘溢价支撑油价。"
         },
         {
           "rank": 8,
-          "title": "国内能化期货掀涨停潮：PTA、瓶片、短纤、聚乙烯、PX、甲醇、纯苯、乙二醇等8个主力合约涨停，LPG涨近9%、原油涨超8%",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "12月17日国内期市收盘；中东航运与原油供应担忧直接传导至化工链。"
+          "title": "国内商品期货12月18日多数收涨：液化石油气（LPG）涨超5%领涨，多晶硅、瓦楞原纸涨超4%，焦炭跌超3%领跌",
+          "href": "https://www.cls.cn/detail/2565943",
+          "note": "财联社 / 东方财富 12月18日15:00收盘；能化与光伏上游品种表现强势。"
         },
         {
           "rank": 9,
-          "title": "国际农产品全线收涨：CBOT大豆涨1.86%报12.575美元/蒲式耳，豆油涨3.34%，小麦涨0.92%报5.525美元/蒲式耳",
-          "href": "https://walshtrading.com/walsh-daily-recap-at-close-12-17/",
-          "note": "Walsh Trading 12月17日收盘综述；彭博谷物分类指数涨1.26%。"
+          "title": "国内原油期货大涨：上海原油主力合约收涨3.52%报582.4元/桶，映射中东油轮遇袭风险",
+          "href": "https://finance.eastmoney.com/a/202612183958975994.html",
+          "note": "东方财富网 12月18日；内盘油气板块紧跟外盘地缘风险溢价走高。"
         },
         {
           "rank": 10,
-          "title": "锂价与黑色系分化：国内碳酸锂、氢氧化锂期货涨超3%（锂价约9.06万元/吨），国际铁矿石报约82.70美元/干吨",
-          "href": "https://commoditynews.morgandowney.com/news/2026-12-17",
-          "note": "Morgan Downey / 东方财富12月17日。"
+          "title": "国内金属与新能源期货收红：沪铜主力涨1.59%报90880元/吨，碳酸锂涨1.40%报91500元/吨，沪金微涨0.44%报794.08元/克",
+          "href": "https://www.100ppi.com/data/detail-20261218-1268894.html",
+          "note": "生意社 / 上期所 12月18日主力合约收盘数据；铜、锂延续偏强震荡。"
         }
       ]
     },
@@ -345,63 +345,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "伊朗24小时内袭击至少8艘油轮，创美以对伊战事爆发以来单日最高纪录，波斯湾与霍尔木兹海峡航运风险飙升",
-          "href": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
-          "note": "Al Jazeera 12月17日；直接引爆国际油价与国内能化期货飙涨。"
+          "title": "霍尔木兹海峡冲突急剧升级：伊朗革命卫队称两艘油轮起火，24小时内至少8艘油轮遇袭创战事以来新高；胡塞武装袭击沙特吉赞",
+          "href": "https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll",
+          "note": "Al Jazeera 12月18日直播；美以对伊战事外溢至波斯湾及红海关键能源通道。"
         },
         {
           "rank": 2,
-          "title": "一艘沙特关联油轮在吉布提外海沉没，7名船员失踪，红海—亚丁湾航道安全形势进一步恶化",
-          "href": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
-          "note": "AP News 12月17日；事发曼德海峡附近关键能源通道。"
+          "title": "德国在柏林主办八国海事安全会议，聚焦应对俄黑海运粮威胁、伊朗封锁霍尔木兹海峡及胡塞武装红海袭船",
+          "href": "https://apnews.com/article/germany-maritime-security-iran-russia-houthis-3b9c8cabeea340f2e2840462fc15b3e0",
+          "note": "AP News 12月18日；欧洲与地区大国寻求协同护航与能源航道稳控方案。"
         },
         {
           "rank": 3,
-          "title": "欧盟正式通过第22轮对俄制裁方案，并向乌克兰和摩尔多瓦开放其余入盟谈判章节",
-          "href": "https://www.theguardian.com/world/live/2026/dec/17/ukraine-zelenskyy-brussels-europe-russia-eu-serbia-latest-news-updates?page=with%3Ablock-6b239b6f8f088bfa31079ac2",
-          "note": "The Guardian 12月17日布鲁塞尔峰会直播；泽连斯基亲赴布鲁塞尔与会。"
+          "title": "乌克兰再度袭击克里米亚刻赤大桥并短暂中断铁路通行；泽连斯基呼吁将圣诞及新年停火延至1月8日以后",
+          "href": "https://apnews.com/article/russia-ukraine-war-crimea-kerch-bridge-67b475736dba82ecbfade32f78d77e52",
+          "note": "AP News 12月18日；泽连斯基同时提议在阿布扎比举行新一轮谈判。"
         },
         {
           "rank": 4,
-          "title": "欧盟领导人集体声援泽连斯基，应对美国在俄乌冲突立场上向普京靠拢所引发的跨大西洋分歧",
-          "href": "https://apnews.com/article/russia-ukraine-war-zelenskyy-brussels-trump-17f3e3d451d25f20d9a5e1d25f844dc5",
-          "note": "AP News 12月17日；欧洲理事会同步发布涉乌峰会结论文件。"
+          "title": "普京在迈阿密G20峰会视频连线中为对乌战事辩护，俄军近期仍持续对扎波罗热等乌城市发动导弹与无人机袭击",
+          "href": "https://www.aljazeera.com/news/2026/12/18/russia-pounds-ukraines-cities-as-its-forces-struggle-on-the-battlefield",
+          "note": "Al Jazeera 12月18日；特朗普虽促成大规模换俘与短暂休战，但战场烈度仍高。"
         },
         {
           "rank": 5,
-          "title": "特朗普与普京就战和议题展开对话，消息称美方正权衡放松部分俄罗斯石油制裁",
-          "href": "https://ddnews.gov.in/en/trump-putin-talk-of-war-and-peace-as-us-weighs-easing-russian-oil-sanctions/",
-          "note": "DD News 12月17日；美俄接触动向成为能源与地缘市场核心变量。"
+          "title": "中方确认正与美方磋商延长中美关税休战协议，距离2027年1月10日到期仅剩三周",
+          "href": "https://apnews.com/article/china-us-trade-truce-4dc825c0b0ee818de07c81272f585936",
+          "note": "AP News / Fortune 12月18日；佛州G20中美元首会晤后虽未当场官宣，市场预期有望达成短期延期。"
         },
         {
           "rank": 6,
-          "title": "中国商务部确认正推进延长中美关税休战协议，双方经贸团队将落实吉隆坡经贸磋商联合安排进一步延期",
-          "href": "https://apnews.com/article/china-us-trade-truce-4dc825c0b0ee818de07c81272f585936",
-          "note": "AP News / 中国商务部12月17日例行记者会；旨在为两国企业提供稳定预期。"
+          "title": "联合国安理会以13票赞成、中俄弃权通过决议，批准联合国驻黎巴嫩维和部队（UNIFIL）在未来一年分阶段撤出",
+          "href": "https://www.bbc.com/news/articles/c65y1yde4ke1o",
+          "note": "BBC 12月18日；黎以边境维和机制迎来重大转折。"
         },
         {
           "rank": 7,
-          "title": "以色列军方称“预防性射击”数据录入失误导致炮弹击中叙利亚南部联合国维和哨所，致4名尼泊尔维和人员遇难",
-          "href": "https://apnews.com/article/israel-syria-united-nations-d7721e942494a73ffb3611967e407815",
-          "note": "AP News 12月17日；事发联合国脱离接触观察员部队（UNDOF）驻地。"
+          "title": "美国财政部对伊朗能源贸易发动新一轮制裁，将7国12家企业、4名个人及1艘LPG油轮纳入清单",
+          "href": "https://www.streetinsider.com/Reuters/US+issues+Iran-related+sanctions+targeting+petroleum+and+petrochemical+products+trade/27495563.html",
+          "note": "Reuters 12月18日；涉及印度、巴基斯坦及土耳其等国实体，隶属“经济放逐行动”。"
         },
         {
           "rank": 8,
-          "title": "以色列推进约旦河西岸更多定居点住房审批，中东多线紧张局势持续叠加",
-          "href": "https://apnews.com/article/saudi-arabia-houthi-yemen-iran-hormuz-december-17-2026-fe52ff71767eec4d6bbf1ddc672993aa",
-          "note": "AP News 12月17日中东简报。"
+          "title": "欧盟布鲁塞尔峰会高调欢迎并力挺泽连斯基，在特朗普G20疏离表态背景下强化欧洲自主援乌承诺",
+          "href": "https://www.guardonline.com/news/national/ap-news-summary-at-7-29-a-m-est/article_b8b35ab7-272d-5f20-9fff-eaf3f41ee749.html",
+          "note": "AP News 12月18日；跨大西洋对乌政策温差持续扩大。"
         },
         {
           "rank": 9,
-          "title": "俄军对乌克兰发动新一轮袭击造成至少8人死亡，同时俄乌大规模战俘交换仍在推进",
-          "href": "https://www.justsecurity.org/179308/early-edition-december-17-2026/",
-          "note": "Just Security 12月17日早报汇总。"
+          "title": "也门与伊朗局势动荡：胡塞武装称空袭致2名儿童身亡，伊朗一清真寺袭击致4死；德法英土等多国外长呼吁局势降温",
+          "href": "https://apnews.com/article/yemen-houthis-saudis-iran-december-18-2026-90b75080b7fb8cd669023347c276a185",
+          "note": "AP News / Iran International 12月18日；特朗普同期称美国需要国防法案以“在伊朗完成任务”。"
         },
         {
           "rank": 10,
-          "title": "美国参议院通过法案拟禁止中国汽车输美直至2042年，中国外交部敦促美方停止泛化国家安全概念并称将坚决维护中企权益",
-          "href": "https://finance.eastmoney.com/news/1344,202612173958254765.html",
-          "note": "中国外交部12月17日例行记者会；中美在关税休战之外的产业博弈仍存。"
+          "title": "土耳其防长表态愿处置俄制S-400防空系统，土方重返F-35项目及解除CAATSA制裁路线图浮出水面",
+          "href": "https://www.investing.com/news/world-news/turkey-wants-to-dispose-of-russian-s400s-defence-minister-says-5095431",
+          "note": "Reuters / Anadolu Agency 12月18日；若落实或重塑北约南翼防务与美土关系。"
         }
       ]
     },
@@ -412,63 +412,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "美联储2027年1月会议加息25个基点概率升至82.5%（24h成交67.2万美元，累计548万美元）",
+          "title": "美联储 2027 年 1 月利率决议：加息 25 个基点概率升至 82.5%（不加息仅 17.5%）",
           "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-          "note": "Polymarket实时盘口（12月18日07:05 CST）；就业强韧与油价飙升强化继续加息预期。"
+          "note": "事件24h成交约140万美元；市场高度定价美联储1月继续收紧。"
         },
         {
           "rank": 2,
-          "title": "日本央行2026年12月会议加息25个基点概率达99.6%（24h成交18.3万美元）",
-          "href": "https://polymarket.com/event/bank-of-japan-decision-in-december-20260918",
-          "note": "Polymarket实时盘口；市场几乎完全押注日央行周五将政策利率升至1.50%。"
+          "title": "2026 年比特币价格预测：年底前跌至 3 万美元概率仅 2.5%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+          "note": "事件24h成交约71万美元；年底极端下行风险定价处于低位。"
         },
         {
           "rank": 3,
-          "title": "美国在2027年前对伊朗发动入侵概率1.5%（24h成交15.3万美元，累计8,384万美元）",
-          "href": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
-          "note": "Polymarket高流动性地缘盘口；尽管油轮遇袭升级，市场对年内全面地面入侵定价仍低。"
+          "title": "2026 年 12 月比特币价格区间：本月下探 4 万美元概率为 30.6%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "事件24h成交约60万美元；短期波动与4万美元整数关口防守受关注。"
         },
         {
           "rank": 4,
-          "title": "国际原油在2027年3月31日前创历史新高概率5.5%（24h成交13.9万美元，累计119万美元）",
-          "href": "https://polymarket.com/event/crude-oil-all-time-high-by",
-          "note": "Polymarket能源盘口；受霍尔木兹海峡遇袭事件带动交投活跃。"
+          "title": "2028 年美国总统大选胜者盘口持续高成交，成为政治板块最活跃长期合约之一",
+          "href": "https://polymarket.com/event/presidential-election-winner-2028",
+          "note": "事件24h成交约50万美元；资金持续围绕2028大选候选人赔率博弈。"
         },
         {
           "rank": 5,
-          "title": "伊朗现政权在2027年前倒台概率0.4%（24h成交11.6万美元，累计3,388万美元）",
-          "href": "https://polymarket.com/event/will-the-iranian-regime-fall-by-the-end-of-2026",
-          "note": "Polymarket高流动性地缘盘口。"
+          "title": "2028 年美国共和党总统候选人提名盘口交易活跃",
+          "href": "https://polymarket.com/event/republican-presidential-nominee-2028",
+          "note": "事件24h成交约44万美元；党内提名格局受G20及中期政治动向牵动。"
         },
         {
           "rank": 6,
-          "title": "比特币2026年12月内下探35,000美元概率11.5%（24h成交19.0万美元）",
-          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
-          "note": "Polymarket加密盘口；年底前下探35,000美元全年盘概率亦在11.3%附近。"
+          "title": "俄乌停火时间线：2026 年底前停火概率仅 7.8%，2027 年 3 月底前概率为 17.0%",
+          "href": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
+          "note": "事件24h成交约43万美元；刻赤大桥再遭袭击后市场对年内停火保持谨慎。"
         },
         {
           "rank": 7,
-          "title": "2028年美国共和党总统提名热门盘24h成交99.9万美元（累计3,024万美元）",
-          "href": "https://polymarket.com/event/republican-presidential-nominee-2028",
-          "note": "Polymarket政治盘口；为过去24小时非体育类成交额最高市场。"
+          "title": "特朗普会在 2027 年前离任美国总统吗？“否”概率高达 99.7%",
+          "href": "https://polymarket.com/event/trump-out-as-president-before-2027",
+          "note": "事件24h成交约31万美元；距离年底仅剩十余日，盘口趋于确定。"
         },
         {
           "rank": 8,
-          "title": "2028年美国民主党总统提名热门盘24h成交16.6万美元（累计1,572万美元，哈里斯胜率5.7%）",
-          "href": "https://polymarket.com/event/democratic-presidential-nominee-2028",
-          "note": "Polymarket政治盘口。"
+          "title": "美国会在 2026 年入侵古巴吗？“是”概率为 4.5%（“否”95.5%）",
+          "href": "https://polymarket.com/event/will-the-us-invade-cuba-in-2026",
+          "note": "事件24h成交约23万美元；西半球地缘尾部风险盘口仍具关注度。"
         },
         {
           "rank": 9,
-          "title": "2026年底哪家公司拥有最强AI模型：24h成交17.0万美元（Mistral选项概率0.1%）",
-          "href": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
-          "note": "Polymarket科技/AI盘口；伴随Mistral与Anthropic年底密集发布，交投升温。"
+          "title": "Anthropic 估值 2026 年底前触及 2 万亿美元：市场已定价 100.0%",
+          "href": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31",
+          "note": "事件24h成交约19万美元；呼应 Anthropic 市值突破2万亿美元并纳入纳指100。"
         },
         {
           "rank": 10,
-          "title": "中本聪2026年内转移任意比特币概率1.3%（24h成交17.3万美元，累计2,250万美元）",
-          "href": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026",
-          "note": "Polymarket加密长线盘口。"
+          "title": "俄罗斯 2026 年底前宣布新一轮强制动员：概率为 19.8%",
+          "href": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
+          "note": "事件24h成交约19万美元；市场持续跟踪俄乌战事人力动员动向。"
         }
       ]
     }
