@@ -1,0 +1,498 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-12-20T07:05:00+08:00",
+  "columns": [
+    {
+      "id": "us_stocks",
+      "title": "美股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美股三连涨、周线全线收红：标普500涨1.46%报7301.33点，纳指周涨5.51%领跑反弹",
+          "href": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212032624.html",
+          "note": "Yahoo Finance 12月18日收盘；标普500全周涨3.33%、道指周涨1.19%报49574.63点，创近两年最佳三连涨表现。"
+        },
+        {
+          "rank": 2,
+          "title": "标普500今年虽现8个月下跌仍有望收涨：年内累计涨约6.7%，科技反弹化解年中调整",
+          "href": "https://www.cnbc.com/2026/12/19/sp-500-2026-eight-down-months.html",
+          "note": "CNBC 12月19日；市场在利率预期与AI资本开支震荡中维持年度正收益，距离10月高点仍差约6%。"
+        },
+        {
+          "rank": 3,
+          "title": "Anthropic 市值突破2万亿美元，将于12月21日正式纳入纳斯达克100指数",
+          "href": "https://www.businesstoday.in/markets/story/anthropic-tops-2-trillion-valuation-ahead-of-nasdaq-100-debut-overtakes-meta-tsmc-574486-2026-12-19",
+          "note": "BusinessToday 12月19日；周五单日暴涨12.78%报155.07美元，市值超越Meta与台积电，指数纳入料带来约187亿至190亿美元被动买盘。"
+        },
+        {
+          "rank": 4,
+          "title": "Cloudflare 签下86亿美元7年期AI基础设施大单，创公司史上最大合同并上调营收指引",
+          "href": "https://finance.yahoo.com/markets/stocks/article/cloudflare-stock-jumps-after-landing-an-86b-ai-deal-its-biggest-ever-154118466.html",
+          "note": "Yahoo Finance；合同涵盖79亿美元CPU算力与超7.5亿美元云服务，带动NET股价大涨约10%。"
+        },
+        {
+          "rank": 5,
+          "title": "科技七巨头周线强势修复：特斯拉全周涨12.65%、英伟达周涨10.73%，苹果微跌0.26%",
+          "href": "https://www.ieconomy.io/en/us-stocks-today-2026-12-19",
+          "note": "美股收盘汇总 12月19日；周五单日特斯拉涨4.60%、微软涨2.95%、苹果涨2.75%、英伟达涨2.50%。"
+        },
+        {
+          "rank": 6,
+          "title": "下周迎圣诞缩短交易周：周三11月PCE通胀与Q3终值GDP成焦点，“圣诞老人行情”受瞩目",
+          "href": "https://finance.yahoo.com/economy/policy/articles/inflation-data-headlines-holiday-shortened-100314929.html",
+          "note": "Yahoo Finance 12月19日；市场预期11月核心PCE同比3.3%，美股周五因圣诞休市，12月24日起开启传统圣诞行情窗口。"
+        },
+        {
+          "rank": 7,
+          "title": "美联社展望本周美股：通胀黏性与消费者信心成华尔街核心定价变量",
+          "href": "https://apnews.com/article/inflation-consumer-confidence-fed-economy-496590756f9fb0e0e5685204a1f4de36",
+          "note": "AP News 12月19日；在2026年美联储两度加息背景下，个人收入与消费数据将直接影响2027年1月议息预期。"
+        },
+        {
+          "rank": 8,
+          "title": "美光（MU）绩后收跌6.2%拖累芯片板块短线分化，但大盘仍实现三连阳",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html",
+          "note": "Yahoo Finance 12月18日；美光业绩亮眼但指引未能进一步超预期引发获利回吐，英伟达则迅速企稳反弹。"
+        },
+        {
+          "rank": 9,
+          "title": "Anthropic 宣布下代 Opus 起封锁预训练研究，据称下一轮大型预训练至少推迟6周",
+          "href": "https://www.latentnow.com/briefings/2026-12-19-marketclose/",
+          "note": "LatentNow 12月19日；引发华尔街对前沿模型算力效率跃升与AI安全护城河的激烈讨论。"
+        },
+        {
+          "rank": 10,
+          "title": "CNBC 复盘华尔街剧烈震荡一周：从利率恐慌抛售到科技股绝地反击，联邦快递受节日物流提振",
+          "href": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html",
+          "note": "CNBC 12月19日；节日购物季包裹量高于常规峰值约80%，消费物流与AI算力主线并行。"
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "title": "X · AI",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "@scaling01：转引 Anthropic 新规称「下代 Opus 起全面封锁 LLM 预训练数据、架构、优化器与缩放研究」",
+          "href": "https://x.com/scaling01/status/2134111573098549309",
+          "note": "获3922赞、297转；作者进一步解读称其内部 Model 7 可能发现多项算力倍增器，大幅压低训练与推理成本。"
+        },
+        {
+          "rank": 2,
+          "title": "@Thom_Wolf（Hugging Face 联合创始人）：回击 Anthropic 封锁研究，调侃应推出「仅排除 Anthropic 员工」的开源协议",
+          "href": "https://x.com/Thom_Wolf/status/2134292257842884803",
+          "note": "获3156赞、235转；折射开源社区对头部闭源实验室收紧模型研究权限的强烈反弹。"
+        },
+        {
+          "rank": 3,
+          "title": "@gdb（OpenAI 总裁 Greg Brockman）：宣布实时计算机操作模式 Skydive 登陆 Windows 端 ChatGPT 桌面应用",
+          "href": "https://x.com/gdb/status/2134179540150935869",
+          "note": "获3007赞；另据 @testingcatalog 披露，1月2日前 Plus 与 Business Standard 用户每周可免费体验最多60分钟。"
+        },
+        {
+          "rank": 4,
+          "title": "@PrimeIntellect：发布原生递归语言模型（RLM）INTELLECT-4，总参数284B/激活13B，MIT 协议开源权重",
+          "href": "https://x.com/PrimeIntellect/status/2134141352564969675",
+          "note": "获2501赞、261转；主打长程编程、知识工作与多智能体编排，已在 Prime Agent 免费开放并获 vLLM 首日支持。"
+        },
+        {
+          "rank": 5,
+          "title": "@amasad（Replit CEO）：解读行业动向称 AI 即将令模型预训练效率大幅跃升、成本显著下降并降低准入门槛",
+          "href": "https://x.com/amasad/status/2134173987920113918",
+          "note": "获1347赞；指出尽管相关能力眼下仍被头部实验室管控，但长期看对整个开发者生态令人振奋。"
+        },
+        {
+          "rank": 6,
+          "title": "@rasbt（Sebastian Raschka）：发布长文盘点近期 AI 前沿——循环 Transformer、DGX Spark 跑 Qwen4 与开源权重差距",
+          "href": "https://x.com/rasbt/status/2134293493237362854",
+          "note": "获562赞、73转；系统梳理过去数周14项大模型架构演进与端侧部署核心进展。"
+        },
+        {
+          "rank": 7,
+          "title": "@testingcatalog：曝光 Mistral AI 正在开发面向 Mistral Vibe 的主动式 AI 智能体「Bytes」",
+          "href": "https://x.com/testingcatalog/status/2134287166633382379",
+          "note": "获517赞；支持用户自定义或复用模板创建智能体，隐藏界面中已出现图标定制与「Hire」雇佣入口。"
+        },
+        {
+          "rank": 8,
+          "title": "@perplexity_ai：Gemini Helium 正式上线 Perplexity，称前沿知识工作基准领先 Claude Opus 5.5 达43%且成本低32%",
+          "href": "https://x.com/perplexity_ai/status/2134086822766759970",
+          "note": "获506赞；在 Extra High 推理档位得分23.3%对比16.3%，已向 Search 与 Computer 模型选择器开放。"
+        },
+        {
+          "rank": 9,
+          "title": "@vllm_project：vLLM 主分支正式支持 Mistral 5 Nano 与 Flash（NemoChonks），由 Mistral 与 NVIDIA 联合预训练",
+          "href": "https://x.com/vllm_project/status/2134080264263602257",
+          "note": "获178赞；基于 Nemotron 4 基座模型通过 Nemotron Coalition 联合预训练，现已开放部署测试。"
+        },
+        {
+          "rank": 10,
+          "title": "@NVIDIAAI：开源安全研究框架 Open Computer Agent（NOCA），探索五项模型外部控制机制约束 AI 智能体越界",
+          "href": "https://x.com/NVIDIAAI/status/2134419454968971293",
+          "note": "获130赞；为开发者提供可测试与持续改进的开源安全护栏框架，助力智能体保持在授权范围内运行。"
+        }
+      ]
+    },
+    {
+      "id": "a_shares",
+      "title": "A 股",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "证监会主席吴清召开上市公司及机构专家座谈会：强调一体推进防风险、强监管、促高质量发展",
+          "href": "https://www.cls.cn/detail/2566703",
+          "note": "财联社 12月19日；听取深化投融资综合改革及明年资本市场工作建议，助力稳就业、稳企业、稳市场、稳预期。"
+        },
+        {
+          "rank": 2,
+          "title": "证监会严肃查处中昊芯英、天普股份重大违法案件，拟合计罚没3.9亿元",
+          "href": "https://m.21jingji.com/article/20261219/herald/4ee6445bfe1187359cadc6fb4860b148.html",
+          "note": "21财经 12月19日；涉嫌财务造假、重大遗漏披露及内幕交易，系收购方财务造假首例行政处罚。"
+        },
+        {
+          "rank": 3,
+          "title": "工行、农行拟合计出资150亿元参投中国互联网投资基金（总规模1000亿元）",
+          "href": "https://www.cls.cn/detail/2566703",
+          "note": "财联社 12月19日；工行出资100亿元、农行出资50亿元，重点投向人工智能、网络安全等硬科技领域。"
+        },
+        {
+          "rank": 4,
+          "title": "财政部：1-11月证券交易印花税收入2675亿元，同比增长44.2%",
+          "href": "https://finance.sina.com.cn/china/2026-12-18/doc-inkepxpf9432417.shtml",
+          "note": "新浪财经 / 财政部 12月18日；反映年内A股交投活跃度较去年同期显著提升。"
+        },
+        {
+          "rank": 5,
+          "title": "科创半导体ETF华夏27个交易日内七度举牌科创板巨头，最新增持沪硅产业至5%",
+          "href": "https://m.jrj.com.cn/madapter/stock/2026/12/19080559573365.shtml",
+          "note": "金融界 / 澎湃新闻 12月19日；此前已举牌安集科技、芯源微、中科飞测等6家，本周全市场ETF净流入超524亿元。"
+        },
+        {
+          "rank": 6,
+          "title": "下周37只A股迎来解禁、合计市值392亿元，2只新股将启动申购",
+          "href": "https://www.stcn.com/article/detail/4388285.html",
+          "note": "证券时报 12月19日；优迅股份解禁70.14亿元居首、海看股份56.21亿元次之；宇隆科技（12/22）、鑫巨宏（12/23）申购。"
+        },
+        {
+          "rank": 7,
+          "title": "周末多家上市公司密集释放增持回购与并购利好：金杯电工拟3.15亿元收购佳腾电业75%股权",
+          "href": "https://stock.10jqka.com.cn/20261219/c683065055.shtml",
+          "note": "同花顺财经 12月19日；ST华谊、电投绿能、西高院获增持，名家汇、重庆钢铁、深科达拟回购，宜安科技获镁骨螺钉生产许可。"
+        },
+        {
+          "rank": 8,
+          "title": "周末风险公告集中披露：艾布鲁、扬帆新材遭证监会立案，红相股份被提起公诉",
+          "href": "https://www.sina.cn/news/detail/5377990084789005.html",
+          "note": "新浪财经 12月19日；*ST仕净涉处罚与造假风险，江淮汽车启动尊界V800召回，个股消息面分化显著。"
+        },
+        {
+          "rank": 9,
+          "title": "摩根资管周末发声看多A股：低估板块具备重定价空间，关注明年3月美联储加息见顶窗口",
+          "href": "https://finance.sina.com.cn/headline/2026-12-20/doc-inketkhc8492583.shtml",
+          "note": "新浪财经 12月20日；中信证券亦称非AI低估值板块已具修复基础，建议聚焦AI与能源化工主线。"
+        },
+        {
+          "rank": 10,
+          "title": "国务院常务会议部署公立医院改革、预算管理制度改革及安全生产工作",
+          "href": "https://www.cls.cn/detail/2566703",
+          "note": "财联社 12月19日；下周公开市场另有2560亿元逆回购到期，关注周一12月LPR报价落地。"
+        }
+      ]
+    },
+    {
+      "id": "central_banks",
+      "title": "央行 · 财政",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "欧央行与日本央行接连加息，10年期美债收益率单周跳升10bp逼近5%关口（报4.98%）",
+          "href": "https://etf.net/news/ecb-bank-of-japan-raise-rates-2026-12-19",
+          "note": "ETF.net 12月19日；超级央行周全球紧缩潮重燃，利率期货对美联储1月再加息25bp定价升至约85%。"
+        },
+        {
+          "rank": 2,
+          "title": "日本央行以7比2加息25bp至1.50%创1995年以来31年新高，植田和男暗示继续加息",
+          "href": "https://apnews.com/article/boj-japan-yen-rate-economy-655a56fd3df89ad97fb37e604f8f859c",
+          "note": "AP News / BBC 12月18日；日央行创1989年以来年度最多加息纪录，强调日元疲软持续推升国内通胀。"
+        },
+        {
+          "rank": 3,
+          "title": "美元创2023年以来最佳单周走势，日元在日央行加息后仍于161.50附近承压震荡",
+          "href": "https://www.cnbc.com/2026/12/18/dollar-yen-price-today-forex-federal-reserve.html",
+          "note": "CNBC 12月18日；美日利差高位运行叠加美联储鹰派预期，令日元汇率反弹受限。"
+        },
+        {
+          "rank": 4,
+          "title": "欧洲央行将存款利率上调25bp至2.75%，拉加德称政策处于高度不确定性迷雾中",
+          "href": "https://www.investing.com/news/economy-news/boe-rate-pause-ecb-hike-open-door-to-possible-policy-divergence-from-fed-5093231",
+          "note": "Reuters / Investing.com 12月18日；未预先承诺后续路径，市场普遍预期下一次加息窗口在明年3月。"
+        },
+        {
+          "rank": 5,
+          "title": "英国央行以5比4意外维持基准利率于4.00%不变，但释放明年2月加息信号",
+          "href": "https://www.bnnbloomberg.ca/business/economics/2026/12/18/global-central-banks-enter-2027-at-different-hike-speeds/",
+          "note": "BNN Bloomberg / Reuters 12月18日；全球主要央行步入2027年呈现明显不同的加息节奏分化。"
+        },
+        {
+          "rank": 6,
+          "title": "纽约联储主席威廉姆斯警告 AI 驱动的投资热潮推升通胀，预计2027年需进一步加息",
+          "href": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261215",
+          "note": "纽约联储官网 / CNBC；威廉姆斯预计通胀仍高企至3.75%附近，美联储12月已加息25bp至4.00%-4.25%。"
+        },
+        {
+          "rank": 7,
+          "title": "美国2027财年前两月财政赤字飙升至5870亿美元、同比扩大28%，利息支出成最大拖累",
+          "href": "https://finance.yahoo.com/economy/policy/articles/us-racks-587-billion-deficit-190208483.html",
+          "note": "Yahoo Finance / CNBC；单月净利息支出达1070亿美元，最高法院裁决退税后关税收入大降37%至390亿美元。"
+        },
+        {
+          "rank": 8,
+          "title": "中国12月LPR明日公布：市场预计连续第19个月按兵不动，中美利差维持约350bp",
+          "href": "https://sembr.live/digests/cn-macro-20261219/",
+          "note": "中国宏观追踪 12月19日；人民币国债收益率曲线平坦化至近十年3%分位以下，央行侧重利率走廊与存款定价传导。"
+        },
+        {
+          "rank": 9,
+          "title": "中央财办定调2027年政策组合：货币政策连续第三年「适度宽松」，财政支出只增不减",
+          "href": "https://flash.jin10.com/detail/20261214170736911800",
+          "note": "金十数据；与美欧日央行紧缩形成鲜明背离，明确明年综合运用降准降息与结构性工具支持科技创新与消费。"
+        },
+        {
+          "rank": 10,
+          "title": "12月超级央行周盘点：全球五家央行加息、三家按兵不动，高利率环境跨入2027年",
+          "href": "https://fxrecap.com/forex-news/top-stories/december-central-bank-decisions-recap",
+          "note": "FX Recap 12月19日；美、欧、日同步收紧推高全球无风险利率中枢，考验明年全球债市与风险资产估值。"
+        }
+      ]
+    },
+    {
+      "id": "commodities",
+      "title": "商品 · 期货",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "布伦特原油重返90美元关口、全周大涨超5.5%，伊朗升级霍尔木兹海峡油轮袭击引爆地缘溢价",
+          "href": "https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/",
+          "note": "The National 12月19日；布油2月合约收报90.02美元/桶，WTI收报81.25美元/桶，布伦特较WTI溢价扩大至9.32美元。"
+        },
+        {
+          "rank": 2,
+          "title": "霍尔木兹海峡战争险保费飙升至船价约7%，一艘1亿美元油轮单次通行保费高达700万美元",
+          "href": "https://www.businesstimes.com.sg/international/new-wave-attacks-hormuz-insuring-tankers-gulf-just-got-more-expensive",
+          "note": "The Business Times 12月19日；单日至少8艘油轮遇袭，部分亚洲买家正寻求扩大拒收延期原油的合同权利。"
+        },
+        {
+          "rank": 3,
+          "title": "高盛警告中东油轮航运痛感将长期延续：冲突结束前海运运费难以回落",
+          "href": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Warns-of-Prolonged-Pain-for-Oil-Shippers.html",
+          "note": "OilPrice.com 12月19日；霍尔木兹海峡通航量仍较战前低约80%，油轮绕行与运力紧张持续推高能源到岸成本。"
+        },
+        {
+          "rank": 4,
+          "title": "维多集团（Vitol）：霍尔木兹危机已给全球 LNG 市场留下持久风险溢价，卡塔尔出口仍受阻三分之二",
+          "href": "https://oilprice.com/Latest-Energy-News/World-News/Vitol-Says-Hormuz-Crisis-Has-Left-a-Lasting-Risk-Premium-on-LNG.html",
+          "note": "OilPrice.com 12月19日；冬季取暖高峰叠加中东液化天然气供应中断，欧亚气价弹性显著放大。"
+        },
+        {
+          "rank": 5,
+          "title": "纽约黄金回吐前日60%涨幅跌至约3678美元/盎司，受美元走强与加息预期压制连跌两周",
+          "href": "https://www.goodman-macro.com/en/articles/20261219-commodities/",
+          "note": "Goodman Macro 12月19日；COMEX 白银同步走弱至42.89-43.14美元/盎司，高利率削弱无息贵金属吸引力。"
+        },
+        {
+          "rank": 6,
+          "title": "贝克休斯：截至12月18日当周美国石油钻井数增至476口（周增4口），总钻井数升至612口",
+          "href": "https://www.aa.com.tr/en/energy/oil/us-oil-rig-count-up-by-4-in-week-ending-dec-18/61637",
+          "note": "AA / Baker Hughes 12月19日；总钻井数较去年同期增加70口，高油价刺激美国页岩油气资本开支回升。"
+        },
+        {
+          "rank": 7,
+          "title": "铜价偏弱震荡：LME 3个月期铜报11968美元/吨，COMEX 铜收于5.45美元/磅附近",
+          "href": "https://www.ieconomy.io/en/gold-and-oil-today-2026-12-19",
+          "note": "市场行情 12月19日；沪铜主力报91210元/吨微涨0.05%，工业金属在美元走强与供应偏紧之间拉锯。"
+        },
+        {
+          "rank": 8,
+          "title": "铁矿石录得连续第二周下跌：新交所1月合约报86.60美元/吨逼近四年低点，铁水产量创9个月新低",
+          "href": "https://www.mining.com/web/iron-ore-price-set-for-second-weekly-loss-as-hot-metal-output-hits-nine-month-low/",
+          "note": "Mining.com 12月19日；淡水河谷高管则称高企的海运运费有望在2027年为矿价提供底部支撑。"
+        },
+        {
+          "rank": 9,
+          "title": "OPEC+ 推迟产量决议至2027年6月，EIA 预计2027年布伦特均价维持85美元/桶",
+          "href": "https://www.eia.gov/Outlooks/Steo/Report/Global_Oil.Php",
+          "note": "EIA / MarketReadings；IEA 称11月全球石油供应减少230万桶/日，EIA 预计2027年全球需求反弹190万桶/日。"
+        },
+        {
+          "rank": 10,
+          "title": "碳酸锂与农产品分化：锂辉石月跌19.3%至1197.9美元/吨，CBOT 大豆报1272美分、小麦受黑海风险支撑",
+          "href": "https://kimkj.com/zh/281-2/?mod=document&uid=25512",
+          "note": "全球大宗商品周报 12月19日；锂盐受供给过剩承压，黑海航运受阻令小麦价格延续偏强格局。"
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "title": "地缘政治",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "伊朗革命卫队升级霍尔木兹海峡袭击：瞄准船对船石油过驳，自周日以来已击中14艘船只含一艘中国籍货轮",
+          "href": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping",
+          "note": "Al Jazeera / Washington Post 12月19日；海峡通航量维持战前约两成水平，打击范围正向富查伊拉与伊拉克扩展。"
+        },
+        {
+          "rank": 2,
+          "title": "法新社调查：霍尔木兹海峡遇袭船只系遭无人机或导弹打击，而非伊朗宣称的水雷",
+          "href": "https://www.afp.com/en/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis",
+          "note": "AFP 12月19日；伊朗宣布进入霍尔木兹海峡航运管控“新阶段”，12月19日再有油轮爆炸起火。"
+        },
+        {
+          "rank": 3,
+          "title": "德国柏林主办八国外长海事安全会议：谴责伊朗封锁霍尔木兹、俄方黑海袭船及胡塞武装红海袭击",
+          "href": "https://apnews.com/article/germany-maritime-security-iran-russia-houthis-3b9c8cabeea340f2e2840462fc15b3e0",
+          "note": "AP News 12月19日；八国要求保障霍尔木兹与曼德海峡自由航行，伊朗斥责该会议具挑衅性。"
+        },
+        {
+          "rank": 4,
+          "title": "北京表态正努力延长中美贸易休战协议，特朗普与习近平在 G20 会后私宴探讨贸易、芯片与台湾议题",
+          "href": "https://apnews.com/article/china-us-trade-truce-4dc825c0b0ee818de07c81272f585936",
+          "note": "AP News / BBC 12月19日；特朗普此前亦称在私宴上讨论人工智能安全护栏问题。"
+        },
+        {
+          "rank": 5,
+          "title": "俄乌冲突与美乌分歧加剧：泽连斯基驳斥特朗普“乌方无意停火”言论，基辅发生汽车炸弹袭击致资深指挥官身亡",
+          "href": "https://www.bbc.com/audio/play/m0035s7n",
+          "note": "BBC / AP News 12月19日；乌方指控俄方策动暗杀并通缉逃往白俄罗斯的嫌疑人。"
+        },
+        {
+          "rank": 6,
+          "title": "以色列空袭加沙致8名巴勒斯坦人丧生并向约旦河西岸增兵，以总理艾森科特下周二将见特朗普",
+          "href": "https://apnews.com/article/yemen-houthis-saudis-iran-gaza-israel-december-19-2026-01e64230ab21398794be81725bae3c84",
+          "note": "AP News 12月19日；艾森科特政府上台以来加沙已至少39人遇难，双方将围绕特朗普20点停火方案会谈。"
+        },
+        {
+          "rank": 7,
+          "title": "特朗普在海湖庄园会见韩国总统李在明，以900亿美元贸易逆差威胁撤走约2.85万驻韩美军",
+          "href": "https://www.aljazeera.com/news/2026/12/19/trump-threatens-to-pull-us-troops-from-south-korea-over-trade-deficit",
+          "note": "Al Jazeera 12月19日；李在明承诺将国防开支提至GDP的3.5%，特朗普同时宣称计划明年会晤金正恩。"
+        },
+        {
+          "rank": 8,
+          "title": "美国在伊核直接谈判停滞之际收紧对伊石油制裁，并加速推进对以色列军售",
+          "href": "https://apprised.news/desk/intel/2026-12-19",
+          "note": "Apprised.news 12月19日；美军海上封锁持续施压伊朗石油出口，中东紧张局势居高不下。"
+        },
+        {
+          "rank": 9,
+          "title": "普京视频现身 G20 称愿与乌和平谈判但否认“入侵”，遭梅洛尼、马克龙、默茨等欧洲多国领导人当场反击",
+          "href": "https://apnews.com/article/russia-ukraine-putin-trump-burnham-meloni-7887afdd446ab3b3e822771690e91e5d",
+          "note": "AP News / The Guardian；欧美在俄乌责任界定与圣诞停火可行性上分歧公开化。"
+        },
+        {
+          "rank": 10,
+          "title": "美方在 G20 后继续就 AI 全球治理与多国角力，中美欧在算力与安全护栏立场分化",
+          "href": "https://www.bbc.com/news/live/c6n0lj42850qt",
+          "note": "BBC News；人工智能监管规则与芯片出口管制成为大国博弈新前线。"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "title": "Polymarket",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "2028 年美国总统大选胜者：Jon Ossoff 16.0% 居首，鲁比奥 9.3%、万斯 8.3%、纽森 8.2%",
+          "href": "https://polymarket.com/event/presidential-election-winner-2028",
+          "note": "事件24h成交约98万美元；非体育类预测市场成交居首，民主党与共和党人选格局高度分散。"
+        },
+        {
+          "rank": 2,
+          "title": "比特币 2026 年底前价格区间：跌至 40,000 美元概率 20.0%，冲上 55,000 美元概率 18.5%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+          "note": "事件24h成交约79万美元；跌破35,000美元概率仅5.3%，市场押注年末维持宽幅震荡。"
+        },
+        {
+          "rank": 3,
+          "title": "比特币 12 月触及价位：涨破 47,500 美元概率 93.8%，冲上 50,000 美元概率 58.0%，跌至 45,000 美元概率 68.5%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+          "note": "事件24h成交约67万美元；短线多空围绕4.5万至5万美元关口激烈博弈。"
+        },
+        {
+          "rank": 4,
+          "title": "哪些 AI 公司将在 2028 年前违约：Applied Digital 21.5%、CoreWeave 17.0%、Crusoe 12.5%",
+          "href": "https://polymarket.com/event/which-ai-companies-default-before-2028",
+          "note": "事件24h成交约56万美元；反映高利率周期下市场对重资产 AI 算力基础设施公司偿债能力的定价。"
+        },
+        {
+          "rank": 5,
+          "title": "2028 年共和党总统候选人提名：小肯尼迪（RFK Jr.）49.0% 领跑，万斯 32.6%、鲁比奥 21.1%",
+          "href": "https://polymarket.com/event/republican-presidential-nominee-2028",
+          "note": "事件24h成交约55万美元；德桑蒂斯以14.4%位列第四。"
+        },
+        {
+          "rank": 6,
+          "title": "美国会在 2027 年前地面入侵伊朗吗：概率仅 0.9%",
+          "href": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
+          "note": "事件24h成交约52万美元；尽管霍尔木兹海峡海上冲突升级，市场仍认为美方年底前发动全面地面入侵概率极低。"
+        },
+        {
+          "rank": 7,
+          "title": "比特币 12 月 14 日至 20 日价格：触及 48,000 美元概率 57.5%，触及 50,000 美元概率 11.2%",
+          "href": "https://polymarket.com/event/what-price-will-bitcoin-hit-december-14-20-2026",
+          "note": "事件24h成交约39万美元；今日（12月20日）为该周合约结算日，关注4.8万美元阻力位。"
+        },
+        {
+          "rank": 8,
+          "title": "美联储 2027 年 1 月议息决议：加息 25bp 概率高达 82.5%，维持不变仅 15.5%",
+          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+          "note": "事件24h成交约37万美元；加息50bp及以上概率1.3%，与纽约联储鹰派表态及利率期货定价高度一致。"
+        },
+        {
+          "rank": 9,
+          "title": "2027 年法国总统大选胜者：勒庞（Marine Le Pen）46.2% 领跑，利斯纳尔（David Lisnard）31.6%",
+          "href": "https://polymarket.com/event/next-french-presidential-election",
+          "note": "事件24h成交约36万美元；梅朗雄（9.5%）与格鲁克斯曼（3.3%）大幅落后。"
+        },
+        {
+          "rank": 10,
+          "title": "俄罗斯 2026 年底前宣布新一轮强制动员：概率降至 15.5%",
+          "href": "https://polymarket.com/event/will-russia-announce-a-new-forced-mobilization-byptptpt",
+          "note": "事件24h成交约28万美元；较昨日的19.8%进一步回落，距年底结算窗口仅余11天。"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "name": "华尔街见闻",
+      "sub": "快讯 / 热门",
+      "href": "https://wallstreetcn.com/"
+    },
+    {
+      "name": "财联社",
+      "sub": "电报 / 深度",
+      "href": "https://www.cls.cn/"
+    },
+    {
+      "name": "Reuters",
+      "sub": "World / Markets",
+      "href": "https://www.reuters.com/"
+    },
+    {
+      "name": "Bloomberg",
+      "sub": "Markets / Economics",
+      "href": "https://www.bloomberg.com/"
+    }
+  ]
+}
