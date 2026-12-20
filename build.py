@@ -214,6 +214,7 @@ CSS = """
     --bg0: var(--surface-0);
     --bg1: #0B101C;
     --card-border: rgba(155, 180, 225, 0.11);
+    --btn-border: rgba(155, 180, 225, 0.16);
     --text: #eef2ff;
     --text-top: #F4F7FF;
     --text-row: #D6DFF0;
@@ -746,6 +747,50 @@ CSS = """
     width: 100%;
   }
   .header-titles { min-width: 0; flex: 1 1 auto; }
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn-theme {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 11px;
+    margin: 0;
+    border-radius: 10px;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-s);
+    border: 1px solid var(--btn-border);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(138,180,255,0.22);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .btn-theme:hover {
+    background: var(--surface-2-hover);
+    border-color: rgba(138, 180, 255, 0.35);
+  }
+  .btn-theme:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn-theme svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--accent); }
+  .btn-theme-moon { display: none; }
+  .btn-theme-label-light { display: none; }
+  html[data-theme="light"] .btn-theme-sun { display: none; }
+  html[data-theme="light"] .btn-theme-moon { display: block; }
+  html[data-theme="light"] .btn-theme-label-dark { display: none; }
+  html[data-theme="light"] .btn-theme-label-light { display: inline; }
   .btn-reorder {
     flex: 0 0 auto;
     display: inline-flex;
@@ -757,7 +802,7 @@ CSS = """
     border-radius: 10px;
     background: var(--surface-2);
     box-shadow: var(--shadow-s);
-    border: 1px solid rgba(155, 180, 225, 0.16);
+    border: 1px solid var(--btn-border);
     color: var(--text);
     font: inherit;
     font-size: 13px;
@@ -793,7 +838,17 @@ CSS = """
   }
   .btn-reorder.is-custom .reorder-dot { display: inline-block; }
   @media (max-width: 639.98px) {
-    .btn-reorder { min-height: 40px; height: 40px; margin-top: -2px; }
+    .header-actions { margin-top: -2px; }
+    .btn-reorder { min-height: 40px; height: 40px; }
+    .btn-theme {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+    .btn-theme-label,
+    html[data-theme="light"] .btn-theme-label-light,
+    html[data-theme="light"] .btn-theme-label-dark { display: none; }
   }
   @media (max-width: 359.98px) {
     .btn-reorder-label { display: none; }
@@ -1025,7 +1080,268 @@ CSS = """
     .reorder-move { width: 36px; height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .reorder-drawer, .reorder-backdrop, .reorder-status, .btn-reorder { transition: none; }
+    .reorder-drawer, .reorder-backdrop, .reorder-status, .btn-reorder, .btn-theme { transition: none; }
+  }
+
+  /* ===== Cool Slate Daylight (THEME_TOGGLE_SPEC) ===== */
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg0: #EDF1F7;
+    --surface-0: #EDF1F7;
+    --bg1: #E7ECF4;
+    --surface-recessed: #E4EAF3;
+    --surface-1: linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%);
+    --surface-1-muted: #F3F6FA;
+    --surface-2: #FFFFFF;
+    --surface-2-hover: #F3F7FD;
+    --card-border: rgba(15, 23, 42, 0.09);
+    --card-border-hover: rgba(29, 95, 214, 0.30);
+    --btn-border: rgba(15, 23, 42, 0.11);
+    --divider: rgba(15, 23, 42, 0.08);
+    --row-divider: rgba(15, 23, 42, 0.05);
+    --text: #0F172A;
+    --text-top: #0F172A;
+    --text-row: #1E293B;
+    --muted: #4B5970;
+    --accent: #1D5FD6;
+    --accent2: #0F766E;
+    --rank: #4B5970;
+    --shadow-s:
+      inset 0 1px 0 rgba(255, 255, 255, 0.90),
+      0 1px 2px rgba(15, 23, 42, 0.08),
+      0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-m:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 1px 2px rgba(15, 23, 42, 0.07),
+      0 8px 20px rgba(15, 23, 42, 0.07);
+    --shadow-m-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 2px 4px rgba(15, 23, 42, 0.09),
+      0 12px 26px rgba(15, 23, 42, 0.10);
+    --shadow-inset:
+      inset 0 1px 3px rgba(15, 23, 42, 0.10),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+    background-color: var(--surface-0);
+  }
+  html[data-theme="light"] body {
+    background-color: var(--surface-0);
+    background-image:
+      radial-gradient(1100px 460px at 14% -12%, rgba(59,130,246,0.08), transparent 55%),
+      radial-gradient(850px 400px at 88% -8%, rgba(16,185,129,0.05), transparent 50%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--surface-0) 260px, var(--surface-0) 100%);
+  }
+  html[data-theme="light"] header {
+    border-bottom-color: var(--divider);
+  }
+  html[data-theme="light"] .eyebrow {
+    border-color: rgba(29, 95, 214, 0.22);
+    background: rgba(29, 95, 214, 0.08);
+  }
+  html[data-theme="light"] .chip {
+    border-color: var(--btn-border);
+  }
+  html[data-theme="light"] .chip-count {
+    background: linear-gradient(180deg, rgba(29, 95, 214, 0.12), rgba(29, 95, 214, 0.06));
+    border-color: rgba(29, 95, 214, 0.22);
+    color: #123B8A;
+  }
+  html[data-theme="light"] .chip-count b { color: #123B8A; }
+  html[data-theme="light"] .source-rail {
+    background: rgba(237, 241, 247, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  html[data-theme="light"] .source-rail a {
+    background: #FFFFFF;
+    border-color: var(--btn-border);
+    box-shadow: var(--shadow-s);
+    -webkit-tap-highlight-color: rgba(29, 95, 214, 0.18);
+  }
+  html[data-theme="light"] .source-rail a:focus-visible,
+  html[data-theme="light"] .row-link:focus-visible,
+  html[data-theme="light"] .ext:focus-visible,
+  html[data-theme="light"] .btn-theme:focus-visible,
+  html[data-theme="light"] .btn-reorder:focus-visible,
+  html[data-theme="light"] .reorder-close:focus-visible,
+  html[data-theme="light"] .reorder-move:focus-visible,
+  html[data-theme="light"] .reorder-reset:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  html[data-theme="light"] .card.is-empty {
+    background: var(--surface-1-muted);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.70),
+      0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  html[data-theme="light"] .card.is-empty .card-head h2 {
+    color: rgba(15, 23, 42, 0.72);
+  }
+  html[data-theme="light"] .card:target {
+    border-color: rgba(29, 95, 214, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(29, 95, 214, 0.35),
+      var(--shadow-m);
+  }
+  html[data-theme="light"] .card-head {
+    border-bottom: 1px solid var(--divider);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  html[data-theme="light"] .badge {
+    color: #0F766E;
+    background: rgba(15, 118, 110, 0.10);
+    border-color: rgba(15, 118, 110, 0.24);
+  }
+  html[data-theme="light"] ol::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.24);
+  }
+  html[data-theme="light"] ol::-webkit-scrollbar-thumb:hover {
+    background: rgba(71, 85, 105, 0.42);
+  }
+  html[data-theme="light"] li + li .row-link {
+    border-top-color: var(--row-divider);
+  }
+  html[data-theme="light"] .row-link:active { background: rgba(29, 95, 214, 0.06); }
+  html[data-theme="light"] .rank {
+    color: #4B5970;
+    background: var(--surface-recessed);
+    box-shadow: var(--shadow-inset);
+    border-color: rgba(15, 23, 42, 0.08);
+  }
+  html[data-theme="light"] .rank.top,
+  html[data-theme="light"] .rank.rank-2 {
+    border: none;
+    color: #1A1206;
+    background: linear-gradient(180deg, #E6C28B 0%, #C48B44 100%);
+    box-shadow: var(--shadow-s);
+  }
+  html[data-theme="light"] .rank.rank-1 {
+    color: #1A1206;
+    background: linear-gradient(180deg, #FCD34D 0%, #E59A1B 100%);
+    box-shadow: var(--shadow-s);
+  }
+  html[data-theme="light"] .rank.rank-3 {
+    color: #16100A;
+    background: linear-gradient(180deg, #D7B492 0%, #A87B54 100%);
+    box-shadow: var(--shadow-s);
+  }
+  html[data-theme="light"] .badge.badge-empty {
+    color: #4B5970;
+    background: rgba(75, 89, 112, 0.10);
+    border-color: rgba(75, 89, 112, 0.22);
+  }
+  html[data-theme="light"] .empty-state {
+    border-color: rgba(15, 23, 42, 0.14);
+    background: var(--surface-recessed);
+    box-shadow: var(--shadow-inset);
+  }
+  html[data-theme="light"] .empty-main {
+    color: #1E293B;
+  }
+  html[data-theme="light"] .ext {
+    -webkit-tap-highlight-color: rgba(29, 95, 214, 0.18);
+  }
+  html[data-theme="light"] .btn-theme:hover,
+  html[data-theme="light"] .btn-reorder:hover {
+    background: var(--surface-2-hover);
+    border-color: rgba(29, 95, 214, 0.30);
+  }
+  html[data-theme="light"] .reorder-dot {
+    box-shadow: 0 0 6px rgba(29, 95, 214, 0.35);
+  }
+  html[data-theme="light"] .reorder-backdrop {
+    background: rgba(15, 23, 42, 0.32);
+  }
+  html[data-theme="light"] .reorder-drawer {
+    background: #F6F8FC;
+    border-left-color: var(--btn-border);
+  }
+  html[data-theme="light"] .reorder-head {
+    border-bottom-color: var(--divider);
+  }
+  html[data-theme="light"] .reorder-close {
+    border-color: var(--btn-border);
+    background: #FFFFFF;
+  }
+  html[data-theme="light"] .reorder-close:hover,
+  html[data-theme="light"] .reorder-reset:hover:not(:disabled) {
+    background: var(--surface-2-hover);
+  }
+  html[data-theme="light"] .reorder-list {
+    scrollbar-color: rgba(71, 85, 105, 0.32) transparent;
+  }
+  html[data-theme="light"] .reorder-item {
+    background: #FFFFFF;
+    box-shadow: var(--shadow-s);
+    border-color: var(--btn-border);
+  }
+  html[data-theme="light"] .reorder-item:hover {
+    background: #F3F7FD;
+  }
+  html[data-theme="light"] .reorder-item.is-dragging {
+    border-color: #1D5FD6;
+  }
+  html[data-theme="light"] .reorder-item.drop-before::before,
+  html[data-theme="light"] .reorder-item.drop-after::after {
+    background: #1D5FD6;
+    box-shadow: 0 0 6px rgba(29, 95, 214, 0.35);
+  }
+  html[data-theme="light"] .reorder-pending {
+    color: #4B5970;
+    border-color: rgba(75, 89, 112, 0.22);
+  }
+  html[data-theme="light"] .reorder-move {
+    border-color: var(--btn-border);
+    background: #F1F5F9;
+    color: var(--text);
+  }
+  html[data-theme="light"] .reorder-move:hover:not(:disabled) {
+    background: #E2E8F0;
+    border-color: rgba(29, 95, 214, 0.30);
+  }
+  html[data-theme="light"] .reorder-foot {
+    border-top-color: var(--divider);
+  }
+  html[data-theme="light"] .reorder-reset {
+    background: #FFFFFF;
+    border-color: var(--btn-border);
+  }
+  @media (min-width: 640px) {
+    html[data-theme="light"] ol {
+      scrollbar-color: rgba(71, 85, 105, 0.32) transparent;
+    }
+  }
+  @media (max-width: 1199.98px) and (max-height: 500px) and (orientation: landscape) {
+    html[data-theme="light"] ol {
+      scrollbar-color: rgba(71, 85, 105, 0.32) transparent;
+    }
+  }
+  @media (max-width: 639.98px) {
+    html[data-theme="light"] .reorder-drawer {
+      border-top-color: var(--btn-border);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-theme="light"] .card:not(.is-empty):hover {
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-m-hover);
+    }
+    html[data-theme="light"] .row-link:hover {
+      background: rgba(29, 95, 214, 0.06);
+      box-shadow: none;
+    }
+    html[data-theme="light"] .row-link:hover .item-title {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    html[data-theme="light"] .ext:hover {
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-m);
+    }
+    html[data-theme="light"] .source-rail a:hover { background: var(--surface-2-hover); }
   }
 """
 
@@ -1294,6 +1610,44 @@ REORDER_JS = r"""(function () {
 """
 
 
+THEME_FOUC_JS = r"""(function(){try{var t=localStorage.getItem("hotboard_theme_v1");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);var c=t==="light"?"#edf1f7":"#070a12";var s=t==="light"?"light":"dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",c);var n=document.querySelector('meta[name="color-scheme"]');if(n)n.setAttribute("content",s);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();"""
+
+
+THEME_JS = r"""(function () {
+  "use strict";
+  var KEY = "hotboard_theme_v1";
+  var btn = document.querySelector(".btn-theme");
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+  function applyTheme(theme, persist) {
+    theme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    var color = theme === "light" ? "#edf1f7" : "#070a12";
+    var scheme = theme === "light" ? "light" : "dark";
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    var metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaTheme) metaTheme.setAttribute("content", color);
+    if (metaScheme) metaScheme.setAttribute("content", scheme);
+    if (btn) {
+      var light = theme === "light";
+      btn.setAttribute("aria-pressed", light ? "true" : "false");
+      btn.setAttribute("aria-label", light ? "切换到夜间模式" : "切换到日间模式");
+      btn.setAttribute("title", light ? "切换到夜间模式" : "切换到日间模式");
+    }
+    if (persist) {
+      try { window.localStorage.setItem(KEY, theme); } catch (e) {}
+    }
+  }
+  applyTheme(currentTheme(), false);
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    applyTheme(currentTheme() === "light" ? "dark" : "light", true);
+  });
+})();
+"""
+
+
 def render_html(data: dict[str, Any]) -> str:
     date = html.escape(str(data.get("date") or ""))
     update_chip = html.escape(format_beijing_chip(data))
@@ -1303,12 +1657,15 @@ def render_html(data: dict[str, Any]) -> str:
     footer_html = render_footer_links(data.get("footer") or [])
     sources_chip = render_sources_chip(columns)
     return f"""<!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#07090f" />
+<meta name="theme-color" content="#070a12" />
 <meta name="color-scheme" content="dark" />
+<script>
+{THEME_FOUC_JS}
+</script>
 <title>晨间财经热榜 · {date}</title>
 <style>
 {CSS}
@@ -1321,10 +1678,17 @@ def render_html(data: dict[str, Any]) -> str:
         <div class="eyebrow">DAILY · BEIJING 07:00</div>
         <h1>晨间财经热榜</h1>
       </div>
-      <button type="button" class="btn-reorder" aria-haspopup="dialog" aria-expanded="false" aria-controls="reorder-drawer">
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M5 13.5 2.8 11.3M5 13.5l2.2-2.2"/><path d="M11 13.5v-11M11 2.5 8.8 4.7M11 2.5l2.2 2.2"/></svg>
-        <span class="btn-reorder-label">调整顺序</span><span class="btn-reorder-label-short" aria-hidden="true">排序</span><span class="reorder-dot" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="btn-theme" aria-label="切换到日间模式" title="切换到日间模式" aria-pressed="false">
+          <svg class="btn-theme-icon btn-theme-sun" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.15 3.15l1.2 1.2M11.65 11.65l1.2 1.2M3.15 12.85l1.2-1.2M11.65 4.35l1.2-1.2"/></svg>
+          <svg class="btn-theme-icon btn-theme-moon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.1 9.55A5.35 5.35 0 0 1 6.45 2.9 5.5 5.5 0 1 0 13.1 9.55z"/></svg>
+          <span class="btn-theme-label btn-theme-label-dark">日间</span><span class="btn-theme-label btn-theme-label-light">夜间</span>
+        </button>
+        <button type="button" class="btn-reorder" aria-haspopup="dialog" aria-expanded="false" aria-controls="reorder-drawer">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M5 13.5 2.8 11.3M5 13.5l2.2-2.2"/><path d="M11 13.5v-11M11 2.5 8.8 4.7M11 2.5l2.2 2.2"/></svg>
+          <span class="btn-reorder-label">调整顺序</span><span class="btn-reorder-label-short" aria-hidden="true">排序</span><span class="reorder-dot" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
     <p class="sub">每个源 Top 10，点标题看原文<span class="sub-scroll"> · 框内滚动可看全部</span> · 非实时</p>
     <div class="meta">
@@ -1358,6 +1722,9 @@ def render_html(data: dict[str, Any]) -> str:
       <span class="reorder-status" aria-live="polite"></span>
     </div>
   </aside>
+  <script>
+{THEME_JS}
+  </script>
   <script>
 {REORDER_JS}
   </script>
