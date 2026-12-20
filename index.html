@@ -21,6 +21,7 @@
     --rank-top: #ffb454;
     --glow: rgba(90, 130, 255, 0.22);
     --page-pad-x: 16px;
+    --page-max: 1440px;
     --rail-height: 56px;
     --sticky-offset: calc(var(--rail-height) + env(safe-area-inset-top, 0px));
   }
@@ -45,7 +46,7 @@
     -webkit-font-smoothing: antialiased;
   }
   header {
-    max-width: 1280px;
+    max-width: var(--page-max);
     margin: 0 auto;
     padding: 24px max(var(--page-pad-x), env(safe-area-inset-right, 0px)) 12px max(var(--page-pad-x), env(safe-area-inset-left, 0px));
   }
@@ -90,7 +91,7 @@
     font-weight: 400;
   }
   .chip b { color: var(--text); font-weight: 600; }
-  .chip-sources { display: none; }
+  .chip-count { display: inline-flex; align-items: center; }
   .source-rail {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
@@ -141,7 +142,7 @@
     outline-offset: 2px;
   }
   main {
-    max-width: 1280px;
+    max-width: var(--page-max);
     margin: 0 auto;
     padding: 8px max(var(--page-pad-x), env(safe-area-inset-right, 0px)) 28px max(var(--page-pad-x), env(safe-area-inset-left, 0px));
     display: grid;
@@ -201,7 +202,7 @@
     flex: none;
     min-height: 0;
   }
-  ol::-webkit-scrollbar { width: 8px; }
+  ol::-webkit-scrollbar { width: 6px; }
   ol::-webkit-scrollbar-thumb {
     background: rgba(150,165,195,0.4);
     border-radius: 8px;
@@ -258,15 +259,38 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .empty {
-    margin: 24px 8px;
+  .badge { flex-shrink: 0; }
+  .badge.badge-empty {
     color: var(--muted);
-    font-size: 0.92rem;
-    font-weight: 400;
+    background: rgba(154,166,191,0.12);
+    border-color: rgba(154,166,191,0.22);
+  }
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 4px 0;
+    padding: 16px;
+    min-height: 120px;
+    border: 1px dashed var(--card-border);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.015);
     text-align: center;
   }
+  .empty-state p { margin: 0; }
+  .empty-main {
+    font-size: 0.875rem;
+    color: rgba(238,242,255,0.78);
+  }
+  .empty-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
   .links {
-    max-width: 1280px;
+    max-width: var(--page-max);
     margin: 0 auto;
     padding: 4px max(var(--page-pad-x), env(safe-area-inset-right, 0px)) 40px max(var(--page-pad-x), env(safe-area-inset-left, 0px));
   }
@@ -299,7 +323,7 @@
   .ext-name { color: var(--text); font-weight: 600; }
   .ext-sub { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
   footer {
-    max-width: 1280px;
+    max-width: var(--page-max);
     margin: 0 auto;
     padding: 0 max(var(--page-pad-x), env(safe-area-inset-right, 0px)) max(48px, env(safe-area-inset-bottom, 0px)) max(var(--page-pad-x), env(safe-area-inset-left, 0px));
     color: var(--muted);
@@ -307,26 +331,40 @@
     font-weight: 400;
   }
 
+  /* Tablet / mid (640px - 1199px): 2 columns, source rail kept for 11-source jumps. */
   @media (min-width: 640px) {
     :root { --page-pad-x: 24px; }
     header { padding-top: 28px; padding-bottom: 16px; }
     h1 { font-size: 1.5rem; }
     .sub { font-size: 0.9375rem; }
     .sub-scroll { display: inline; }
-    .chip-sources { display: inline; }
     main {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
     .card {
-      height: 372px;
+      height: 400px;
+      border-radius: 14px;
+      padding: 12px 12px 8px;
     }
-    .card-head h2 { font-size: 1.0625rem; }
+    .card-head {
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+    }
+    .card-head h2 {
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .badge { font-size: 10.5px; padding: 2px 7px; }
     ol {
       padding: 0 4px 4px 0;
       overflow-x: hidden;
       overflow-y: auto;
       flex: 1;
+      min-height: 0;
       scrollbar-width: thin;
       scrollbar-color: rgba(150,165,195,0.45) transparent;
       overscroll-behavior: contain;
@@ -338,18 +376,39 @@
   }
 
   @media (min-width: 1024px) {
-    header { padding-top: 36px; padding-bottom: 18px; }
     h1 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
     .sub { font-size: 0.95rem; }
+  }
+
+  /* Desktop wide (>= 1200px): 4 equal columns (11 cards = 4 + 4 + 3), compact rows. */
+  @media (min-width: 1200px) {
+    header { padding-top: 20px; padding-bottom: 12px; }
+    h1 { margin: 8px 0 6px; }
+    .meta { margin-top: 10px; }
     .source-rail { display: none; }
-    main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .card-head h2 { font-size: 1.02rem; }
-    .item-title { font-size: 0.88rem; }
-    .body p { font-size: 0.74rem; }
+    main {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .row-link {
+      grid-template-columns: 22px 1fr;
+      gap: 8px;
+      padding: 6px 6px;
+      min-height: 36px;
+      border-radius: 8px;
+    }
+    .rank {
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .item-title { font-size: 0.8125rem; line-height: 1.4; }
+    .body p { font-size: 0.72rem; margin-top: 2px; }
     .link-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
-  @media (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  @media (max-width: 1199.98px) and (max-height: 500px) and (orientation: landscape) {
     .eyebrow, .sub { display: none; }
     header {
       display: flex;
@@ -362,9 +421,9 @@
     h1 { margin: 0; font-size: 1.125rem; }
     .meta { margin-top: 0; }
     .card {
-      height: 372px;
-      height: min(372px, calc(100vh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
-      height: min(372px, calc(100dvh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
+      height: 400px;
+      height: min(400px, calc(100vh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
+      height: min(400px, calc(100dvh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
     }
     ol {
       padding: 0 4px 4px 0;
@@ -404,17 +463,21 @@
   <header>
     <div class="eyebrow">DAILY · BEIJING 07:00</div>
     <h1>晨间财经热榜</h1>
-    <p class="sub">每个源 Top 10，点标题看原文<span class="sub-scroll"> · 框内滚动默认 1–5</span> · 非实时</p>
+    <p class="sub">每个源 Top 10，点标题看原文<span class="sub-scroll"> · 框内滚动可看全部</span> · 非实时</p>
     <div class="meta">
-      <span class="chip chip-sources"><b>七源</b> 美股 / AI / A股 / 央行 / 商品 / 地缘 / Polymarket</span>
+      <span class="chip chip-count"><b>11 源</b></span>
       <span class="chip"><b>更新</b> 北京时间 2026-12-20 07:05 更新</span>
     </div>
   </header>
-  <nav class="source-rail" aria-label="七个来源">
+  <nav class="source-rail" aria-label="11 个来源">
     <a href="#us_stocks">美股</a>
-    <a href="#x_ai">AI</a>
     <a href="#a_shares">A股</a>
+    <a href="#hk_cn_adr">港股中概</a>
+    <a href="#jp_kr_stocks">日韩</a>
+    <a href="#x_ai">AI</a>
+    <a href="#hard_tech">硬科技</a>
     <a href="#central_banks">央行</a>
+    <a href="#fx_bonds">汇债</a>
     <a href="#commodities">商品</a>
     <a href="#geopolitics">地缘</a>
     <a href="#polymarket">Polymarket</a>
@@ -518,104 +581,6 @@
       </li>
       </ol>
     </section>
-    <section class="card" id="x_ai">
-      <div class="card-head">
-        <h2>X · AI</h2>
-        <span class="badge">TOP 10</span>
-      </div>
-<ol>
-      <li>
-        <a class="row-link" href="https://x.com/scaling01/status/2134111573098549309" target="_blank" rel="noopener noreferrer">
-          <span class="rank top">1</span>
-          <div class="body">
-            <span class="item-title">@scaling01：转引 Anthropic 新规称「下代 Opus 起全面封锁 LLM 预训练数据、架构、优化器与缩放研究」</span>
-            <p>获3922赞、297转；作者进一步解读称其内部 Model 7 可能发现多项算力倍增器，大幅压低训练与推理成本。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/Thom_Wolf/status/2134292257842884803" target="_blank" rel="noopener noreferrer">
-          <span class="rank top">2</span>
-          <div class="body">
-            <span class="item-title">@Thom_Wolf（Hugging Face 联合创始人）：回击 Anthropic 封锁研究，调侃应推出「仅排除 Anthropic 员工」的开源协议</span>
-            <p>获3156赞、235转；折射开源社区对头部闭源实验室收紧模型研究权限的强烈反弹。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/gdb/status/2134179540150935869" target="_blank" rel="noopener noreferrer">
-          <span class="rank top">3</span>
-          <div class="body">
-            <span class="item-title">@gdb（OpenAI 总裁 Greg Brockman）：宣布实时计算机操作模式 Skydive 登陆 Windows 端 ChatGPT 桌面应用</span>
-            <p>获3007赞；另据 @testingcatalog 披露，1月2日前 Plus 与 Business Standard 用户每周可免费体验最多60分钟。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/PrimeIntellect/status/2134141352564969675" target="_blank" rel="noopener noreferrer">
-          <span class="rank">4</span>
-          <div class="body">
-            <span class="item-title">@PrimeIntellect：发布原生递归语言模型（RLM）INTELLECT-4，总参数284B/激活13B，MIT 协议开源权重</span>
-            <p>获2501赞、261转；主打长程编程、知识工作与多智能体编排，已在 Prime Agent 免费开放并获 vLLM 首日支持。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/amasad/status/2134173987920113918" target="_blank" rel="noopener noreferrer">
-          <span class="rank">5</span>
-          <div class="body">
-            <span class="item-title">@amasad（Replit CEO）：解读行业动向称 AI 即将令模型预训练效率大幅跃升、成本显著下降并降低准入门槛</span>
-            <p>获1347赞；指出尽管相关能力眼下仍被头部实验室管控，但长期看对整个开发者生态令人振奋。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/rasbt/status/2134293493237362854" target="_blank" rel="noopener noreferrer">
-          <span class="rank">6</span>
-          <div class="body">
-            <span class="item-title">@rasbt（Sebastian Raschka）：发布长文盘点近期 AI 前沿——循环 Transformer、DGX Spark 跑 Qwen4 与开源权重差距</span>
-            <p>获562赞、73转；系统梳理过去数周14项大模型架构演进与端侧部署核心进展。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/testingcatalog/status/2134287166633382379" target="_blank" rel="noopener noreferrer">
-          <span class="rank">7</span>
-          <div class="body">
-            <span class="item-title">@testingcatalog：曝光 Mistral AI 正在开发面向 Mistral Vibe 的主动式 AI 智能体「Bytes」</span>
-            <p>获517赞；支持用户自定义或复用模板创建智能体，隐藏界面中已出现图标定制与「Hire」雇佣入口。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/perplexity_ai/status/2134086822766759970" target="_blank" rel="noopener noreferrer">
-          <span class="rank">8</span>
-          <div class="body">
-            <span class="item-title">@perplexity_ai：Gemini Helium 正式上线 Perplexity，称前沿知识工作基准领先 Claude Opus 5.5 达43%且成本低32%</span>
-            <p>获506赞；在 Extra High 推理档位得分23.3%对比16.3%，已向 Search 与 Computer 模型选择器开放。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/vllm_project/status/2134080264263602257" target="_blank" rel="noopener noreferrer">
-          <span class="rank">9</span>
-          <div class="body">
-            <span class="item-title">@vllm_project：vLLM 主分支正式支持 Mistral 5 Nano 与 Flash（NemoChonks），由 Mistral 与 NVIDIA 联合预训练</span>
-            <p>获178赞；基于 Nemotron 4 基座模型通过 Nemotron Coalition 联合预训练，现已开放部署测试。</p>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="row-link" href="https://x.com/NVIDIAAI/status/2134419454968971293" target="_blank" rel="noopener noreferrer">
-          <span class="rank">10</span>
-          <div class="body">
-            <span class="item-title">@NVIDIAAI：开源安全研究框架 Open Computer Agent（NOCA），探索五项模型外部控制机制约束 AI 智能体越界</span>
-            <p>获130赞；为开发者提供可测试与持续改进的开源安全护栏框架，助力智能体保持在授权范围内运行。</p>
-          </div>
-        </a>
-      </li>
-      </ol>
-    </section>
     <section class="card" id="a_shares">
       <div class="card-head">
         <h2>A 股</h2>
@@ -714,6 +679,125 @@
       </li>
       </ol>
     </section>
+    <section class="card is-empty" id="hk_cn_adr">
+      <div class="card-head">
+        <h2>港股 · 中概</h2>
+        <span class="badge badge-empty">待更新</span>
+      </div>
+<div class="empty-state"><p class="empty-main">暂无更新</p><p class="empty-sub">每日 07:00 更新，首次抓取后自动展示</p></div>
+    </section>
+    <section class="card is-empty" id="jp_kr_stocks">
+      <div class="card-head">
+        <h2>日韩股市</h2>
+        <span class="badge badge-empty">待更新</span>
+      </div>
+<div class="empty-state"><p class="empty-main">暂无更新</p><p class="empty-sub">每日 07:00 更新，首次抓取后自动展示</p></div>
+    </section>
+    <section class="card" id="x_ai">
+      <div class="card-head">
+        <h2>X · AI</h2>
+        <span class="badge">TOP 10</span>
+      </div>
+<ol>
+      <li>
+        <a class="row-link" href="https://x.com/scaling01/status/2134111573098549309" target="_blank" rel="noopener noreferrer">
+          <span class="rank top">1</span>
+          <div class="body">
+            <span class="item-title">@scaling01：转引 Anthropic 新规称「下代 Opus 起全面封锁 LLM 预训练数据、架构、优化器与缩放研究」</span>
+            <p>获3922赞、297转；作者进一步解读称其内部 Model 7 可能发现多项算力倍增器，大幅压低训练与推理成本。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/Thom_Wolf/status/2134292257842884803" target="_blank" rel="noopener noreferrer">
+          <span class="rank top">2</span>
+          <div class="body">
+            <span class="item-title">@Thom_Wolf（Hugging Face 联合创始人）：回击 Anthropic 封锁研究，调侃应推出「仅排除 Anthropic 员工」的开源协议</span>
+            <p>获3156赞、235转；折射开源社区对头部闭源实验室收紧模型研究权限的强烈反弹。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/gdb/status/2134179540150935869" target="_blank" rel="noopener noreferrer">
+          <span class="rank top">3</span>
+          <div class="body">
+            <span class="item-title">@gdb（OpenAI 总裁 Greg Brockman）：宣布实时计算机操作模式 Skydive 登陆 Windows 端 ChatGPT 桌面应用</span>
+            <p>获3007赞；另据 @testingcatalog 披露，1月2日前 Plus 与 Business Standard 用户每周可免费体验最多60分钟。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/PrimeIntellect/status/2134141352564969675" target="_blank" rel="noopener noreferrer">
+          <span class="rank">4</span>
+          <div class="body">
+            <span class="item-title">@PrimeIntellect：发布原生递归语言模型（RLM）INTELLECT-4，总参数284B/激活13B，MIT 协议开源权重</span>
+            <p>获2501赞、261转；主打长程编程、知识工作与多智能体编排，已在 Prime Agent 免费开放并获 vLLM 首日支持。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/amasad/status/2134173987920113918" target="_blank" rel="noopener noreferrer">
+          <span class="rank">5</span>
+          <div class="body">
+            <span class="item-title">@amasad（Replit CEO）：解读行业动向称 AI 即将令模型预训练效率大幅跃升、成本显著下降并降低准入门槛</span>
+            <p>获1347赞；指出尽管相关能力眼下仍被头部实验室管控，但长期看对整个开发者生态令人振奋。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/rasbt/status/2134293493237362854" target="_blank" rel="noopener noreferrer">
+          <span class="rank">6</span>
+          <div class="body">
+            <span class="item-title">@rasbt（Sebastian Raschka）：发布长文盘点近期 AI 前沿——循环 Transformer、DGX Spark 跑 Qwen4 与开源权重差距</span>
+            <p>获562赞、73转；系统梳理过去数周14项大模型架构演进与端侧部署核心进展。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/testingcatalog/status/2134287166633382379" target="_blank" rel="noopener noreferrer">
+          <span class="rank">7</span>
+          <div class="body">
+            <span class="item-title">@testingcatalog：曝光 Mistral AI 正在开发面向 Mistral Vibe 的主动式 AI 智能体「Bytes」</span>
+            <p>获517赞；支持用户自定义或复用模板创建智能体，隐藏界面中已出现图标定制与「Hire」雇佣入口。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/perplexity_ai/status/2134086822766759970" target="_blank" rel="noopener noreferrer">
+          <span class="rank">8</span>
+          <div class="body">
+            <span class="item-title">@perplexity_ai：Gemini Helium 正式上线 Perplexity，称前沿知识工作基准领先 Claude Opus 5.5 达43%且成本低32%</span>
+            <p>获506赞；在 Extra High 推理档位得分23.3%对比16.3%，已向 Search 与 Computer 模型选择器开放。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/vllm_project/status/2134080264263602257" target="_blank" rel="noopener noreferrer">
+          <span class="rank">9</span>
+          <div class="body">
+            <span class="item-title">@vllm_project：vLLM 主分支正式支持 Mistral 5 Nano 与 Flash（NemoChonks），由 Mistral 与 NVIDIA 联合预训练</span>
+            <p>获178赞；基于 Nemotron 4 基座模型通过 Nemotron Coalition 联合预训练，现已开放部署测试。</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="row-link" href="https://x.com/NVIDIAAI/status/2134419454968971293" target="_blank" rel="noopener noreferrer">
+          <span class="rank">10</span>
+          <div class="body">
+            <span class="item-title">@NVIDIAAI：开源安全研究框架 Open Computer Agent（NOCA），探索五项模型外部控制机制约束 AI 智能体越界</span>
+            <p>获130赞；为开发者提供可测试与持续改进的开源安全护栏框架，助力智能体保持在授权范围内运行。</p>
+          </div>
+        </a>
+      </li>
+      </ol>
+    </section>
+    <section class="card is-empty" id="hard_tech">
+      <div class="card-head">
+        <h2>硬科技 · 芯片/机器人</h2>
+        <span class="badge badge-empty">待更新</span>
+      </div>
+<div class="empty-state"><p class="empty-main">暂无更新</p><p class="empty-sub">每日 07:00 更新，首次抓取后自动展示</p></div>
+    </section>
     <section class="card" id="central_banks">
       <div class="card-head">
         <h2>央行 · 财政</h2>
@@ -811,6 +895,13 @@
         </a>
       </li>
       </ol>
+    </section>
+    <section class="card is-empty" id="fx_bonds">
+      <div class="card-head">
+        <h2>汇率 · 债市</h2>
+        <span class="badge badge-empty">待更新</span>
+      </div>
+<div class="empty-state"><p class="empty-main">暂无更新</p><p class="empty-sub">每日 07:00 更新，首次抓取后自动展示</p></div>
     </section>
     <section class="card" id="commodities">
       <div class="card-head">
