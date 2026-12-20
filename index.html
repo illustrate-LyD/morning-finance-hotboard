@@ -42,7 +42,7 @@
       inset 0 2px 6px rgba(0, 0, 0, 0.52),
       inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     --page-pad-x: 16px;
-    --page-max: 1440px;
+    --page-max: 1560px;
     --rail-height: 56px;
     --sticky-offset: calc(var(--rail-height) + env(safe-area-inset-top, 0px));
   }
@@ -265,7 +265,7 @@
   .body { overflow: hidden; }
   .row-link {
     display: grid;
-    grid-template-columns: 28px 1fr;
+    grid-template-columns: 26px 1fr;
     gap: 10px;
     align-items: start;
     padding: 10px 8px;
@@ -279,8 +279,8 @@
   }
   .row-link:active { background: rgba(138, 180, 255, 0.08); }
   .rank {
-    width: 26px; height: 26px;
-    border-radius: 8px;
+    width: 24px; height: 24px;
+    border-radius: 7px;
     display: grid; place-items: center;
     font-size: 12px; font-weight: 700;
     color: var(--rank);
@@ -313,6 +313,7 @@
   .item-title {
     color: var(--text-row);
     font-size: 0.9375rem;
+    line-height: 1.42;
     font-weight: 500;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -325,9 +326,10 @@
     font-weight: 600;
   }
   .body p {
-    margin: 2px 0 0;
+    margin: 3px 0 0;
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.38;
     font-weight: 400;
     white-space: nowrap;
     overflow: hidden;
@@ -360,7 +362,7 @@
     color: rgba(238,242,255,0.78);
   }
   .empty-sub {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--muted);
   }
   .links {
@@ -417,7 +419,7 @@
       gap: 14px;
     }
     .card {
-      height: 400px;
+      height: 440px;
       border-radius: 14px;
       padding: 12px 12px 8px;
     }
@@ -426,7 +428,7 @@
       margin-bottom: 6px;
     }
     .card-head h2 {
-      font-size: 0.95rem;
+      font-size: 1rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -444,7 +446,15 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
-    .item-title { font-size: 0.875rem; }
+    .row-link {
+      grid-template-columns: 26px 1fr;
+      gap: 9px;
+      padding: 8px 6px;
+      min-height: 44px;
+      border-radius: 8px;
+    }
+    .item-title { font-size: 0.90625rem; line-height: 1.42; }
+    .body p { font-size: 0.8125rem; line-height: 1.38; margin-top: 3px; }
     .link-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     footer { font-size: 0.8rem; }
   }
@@ -454,32 +464,24 @@
     .sub { font-size: 0.95rem; }
   }
 
-  /* Desktop wide (>= 1200px): 4 equal columns (11 cards = 4 + 4 + 3), compact rows. */
+  /* Desktop standard (1200px - 1439px): 3 equal columns (11 cards = 3 + 3 + 3 + 2). */
   @media (min-width: 1200px) {
     header { padding-top: 20px; padding-bottom: 12px; }
     h1 { margin: 8px 0 6px; }
     .meta { margin-top: 10px; }
     .source-rail { display: none; }
     main {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
-    .row-link {
-      grid-template-columns: 22px 1fr;
-      gap: 8px;
-      padding: 6px 6px;
-      min-height: 36px;
-      border-radius: 8px;
-    }
-    .rank {
-      width: 20px; height: 20px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-top: 2px;
-    }
-    .item-title { font-size: 0.8125rem; line-height: 1.4; }
-    .body p { font-size: 0.72rem; margin-top: 2px; }
     .link-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* Desktop wide (>= 1440px): 4 equal columns (11 cards = 4 + 4 + 3). */
+  @media (min-width: 1440px) {
+    main {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 1199.98px) and (max-height: 500px) and (orientation: landscape) {
@@ -495,9 +497,9 @@
     h1 { margin: 0; font-size: 1.125rem; }
     .meta { margin-top: 0; }
     .card {
-      height: 400px;
-      height: min(400px, calc(100vh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
-      height: min(400px, calc(100dvh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
+      height: 440px;
+      height: min(440px, calc(100vh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
+      height: min(440px, calc(100dvh - var(--sticky-offset) - env(safe-area-inset-bottom, 0px) - 24px));
     }
     ol {
       padding: 0 4px 4px 0;
