@@ -118,12 +118,13 @@ def render_items(col: dict[str, Any]) -> str:
         title = html.escape(str(it.get("title") or ""))
         href = html.escape(str(it.get("href") or "#"), quote=True)
         note = html.escape(str(it.get("note") or ""))
-        top = " top" if rank <= 3 else ""
+        top_rank_cls = f" top rank-{rank}" if 1 <= rank <= 3 else ""
+        row_top_cls = " is-top" if 1 <= rank <= 3 else ""
         note_html = f"<p>{note}</p>" if note else ""
         parts.append(
             f"""      <li>
-        <a class="row-link" href="{href}" target="_blank" rel="noopener noreferrer">
-          <span class="rank{top}">{rank}</span>
+        <a class="row-link{row_top_cls}" href="{href}" target="_blank" rel="noopener noreferrer">
+          <span class="rank{top_rank_cls}">{rank}</span>
           <div class="body">
             <span class="item-title">{title}</span>
             {note_html}
@@ -201,17 +202,38 @@ def render_footer_links(footer: list[dict[str, Any]]) -> str:
 
 CSS = """
   :root {
-    --bg0: #07090f;
-    --bg1: #0c101a;
-    --card: rgba(22, 28, 42, 0.82);
-    --card-border: rgba(120, 140, 180, 0.16);
+    --surface-0: #070A12;
+    --surface-recessed: #0A0E18;
+    --surface-1: linear-gradient(180deg, #171E2E 0%, #111725 100%);
+    --surface-1-muted: #0E1320;
+    --surface-2: #1E273B;
+    --surface-2-hover: #243047;
+    --bg0: var(--surface-0);
+    --bg1: #0B101C;
+    --card-border: rgba(155, 180, 225, 0.11);
     --text: #eef2ff;
+    --text-top: #F4F7FF;
+    --text-row: #D6DFF0;
     --muted: #9aa6bf;
     --accent: #8ab4ff;
     --accent2: #6ee7c5;
-    --rank: #6b7794;
-    --rank-top: #ffb454;
-    --glow: rgba(90, 130, 255, 0.22);
+    --rank: #8593B0;
+    --shadow-s:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(0, 0, 0, 0.48),
+      0 3px 8px rgba(0, 0, 0, 0.24);
+    --shadow-m:
+      inset 0 1px 0 rgba(255, 255, 255, 0.13),
+      inset 0 1px 2px rgba(173, 205, 255, 0.06),
+      0 2px 4px rgba(0, 0, 0, 0.55),
+      0 10px 24px rgba(0, 0, 0, 0.36);
+    --shadow-m-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 4px 8px rgba(0, 0, 0, 0.55),
+      0 14px 28px rgba(0, 0, 0, 0.42);
+    --shadow-inset:
+      inset 0 2px 6px rgba(0, 0, 0, 0.52),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     --page-pad-x: 16px;
     --page-max: 1440px;
     --rail-height: 56px;
@@ -221,7 +243,7 @@ CSS = """
   html {
     -webkit-text-size-adjust: 100%;
     color-scheme: dark;
-    background-color: var(--bg0);
+    background-color: var(--surface-0);
   }
   body {
     margin: 0;
@@ -229,11 +251,11 @@ CSS = """
     min-height: 100dvh;
     font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
     color: var(--text);
-    background-color: var(--bg0);
+    background-color: var(--surface-0);
     background-image:
-      radial-gradient(1200px 600px at 12% -10%, rgba(90,130,255,0.18), transparent 55%),
-      radial-gradient(900px 500px at 90% 0%, rgba(110,231,197,0.10), transparent 50%),
-      linear-gradient(180deg, var(--bg1), var(--bg0));
+      radial-gradient(1100px 460px at 14% -12%, rgba(90,130,255,0.14), transparent 55%),
+      radial-gradient(850px 400px at 88% -8%, rgba(110,231,197,0.07), transparent 50%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--surface-0) 260px, var(--surface-0) 100%);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -241,6 +263,7 @@ CSS = """
     max-width: var(--page-max);
     margin: 0 auto;
     padding: 24px max(var(--page-pad-x), env(safe-area-inset-right, 0px)) 12px max(var(--page-pad-x), env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid rgba(155, 180, 225, 0.10);
   }
   .eyebrow {
     display: inline-flex;
@@ -276,14 +299,23 @@ CSS = """
   .chip {
     padding: 6px 11px;
     border-radius: 10px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--card-border);
+    background: var(--surface-2);
+    border: 1px solid rgba(155, 180, 225, 0.14);
+    box-shadow: var(--shadow-s);
     color: var(--muted);
     font-size: 12.5px;
     font-weight: 400;
   }
   .chip b { color: var(--text); font-weight: 600; }
-  .chip-count { display: inline-flex; align-items: center; }
+  .chip-count {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(138,180,255,0.18), rgba(138,180,255,0.09));
+    border-color: rgba(138,180,255,0.28);
+    box-shadow: var(--shadow-s);
+    color: var(--text-top);
+  }
+  .chip-count b { color: var(--text-top); }
   .source-rail {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
@@ -298,8 +330,10 @@ CSS = """
     height: var(--rail-height);
     padding-left: max(var(--page-pad-x), env(safe-area-inset-left, 0px));
     padding-right: max(var(--page-pad-x), env(safe-area-inset-right, 0px));
-    background: rgba(12, 16, 26, 0.94);
+    background: rgba(10, 14, 24, 0.94);
     backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(155, 180, 225, 0.10);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x proximity;
@@ -320,13 +354,14 @@ CSS = """
     text-decoration: none;
     font-size: 0.8125rem;
     font-weight: 600;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--card-border);
+    background: var(--surface-2);
+    border: 1px solid rgba(155, 180, 225, 0.14);
+    box-shadow: var(--shadow-s);
     scroll-snap-align: start;
     touch-action: manipulation;
     -webkit-tap-highlight-color: rgba(138,180,255,0.22);
   }
-  .source-rail a:active { background: rgba(255,255,255,0.08); }
+  .source-rail a:active { background: var(--surface-2-hover); }
   .source-rail a:focus-visible,
   .row-link:focus-visible,
   .ext:focus-visible {
@@ -336,29 +371,39 @@ CSS = """
   main {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: 8px max(var(--page-pad-x), env(safe-area-inset-right, 0px)) 28px max(var(--page-pad-x), env(safe-area-inset-left, 0px));
+    padding: 12px max(var(--page-pad-x), env(safe-area-inset-right, 0px)) 28px max(var(--page-pad-x), env(safe-area-inset-left, 0px));
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
   }
   .card {
-    background: var(--card);
+    background: var(--surface-1);
     border: 1px solid var(--card-border);
     border-radius: 18px;
     padding: 14px 14px 10px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+    box-shadow: var(--shadow-m);
+    transition: border-color .15s ease, box-shadow .15s ease;
     display: flex;
     flex-direction: column;
     height: auto;
     min-width: 0;
     scroll-margin-top: calc(var(--rail-height) + env(safe-area-inset-top, 0px) + 8px);
   }
+  .card.is-empty {
+    background: var(--surface-1-muted);
+    border-color: rgba(155, 180, 225, 0.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+  .card.is-empty .card-head h2 {
+    color: rgba(238, 242, 255, 0.72);
+  }
   .card:target {
+    border-color: rgba(138, 180, 255, 0.45);
     box-shadow:
       0 0 0 1px rgba(138,180,255,0.45),
-      0 10px 40px rgba(0,0,0,0.25),
-      inset 0 1px 0 rgba(255,255,255,0.04);
+      var(--shadow-m);
   }
   .card-head {
     display: flex;
@@ -367,7 +412,8 @@ CSS = """
     gap: 10px;
     margin-bottom: 8px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(155, 180, 225, 0.12);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
     flex-shrink: 0;
   }
   .card-head h2 {
@@ -385,6 +431,7 @@ CSS = """
     border: 1px solid rgba(110,231,197,0.25);
     border-radius: 999px;
     padding: 3px 8px;
+    flex-shrink: 0;
   }
   ol {
     list-style: none;
@@ -396,11 +443,17 @@ CSS = """
   }
   ol::-webkit-scrollbar { width: 6px; }
   ol::-webkit-scrollbar-thumb {
-    background: rgba(150,165,195,0.4);
+    background: rgba(148, 168, 205, 0.22);
     border-radius: 8px;
+  }
+  ol::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 168, 205, 0.38);
   }
   ol::-webkit-scrollbar-track { background: transparent; }
   li { margin: 0; padding: 0; }
+  li + li .row-link {
+    border-top: 1px solid rgba(155, 180, 225, 0.05);
+  }
   li, .row-link, .body, .item-title { min-width: 0; }
   .body { overflow: hidden; }
   .row-link {
@@ -417,30 +470,52 @@ CSS = """
     touch-action: manipulation;
     -webkit-tap-highlight-color: rgba(138,180,255,0.22);
   }
-  .row-link:active { background: rgba(255,255,255,0.05); }
+  .row-link:active { background: rgba(138, 180, 255, 0.08); }
   .rank {
     width: 26px; height: 26px;
     border-radius: 8px;
     display: grid; place-items: center;
     font-size: 12px; font-weight: 700;
     color: var(--rank);
-    background: rgba(255,255,255,0.04);
+    background: var(--surface-recessed);
+    box-shadow: var(--shadow-inset);
+    border: 1px solid rgba(155, 180, 225, 0.08);
     margin-top: 1px;
   }
   .rank.top {
-    color: #1a1206;
-    background: linear-gradient(135deg, #ffd089, #ffb454);
-    box-shadow: 0 0 0 1px rgba(255,180,84,0.35), 0 6px 16px rgba(255,180,84,0.18);
+    border: none;
+    color: #1A1206;
+    background: linear-gradient(180deg, #E8C082 0%, #C68B42 100%);
+    box-shadow: var(--shadow-s);
+  }
+  .rank.rank-1 {
+    color: #1A1206;
+    background: linear-gradient(180deg, #FFE09E 0%, #F5A63B 100%);
+    box-shadow: var(--shadow-s), 0 0 10px rgba(245, 166, 59, 0.22);
+  }
+  .rank.rank-2 {
+    color: #1A1206;
+    background: linear-gradient(180deg, #E8C082 0%, #C68B42 100%);
+    box-shadow: var(--shadow-s);
+  }
+  .rank.rank-3 {
+    color: #16100A;
+    background: linear-gradient(180deg, #C8A27A 0%, #9A6F46 100%);
+    box-shadow: var(--shadow-s);
   }
   .item-title {
-    color: var(--text);
+    color: var(--text-row);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     overflow-wrap: break-word;
+  }
+  .row-link.is-top .item-title {
+    color: var(--text-top);
+    font-weight: 600;
   }
   .body p {
     margin: 2px 0 0;
@@ -451,7 +526,6 @@ CSS = """
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .badge { flex-shrink: 0; }
   .badge.badge-empty {
     color: var(--muted);
     background: rgba(154,166,191,0.12);
@@ -467,9 +541,10 @@ CSS = """
     margin: 4px 0;
     padding: 16px;
     min-height: 120px;
-    border: 1px dashed var(--card-border);
+    border: 1px dashed rgba(155, 180, 225, 0.18);
     border-radius: 10px;
-    background: rgba(255,255,255,0.015);
+    background: var(--surface-recessed);
+    box-shadow: var(--shadow-inset);
     text-align: center;
   }
   .empty-state p { margin: 0; }
@@ -505,10 +580,10 @@ CSS = """
     padding: 16px 16px;
     min-height: 48px;
     border-radius: 14px;
-    background: linear-gradient(180deg, rgba(30,38,58,0.9), rgba(18,24,38,0.9));
+    background: var(--surface-1);
     border: 1px solid var(--card-border);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    transition: border-color .15s ease, transform .15s ease;
+    box-shadow: var(--shadow-s);
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
     touch-action: manipulation;
     -webkit-tap-highlight-color: rgba(138,180,255,0.22);
   }
@@ -558,7 +633,7 @@ CSS = """
       flex: 1;
       min-height: 0;
       scrollbar-width: thin;
-      scrollbar-color: rgba(150,165,195,0.45) transparent;
+      scrollbar-color: rgba(148, 168, 205, 0.24) transparent;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
@@ -626,26 +701,34 @@ CSS = """
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      scrollbar-color: rgba(150,165,195,0.45) transparent;
+      scrollbar-color: rgba(148, 168, 205, 0.24) transparent;
     }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .row-link:hover { background: rgba(255,255,255,0.03); }
+    .card:not(.is-empty):hover {
+      border-color: rgba(138, 180, 255, 0.26);
+      box-shadow: var(--shadow-m-hover);
+    }
+    .row-link:hover {
+      background: rgba(138, 180, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
     .row-link:hover .item-title {
       color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
     .ext:hover {
-      border-color: rgba(138,180,255,0.45);
+      border-color: rgba(138, 180, 255, 0.35);
+      box-shadow: var(--shadow-m);
       transform: translateY(-1px);
     }
-    .source-rail a:hover { background: rgba(255,255,255,0.08); }
+    .source-rail a:hover { background: var(--surface-2-hover); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ext { transition: none; }
+    .card, .ext { transition: none; }
     .ext:hover { transform: none; }
   }
 """
