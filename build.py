@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -84,15 +84,18 @@ def load_data(date: str | None) -> dict[str, Any]:
         return json.load(f)
 
 
+BEIJING_TZ = timezone(timedelta(hours=8))
+
+
 def format_beijing_chip(data: dict[str, Any]) -> str:
-    """Prefer updated_at; fall back to date + 07:00."""
+    """Prefer updated_at; fall back to date + 07:00. Always render Asia/Shanghai."""
     raw = data.get("updated_at") or ""
     try:
         # Support Z and +08:00
         dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        # Display in Asia/Shanghai wall time without requiring zoneinfo if offset present
-        local = dt.astimezone() if dt.tzinfo else dt
-        # If offset is already +08:00, astimezone() uses box local (also +08)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=BEIJING_TZ)
+        local = dt.astimezone(BEIJING_TZ)
         stamp = local.strftime("%Y-%m-%d %H:%M")
         return f"北京时间 {stamp} 更新"
     except Exception:
@@ -733,6 +736,561 @@ CSS = """
     .card, .ext { transition: none; }
     .ext:hover { transform: none; }
   }
+
+  /* ===== Manual column reorder (REORDER_SPEC) ===== */
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+  .header-titles { min-width: 0; flex: 1 1 auto; }
+  .btn-reorder {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    margin: 0;
+    border-radius: 10px;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-s);
+    border: 1px solid rgba(155, 180, 225, 0.16);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(138,180,255,0.22);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .btn-reorder:hover {
+    background: var(--surface-2-hover);
+    border-color: rgba(138, 180, 255, 0.35);
+  }
+  .btn-reorder:focus-visible,
+  .reorder-close:focus-visible,
+  .reorder-move:focus-visible,
+  .reorder-reset:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn-reorder svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--accent); }
+  .btn-reorder-label-short { display: none; }
+  .reorder-dot {
+    display: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(138, 180, 255, 0.55);
+    flex: 0 0 auto;
+  }
+  .btn-reorder.is-custom .reorder-dot { display: inline-block; }
+  @media (max-width: 639.98px) {
+    .btn-reorder { min-height: 40px; height: 40px; margin-top: -2px; }
+  }
+  @media (max-width: 359.98px) {
+    .btn-reorder-label { display: none; }
+    .btn-reorder-label-short { display: inline; }
+    .header-top { gap: 10px; }
+  }
+
+  .reorder-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(4, 7, 13, 0.55);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .reorder-backdrop.is-open { opacity: 1; }
+  .reorder-drawer {
+    position: fixed;
+    z-index: 61;
+    top: 0;
+    right: 0;
+    width: 360px;
+    max-width: 92vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #111725;
+    box-shadow: var(--shadow-m);
+    border-left: 1px solid rgba(155, 180, 225, 0.16);
+    color: var(--text);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  .reorder-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform .22s ease, visibility 0s;
+  }
+  .reorder-backdrop[hidden], .reorder-drawer[hidden], #reorder-drawer[hidden] { display: none; }
+  .reorder-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid rgba(155, 180, 225, 0.10);
+    flex: 0 0 auto;
+  }
+  .reorder-head h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .reorder-head p {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .reorder-close {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(155, 180, 225, 0.14);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-s);
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .reorder-close:hover { background: var(--surface-2-hover); }
+  .reorder-list {
+    list-style: none;
+    margin: 0;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+    min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 168, 205, 0.24) transparent;
+  }
+  .reorder-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-s);
+    border: 1px solid rgba(155,180,225,0.12);
+    transition: opacity .12s ease, border-color .12s ease;
+  }
+  .reorder-item.is-dragging {
+    border-color: var(--accent);
+    opacity: 0.6;
+  }
+  .reorder-item.drop-before::before,
+  .reorder-item.drop-after::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(138, 180, 255, 0.6);
+    pointer-events: none;
+  }
+  .reorder-item.drop-before::before { top: -5px; }
+  .reorder-item.drop-after::after { bottom: -5px; }
+  .reorder-handle {
+    flex: 0 0 auto;
+    cursor: grab;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: -2px;
+    padding: 0 2px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .reorder-handle:active { cursor: grabbing; }
+  .reorder-index {
+    flex: 0 0 auto;
+    min-width: 18px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .reorder-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .reorder-pending {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: rgba(154,166,191,0.75);
+    border: 1px solid rgba(154,166,191,0.18);
+    border-radius: 999px;
+    padding: 1px 6px;
+  }
+  .reorder-moves { display: flex; gap: 6px; flex: 0 0 auto; }
+  .reorder-move {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(155, 180, 225, 0.14);
+    background: rgba(10, 14, 24, 0.55);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    touch-action: manipulation;
+  }
+  .reorder-move:hover:not(:disabled) {
+    background: var(--surface-2-hover);
+    border-color: rgba(138, 180, 255, 0.35);
+  }
+  .reorder-move:disabled { opacity: 0.35; cursor: default; }
+  .reorder-foot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(155, 180, 225, 0.10);
+  }
+  .reorder-reset {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-s);
+    border: 1px solid rgba(155, 180, 225, 0.16);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .reorder-reset:hover:not(:disabled) { background: var(--surface-2-hover); }
+  .reorder-reset:disabled { opacity: 0.4; cursor: default; }
+  .reorder-status {
+    font-size: 12.5px;
+    color: var(--accent2);
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .reorder-status.is-visible { opacity: 1; }
+  body.reorder-open { overflow: hidden; }
+  @media (max-width: 639.98px) {
+    .reorder-drawer {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      max-height: 82vh;
+      max-height: 82dvh;
+      border-left: none;
+      border-top: 1px solid rgba(155, 180, 225, 0.16);
+      border-radius: 16px 16px 0 0;
+      transform: translateY(100%);
+    }
+    .reorder-drawer.is-open { transform: translateY(0); }
+    .reorder-head { padding-top: 16px; }
+    .reorder-move { width: 36px; height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reorder-drawer, .reorder-backdrop, .reorder-status, .btn-reorder { transition: none; }
+  }
+"""
+
+
+REORDER_JS = r"""(function () {
+  "use strict";
+  var KEY = "hotboard_column_order_v1";
+  var main = document.querySelector("main");
+  var rail = document.querySelector(".source-rail");
+  if (!main) return;
+  var cards = Array.prototype.slice.call(main.querySelectorAll(".card[id]"));
+  var DEFAULT_ORDER = cards.map(function (c) { return c.id; });
+  var cardById = {};
+  cards.forEach(function (c) { cardById[c.id] = c; });
+  var railById = {};
+  if (rail) {
+    Array.prototype.forEach.call(rail.querySelectorAll('a[href^="#"]'), function (a) {
+      var id = decodeURIComponent(a.getAttribute("href").slice(1));
+      if (cardById[id]) railById[id] = a;
+    });
+  }
+
+  function sameOrder(a, b) {
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+  // Keep known ids (dedup), drop unknown/removed ids, append missing ids in default order.
+  function normalize(saved) {
+    if (!Array.isArray(saved)) return DEFAULT_ORDER.slice();
+    var seen = {}, out = [];
+    saved.forEach(function (id) {
+      if (typeof id === "string" && cardById[id] && !seen[id]) { seen[id] = 1; out.push(id); }
+    });
+    DEFAULT_ORDER.forEach(function (id) { if (!seen[id]) { seen[id] = 1; out.push(id); } });
+    return out;
+  }
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      return Array.isArray(v) ? v : null;
+    } catch (e) { return null; }
+  }
+  function writeSaved(order) {
+    try {
+      if (sameOrder(order, DEFAULT_ORDER)) window.localStorage.removeItem(KEY);
+      else window.localStorage.setItem(KEY, JSON.stringify(order));
+    } catch (e) { /* storage unavailable: keep in-memory order only */ }
+  }
+
+  var current = normalize(readSaved());
+
+  function applyOrder(order) {
+    order.forEach(function (id) { if (cardById[id]) main.appendChild(cardById[id]); });
+    if (rail) {
+      order.forEach(function (id) { if (railById[id]) rail.appendChild(railById[id]); });
+      // Keep the new first source visible after the rail nodes are moved.
+      rail.scrollLeft = 0;
+    }
+  }
+  // Apply immediately (script sits before </body>) to avoid a flash of the default order.
+  if (!sameOrder(current, DEFAULT_ORDER)) applyOrder(current);
+
+  var btn = document.querySelector(".btn-reorder");
+  var backdrop = document.getElementById("reorder-backdrop");
+  var drawer = document.querySelector("#reorder-drawer");
+  var list = document.getElementById("reorder-list");
+  var closeBtn = drawer && drawer.querySelector(".reorder-close");
+  var resetBtn = drawer && drawer.querySelector(".reorder-reset");
+  var statusEl = drawer && drawer.querySelector(".reorder-status");
+  if (!btn || !drawer || !list) return;
+
+  function isDefault() { return sameOrder(current, DEFAULT_ORDER); }
+  function updateChrome() {
+    btn.classList.toggle("is-custom", !isDefault());
+    if (resetBtn) resetBtn.disabled = isDefault();
+  }
+  updateChrome();
+
+  var statusTimer = null;
+  function flash(text) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.classList.add("is-visible");
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { statusEl.classList.remove("is-visible"); }, 1800);
+  }
+
+  function titleOf(id) {
+    var h = cardById[id] && cardById[id].querySelector("h2");
+    return h ? h.textContent.trim() : id;
+  }
+
+  function renderList(focusId, focusDir) {
+    list.innerHTML = "";
+    current.forEach(function (id, i) {
+      var li = document.createElement("li");
+      li.className = "reorder-item";
+      li.setAttribute("draggable", "true");
+      li.setAttribute("data-id", id);
+      var t = titleOf(id);
+      var pending = cardById[id] && cardById[id].classList.contains("is-empty")
+        ? '<span class="reorder-pending">待更新</span>' : "";
+      li.innerHTML =
+        '<span class="reorder-handle" aria-hidden="true">⋮⋮</span>' +
+        '<span class="reorder-index"></span>' +
+        '<span class="reorder-title"></span>' + pending +
+        '<span class="reorder-moves">' +
+        '<button type="button" class="reorder-move" data-dir="-1">↑</button>' +
+        '<button type="button" class="reorder-move" data-dir="1">↓</button></span>';
+      li.querySelector(".reorder-index").textContent = String(i + 1);
+      li.querySelector(".reorder-title").textContent = t;
+      var up = li.querySelector('[data-dir="-1"]'), down = li.querySelector('[data-dir="1"]');
+      up.setAttribute("aria-label", "上移 " + t);
+      down.setAttribute("aria-label", "下移 " + t);
+      up.disabled = i === 0;
+      down.disabled = i === current.length - 1;
+      list.appendChild(li);
+    });
+    if (focusId) {
+      var row = list.querySelector('.reorder-item[data-id="' + cssEscape(focusId) + '"]');
+      if (row) {
+        var want = row.querySelector('[data-dir="' + focusDir + '"]');
+        var alt = row.querySelector('[data-dir="' + (-focusDir) + '"]');
+        var target = want && !want.disabled ? want : (alt && !alt.disabled ? alt : closeBtn);
+        if (target) target.focus();
+      }
+    }
+  }
+  function cssEscape(s) { return String(s).replace(/["\\]/g, "\\$&"); }
+
+  function commit(order, message) {
+    current = order;
+    applyOrder(current);
+    writeSaved(current);
+    updateChrome();
+    if (message) flash(message);
+  }
+
+  function moveBy(id, dir) {
+    var i = current.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= current.length) return;
+    var next = current.slice();
+    next.splice(i, 1);
+    next.splice(j, 0, id);
+    commit(next, "已保存");
+    renderList(id, dir);
+  }
+
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".reorder-move") : null;
+    if (!b || b.disabled) return;
+    var row = b.closest(".reorder-item");
+    moveBy(row.getAttribute("data-id"), parseInt(b.getAttribute("data-dir"), 10));
+  });
+
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    if (isDefault()) return;
+    commit(DEFAULT_ORDER.slice(), "已恢复默认顺序");
+    renderList();
+    resetBtn.disabled = true;
+    if (closeBtn) closeBtn.focus();
+  });
+
+  // Desktop HTML5 drag & drop
+  var dragId = null;
+  function clearDropMarks() {
+    Array.prototype.forEach.call(list.querySelectorAll(".drop-before,.drop-after,.is-dragging"), function (el) {
+      el.classList.remove("drop-before", "drop-after", "is-dragging");
+    });
+  }
+  function dropPos(row, e) {
+    var r = row.getBoundingClientRect();
+    return e.clientY < r.top + r.height / 2 ? "before" : "after";
+  }
+  list.addEventListener("dragstart", function (e) {
+    var row = e.target.closest ? e.target.closest(".reorder-item") : null;
+    if (!row) return;
+    dragId = row.getAttribute("data-id");
+    row.classList.add("is-dragging");
+    try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragId); } catch (err) {}
+  });
+  list.addEventListener("dragover", function (e) {
+    if (!dragId) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = "move"; } catch (err) {}
+    var row = e.target.closest ? e.target.closest(".reorder-item") : null;
+    Array.prototype.forEach.call(list.querySelectorAll(".drop-before,.drop-after"), function (el) {
+      el.classList.remove("drop-before", "drop-after");
+    });
+    if (row && row.getAttribute("data-id") !== dragId) row.classList.add("drop-" + dropPos(row, e));
+  });
+  list.addEventListener("drop", function (e) {
+    if (!dragId) return;
+    e.preventDefault();
+    var row = e.target.closest ? e.target.closest(".reorder-item") : null;
+    var src = dragId;
+    dragId = null;
+    clearDropMarks();
+    if (!row) return;
+    var targetId = row.getAttribute("data-id");
+    if (targetId === src) return;
+    var pos = dropPos(row, e);
+    var next = current.filter(function (x) { return x !== src; });
+    var idx = next.indexOf(targetId) + (pos === "after" ? 1 : 0);
+    next.splice(idx, 0, src);
+    if (sameOrder(next, current)) return;
+    commit(next, "已保存");
+    renderList();
+  });
+  list.addEventListener("dragend", function () { dragId = null; clearDropMarks(); });
+
+  // Open / close
+  var isOpen = false;
+  function focusables() {
+    return Array.prototype.filter.call(
+      drawer.querySelectorAll("button:not(:disabled), [href], [tabindex]:not([tabindex='-1'])"),
+      function (el) { return el.offsetParent !== null; });
+  }
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    renderList();
+    updateChrome();
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    void drawer.offsetWidth;
+    backdrop.classList.add("is-open");
+    drawer.classList.add("is-open");
+    document.body.classList.add("reorder-open");
+    btn.setAttribute("aria-expanded", "true");
+    (closeBtn || drawer).focus();
+  }
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    backdrop.classList.remove("is-open");
+    drawer.classList.remove("is-open");
+    document.body.classList.remove("reorder-open");
+    btn.setAttribute("aria-expanded", "false");
+    var done = function () { if (!isOpen) { backdrop.hidden = true; drawer.hidden = true; } };
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) done(); else setTimeout(done, 240);
+    btn.focus();
+  }
+  btn.addEventListener("click", open);
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  backdrop.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen) return;
+    if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab") {
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+})();
 """
 
 
@@ -758,8 +1316,16 @@ def render_html(data: dict[str, Any]) -> str:
 </head>
 <body>
   <header>
-    <div class="eyebrow">DAILY · BEIJING 07:00</div>
-    <h1>晨间财经热榜</h1>
+    <div class="header-top">
+      <div class="header-titles">
+        <div class="eyebrow">DAILY · BEIJING 07:00</div>
+        <h1>晨间财经热榜</h1>
+      </div>
+      <button type="button" class="btn-reorder" aria-haspopup="dialog" aria-expanded="false" aria-controls="reorder-drawer">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M5 13.5 2.8 11.3M5 13.5l2.2-2.2"/><path d="M11 13.5v-11M11 2.5 8.8 4.7M11 2.5l2.2 2.2"/></svg>
+        <span class="btn-reorder-label">调整顺序</span><span class="btn-reorder-label-short" aria-hidden="true">排序</span><span class="reorder-dot" aria-hidden="true"></span>
+      </button>
+    </div>
     <p class="sub">每个源 Top 10，点标题看原文<span class="sub-scroll"> · 框内滚动可看全部</span> · 非实时</p>
     <div class="meta">
       <span class="chip chip-count">{sources_chip}</span>
@@ -777,6 +1343,24 @@ def render_html(data: dict[str, Any]) -> str:
     </div>
   </div>
   <footer>公开信息整理，仅供参考，不构成投资建议。价格、赔率与链接目标页可能变动。</footer>
+  <div class="reorder-backdrop" id="reorder-backdrop" hidden></div>
+  <aside class="reorder-drawer" id="reorder-drawer" role="dialog" aria-modal="true" aria-labelledby="reorder-title" tabindex="-1" hidden>
+    <div class="reorder-head">
+      <div>
+        <h2 id="reorder-title">调整板块顺序</h2>
+        <p>拖拽或点上下键调整，实时生效并自动保存</p>
+      </div>
+      <button type="button" class="reorder-close" aria-label="关闭">×</button>
+    </div>
+    <ol class="reorder-list" id="reorder-list" aria-label="板块顺序"></ol>
+    <div class="reorder-foot">
+      <button type="button" class="reorder-reset">恢复默认</button>
+      <span class="reorder-status" aria-live="polite"></span>
+    </div>
+  </aside>
+  <script>
+{REORDER_JS}
+  </script>
 </body>
 </html>
 """
