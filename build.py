@@ -34,6 +34,51 @@ RAIL_LABELS = {c[0]: c[2] for c in CANONICAL_COLUMNS}
 EMPTY_SUB_DEFAULT = "每日 07:00 更新，首次抓取后自动展示"
 EMPTY_SUB_ERROR = "本次抓取异常，稍后或次日 07:00 重试"
 
+# Single source of truth for per-column Top N (and fetcher limits): columns_config.json
+CONFIG_PATH = ROOT / "columns_config.json"
+DEFAULT_TOP_N = 10
+
+
+def load_columns_config() -> dict[str, dict[str, Any]]:
+    """Return {column_id: config_entry} from columns_config.json ({} if missing/invalid)."""
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    for c in cfg.get("columns") or []:
+        if isinstance(c, dict) and c.get("id"):
+            out[str(c["id"])] = c
+    return out
+
+
+COLUMNS_CONFIG = load_columns_config()
+
+
+def column_top_n(col_id: str) -> int:
+    entry = COLUMNS_CONFIG.get(str(col_id) or "")
+    try:
+        n = int((entry or {}).get("top_n", DEFAULT_TOP_N))
+    except (TypeError, ValueError):
+        n = DEFAULT_TOP_N
+    return n if n > 0 else DEFAULT_TOP_N
+
+
+def subtitle_text(columns: list[dict[str, Any]]) -> str:
+    """Header subtitle generated from the distinct top_n values of rendered columns.
+
+    all equal  -> "每个源 Top N"
+    mixed      -> "核心源 Top A / 精简源 Top B" (distinct values, descending)
+    """
+    vals = sorted({column_top_n(str(c.get("id") or "")) for c in columns}, reverse=True)
+    if not vals:
+        vals = [DEFAULT_TOP_N]
+    if len(vals) == 1:
+        head = f"每个源 Top {vals[0]}"
+    else:
+        head = f"核心源 Top {vals[0]} / " + " / ".join(f"精简源 Top {v}" for v in vals[1:])
+    return head
+
 
 def normalize_columns(columns: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return columns in render order.
@@ -116,7 +161,8 @@ def render_items(col: dict[str, Any]) -> str:
         )
 
     parts: list[str] = ["<ol>"]
-    for it in sorted(items, key=lambda x: int(x.get("rank") or 0))[:10]:
+    top_n = column_top_n(str(col.get("id") or ""))
+    for it in sorted(items, key=lambda x: int(x.get("rank") or 0))[:top_n]:
         rank = int(it.get("rank") or 0)
         title = html.escape(str(it.get("title") or ""))
         href = html.escape(str(it.get("href") or "#"), quote=True)
@@ -151,7 +197,7 @@ def render_columns(columns: list[dict[str, Any]]) -> str:
         badge_html = (
             '<span class="badge badge-empty">待更新</span>'
             if is_empty
-            else '<span class="badge">TOP 10</span>'
+            else f'<span class="badge">TOP {column_top_n(str(col.get("id") or ""))}</span>'
         )
         blocks.append(
             f"""    <section class="{card_cls}"{id_attr}>
@@ -1690,7 +1736,7 @@ def render_html(data: dict[str, Any]) -> str:
         </button>
       </div>
     </div>
-    <p class="sub">每个源 Top 10，点标题看原文<span class="sub-scroll"> · 框内滚动可看全部</span> · 非实时</p>
+    <p class="sub">{html.escape(subtitle_text(columns))} · 点标题看原文<span class="sub-scroll"> · 框内滚动可看全部</span> · 非实时</p>
     <div class="meta">
       <span class="chip chip-count">{sources_chip}</span>
       <span class="chip"><b>更新</b> {update_chip}</span>
