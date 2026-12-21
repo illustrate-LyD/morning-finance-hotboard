@@ -1,0 +1,605 @@
+{
+  "_doc": "Single source of truth for the 11 hotboard columns (fixed order). top_n = items shown per card (build.py badge 'TOP {top_n}' + items[:top_n]); candidate_limit = max candidates fetch_sources.py keeps per column; min_candidates_ok = needs_supplement threshold; source_mode = rss_api | x_public_read. Feed fields: name, type (rss | eastmoney_fast | wscn_lives | sina_roll | polymarket_gamma), url, require (regex: title+snippet must match), title_require (regex: title must match), exclude (regex), strict (true = no fallback to unmatched items), official (true = allow items up to official_window_hours old), google (true = Google News redirect links; title suffix ' - Publisher' becomes source), weight (score bonus), max_hours, tz (naive timestamps), lang.",
+  "defaults": {
+    "window_hours": 36,
+    "official_window_hours": 96,
+    "timeout_seconds": 10,
+    "workers": 16,
+    "snippet_max_chars": 120,
+    "time_budget_seconds": 27
+  },
+  "columns": [
+    {
+      "id": "us_stocks",
+      "label": "美股",
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
+      "source_mode": "rss_api",
+      "exclude": "中概|港股|恒指|恒生|A股|沪指|深成指|创业板|日经|KOSPI|韩国综合|box office|Dunesday|GTA|recipe|retire|personal[- ]finance|Years Ago|Called Gold|Motley|retire|Social Security",
+      "feeds": [
+        {
+          "name": "CNBC Top News",
+          "type": "rss",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+          "require": "stocks?|S&P|Nasdaq|Dow|Wall Street|shares|equit|futures|earnings|Fed|market|IPO|investor|rally|selloff|index|Treasury|yields?|Magnificent|Nvidia|Apple|Microsoft|Tesla|Amazon|Alphabet|Meta"
+        },
+        {
+          "name": "CNBC Investing",
+          "type": "rss",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"
+        },
+        {
+          "name": "Yahoo Finance",
+          "type": "rss",
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EIXIC,%5EDJI&region=US&lang=en-US",
+          "exclude": "Australian|ASX|FTSE|DAX|Canada|TSX|If Another|History Says|Father Owned|personal-finance"
+        },
+        {
+          "name": "Investing.com Stocks",
+          "type": "rss",
+          "url": "https://www.investing.com/rss/news_25.rss",
+          "tz": "UTC"
+        },
+        {
+          "name": "MarketWatch",
+          "type": "rss",
+          "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+          "require": "stocks?|S&P|Nasdaq|Dow|Wall Street|shares|market|earnings|Fed|rally|investor"
+        },
+        {
+          "name": "Seeking Alpha",
+          "type": "rss",
+          "url": "https://seekingalpha.com/market_currents.xml",
+          "require": "stocks?|S&P|Nasdaq|Dow|shares|earnings|market|Fed|Nvidia|Apple|Microsoft|Tesla|Amazon"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=us-stock-channel&client=pc&limit=40",
+          "title_require": "美股|纳指|纳斯达克|标普|道指|道琼|美国.*(股|期货)|英伟达|苹果|特斯拉|微软|亚马逊|谷歌|Meta|大型科技股"
+        },
+        {
+          "name": "新浪财经",
+          "type": "sina_roll",
+          "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2518&num=100&page=1",
+          "title_require": "美股|纳指|纳斯达克|标普|道指|道琼|美国.*(股|期货)"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "美股|纳指|纳斯达克|标普|道指|道琼"
+        }
+      ],
+      "exclude_url": "fool\\.com|247wallst\\.com/personal-finance"
+    },
+    {
+      "id": "a_shares",
+      "label": "A 股",
+      "top_n": 5,
+      "candidate_limit": 12,
+      "min_candidates_ok": 6,
+      "source_mode": "rss_api",
+      "exclude": "成立科技新公司|成立新公司|成立.{0,12}公司，|港股|H股|农机|红十字|地震|纳斯达克|标普|道指|美股|港股|香港IPO|香港上市",
+      "feeds": [
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=a-stock-channel&client=pc&limit=40",
+          "title_require": "A股|沪指|上证|深证|深成指|创业板|科创板|北交所|沪深|两市|A50|融资余额|证监会|上市公司|股票型ETF|ETF|北向|公募|券商|央行|降准|降息|LPR|板块|涨停|回购|IPO|龙虎榜|成交额",
+          "weight": 2
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "A股|沪指|上证|深证|深成指|创业板|科创板|北交所|沪深|两市|A50|融资余额|证监会|股票型ETF|ETF|北向|公募|券商|涨停|龙虎榜|成交额|沪市|深市",
+          "weight": 2
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=104&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "A股|沪指|上证|深证|深成指|创业板|科创板|北交所|沪深|两市|A50|融资余额|证监会|股票型ETF|ETF|北向|公募|券商|涨停|龙虎榜|成交额|沪市|深市"
+        },
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=A%E8%82%A1%20when%3A2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "title_require": "A股|沪指|上证|深证|深成指|创业板|科创板|北交所|沪深|两市|A50|融资|证监会|ETF|公募|券商"
+        },
+        {
+          "name": "中新网财经",
+          "type": "rss",
+          "url": "https://www.chinanews.com.cn/rss/finance.xml",
+          "title_require": "A股|沪指|上证|深证|创业板|科创板|北交所|沪深|两市|证监会|ETF|公募|券商",
+          "tz": "Asia/Shanghai"
+        }
+      ],
+      "cluster_caps": [
+        {
+          "pattern": "A50",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "hk_cn_adr",
+      "label": "港股 · 中概",
+      "top_n": 5,
+      "candidate_limit": 12,
+      "min_candidates_ok": 6,
+      "source_mode": "rss_api",
+      "exclude": "屋苑|楼市|成交均|阿奇霉素|CEP认证",
+      "feeds": [
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=hk-stock-channel&client=pc&limit=40",
+          "title_require": "港股|恒指|恒生|恒生科技|港交所|香港.*(股|IPO|上市|交易所|证监会|金管局)|中概|南向|H股|港元|递表|招股",
+          "weight": 2
+        },
+        {
+          "name": "新浪港股",
+          "type": "sina_roll",
+          "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2516&num=100&page=1",
+          "title_require": "港股|恒指|恒生|港交所|中概|南向|H股|香港|招股|IPO",
+          "exclude": "附属拟|附属与|授出|购股权|股份期权|租赁|核数师|结算日|资本化股份|稳定价格|完成增持|斥资约.*回购"
+        },
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=%E6%B8%AF%E8%82%A1%20OR%20%E6%81%92%E7%94%9F%E6%8C%87%E6%95%B0%20OR%20%E4%B8%AD%E6%A6%82%E8%82%A1%20when%3A2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "title_require": "港股|恒指|恒生|港交所|中概|南向|H股"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "港股|恒指|恒生|港交所|中概|南向资金|H股"
+        },
+        {
+          "name": "港台財經",
+          "type": "rss",
+          "url": "https://rthk9.rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+          "title_require": "港股|恒指|恒生|港交所|中概|南向",
+          "tz": "Asia/Shanghai"
+        },
+        {
+          "name": "SCMP",
+          "type": "rss",
+          "url": "https://www.scmp.com/rss/92/feed",
+          "title_require": "Hong Kong stock|Hang Seng|HKEX|Hong Kong IPO|Chinese stocks|China stocks|ADR|southbound|Hong Kong shares|listed in Hong Kong"
+        }
+      ],
+      "cluster_caps": [
+        {
+          "pattern": "^智通港股|港股通占比|港股沽空统计|股东权益披露|港股通持股",
+          "max": 1
+        },
+        {
+          "pattern": "招股|IPO",
+          "max": 3
+        },
+        {
+          "pattern": "招股|IPO|递表",
+          "max": 3
+        }
+      ]
+    },
+    {
+      "id": "jp_kr_stocks",
+      "label": "日韩股市",
+      "top_n": 5,
+      "candidate_limit": 12,
+      "min_candidates_ok": 6,
+      "source_mode": "rss_api",
+      "exclude": "KBO|baseball|free agents|hotel|travel|approval rating|impeach|Constitutional Court|relocation|Olympic|North Korea.*missile",
+      "feeds": [
+        {
+          "name": "Korea Herald",
+          "type": "rss",
+          "url": "https://www.koreaherald.com/rss/kh_Business",
+          "title_require": "stocks?|shares|KOSPI|KOSDAQ|Kospi|Samsung|SK hynix|Hyundai|LG|foreign investors|bourse|Korean won|won|market cap|Korea Exchange|chip|semiconductor|exports"
+        },
+        {
+          "name": "Yonhap",
+          "type": "rss",
+          "url": "https://en.yna.co.kr/RSS/news.xml",
+          "title_require": "stocks?|shares|KOSPI|KOSDAQ|Kospi|Samsung Electronics|SK hynix|Hyundai Motor|foreign investors|bourse|market cap|Korea Exchange"
+        },
+        {
+          "name": "Japan Times",
+          "type": "rss",
+          "url": "https://www.japantimes.co.jp/business/feed/",
+          "title_require": "stocks?|shares|Nikkei|TOPIX|Topix|Tokyo Stock|SoftBank|Toyota|Tokyo Electron|Advantest|yen|Japan.*(market|equit)"
+        },
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=Nikkei%20OR%20TOPIX%20OR%20KOSPI%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+          "title_require": "Nikkei|TOPIX|Topix|KOSPI|Kospi|Korean stocks|Japan stocks|Japanese stocks|Seoul shares|Tokyo stocks|Samsung|SK hynix|SoftBank|Tokyo Electron",
+          "exclude": "Overview|Futures Contract"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "日经|日經|KOSPI|韩国综合|韩国股市|日本股市|日韩股市|东京股市|首尔综指|三星电子|SK海力士|软银|东京电子|日本交易所|韩国交易所"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=40",
+          "title_require": "日经|KOSPI|韩国综合|韩国股市|日本股市|日韩股市|首尔综指|三星电子|SK海力士|软银"
+        }
+      ],
+      "cluster_caps": [
+        {
+          "pattern": "(Kospi|KOSPI|Seoul shares|Korean stocks).*(open|higher|rise|rebound|Reclaims)|^(Kospi|KOSPI) (opens|rises|rebounds)",
+          "max": 3
+        },
+        {
+          "pattern": "Nikkei.*(rise|open|higher)",
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "label": "X · AI",
+      "top_n": 10,
+      "candidate_limit": 0,
+      "min_candidates_ok": 0,
+      "source_mode": "x_public_read",
+      "feeds": []
+    },
+    {
+      "id": "hard_tech",
+      "label": "硬科技 · 芯片/机器人",
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
+      "source_mode": "rss_api",
+      "exclude": "deal|% off|hands-on|review:|best |gaming|GTA|Steam|game|laser engraver|3D printer|how to|guide",
+      "feeds": [
+        {
+          "name": "Tom's Hardware",
+          "type": "rss",
+          "url": "https://www.tomshardware.com/feeds/all",
+          "require": "chip|semiconductor|TSMC|foundr|NVIDIA|Nvidia|AMD|Intel|Samsung|SK hynix|Micron|HBM|memory|DRAM|NAND|lithograph|ASML|EUV|packaging|wafer|fab\b|robot|humanoid|data center|GPU|optical|CPO|power grid|export control|entity list|Qualcomm|Broadcom|Arm\b"
+        },
+        {
+          "name": "DigiTimes",
+          "type": "rss",
+          "url": "https://www.digitimes.com/rss/daily.xml",
+          "require": "chip|semiconductor|TSMC|foundr|NVIDIA|Nvidia|AMD|Intel|Samsung|SK hynix|Micron|HBM|memory|DRAM|NAND|lithograph|ASML|packaging|wafer|fab\b|robot|humanoid|server|data center|GPU|optical|CPO|substrate|PCB|supply chain|panel|display|electronics|component"
+        },
+        {
+          "name": "TechPowerUp",
+          "type": "rss",
+          "url": "https://www.techpowerup.com/rss/news",
+          "require": "chip|semiconductor|TSMC|foundr|NVIDIA|Nvidia|AMD|Intel|Samsung|SK hynix|Micron|HBM|memory|DRAM|NAND|lithograph|ASML|packaging|wafer|fab\b|GPU|robot"
+        },
+        {
+          "name": "IEEE Spectrum",
+          "type": "rss",
+          "url": "https://spectrum.ieee.org/feeds/feed.rss",
+          "require": "chip|semiconductor|robot|humanoid|quantum|battery|optical|photonic|memory|processor|lidar|fusion|grid"
+        },
+        {
+          "name": "Semiconductor Engineering",
+          "type": "rss",
+          "url": "https://semiengineering.com/feed/"
+        },
+        {
+          "name": "EE Times",
+          "type": "rss",
+          "url": "https://www.eetimes.com/feed/",
+          "require": "chip|semiconductor|TSMC|foundr|NVIDIA|Nvidia|AMD|Intel|Samsung|memory|lithograph|ASML|packaging|wafer|robot|automotive|power"
+        },
+        {
+          "name": "The Robot Report",
+          "type": "rss",
+          "url": "https://www.therobotreport.com/feed/"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "芯片|半导体|晶圆|代工|台积电|中芯|存储|DRAM|HBM|光刻|光模块|CPO|封装|机器人|人形|算力|GPU|英伟达|服务器|光通信"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=40",
+          "title_require": "芯片|半导体|晶圆|代工|台积电|中芯|存储|DRAM|HBM|光刻|光模块|CPO|封装|机器人|人形|算力|GPU|英伟达|光通信"
+        }
+      ]
+    },
+    {
+      "id": "central_banks",
+      "label": "央行 · 财政",
+      "top_n": 5,
+      "candidate_limit": 12,
+      "min_candidates_ok": 6,
+      "source_mode": "rss_api",
+      "feeds": [
+        {
+          "name": "Federal Reserve",
+          "type": "rss",
+          "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+          "official": true,
+          "weight": 2
+        },
+        {
+          "name": "ECB",
+          "type": "rss",
+          "url": "https://www.ecb.europa.eu/rss/press.html",
+          "official": true,
+          "weight": 2
+        },
+        {
+          "name": "Bank of Japan",
+          "type": "rss",
+          "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+          "official": true,
+          "weight": 1,
+          "exclude": "Statistics|統計|statistical|Schedule|schedule"
+        },
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=%E6%97%A5%E6%9C%AC%E5%A4%AE%E8%A1%8C%20OR%20%E7%BE%8E%E8%81%94%E5%82%A8%20OR%20LPR%20OR%20%E6%AC%A7%E6%B4%B2%E5%A4%AE%E8%A1%8C%20OR%20%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%20when%3A2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "title_require": "美联储|央行|LPR|欧洲央行|日本央行|人民银行|财政部|财政|降息|加息|利率|CPI|PCE|非农|通胀"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=40",
+          "title_require": "美联储|央行|LPR|欧洲央行|日本央行|人民银行|财政部|财政政策|降息|加息|利率决议|CPI|PCE|非农|通胀|鲍威尔|植田|拉加德"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "美联储|央行|LPR|欧洲央行|日本央行|人民银行|财政部|财政政策|降息|加息|利率决议|CPI|PCE|非农|鲍威尔"
+        },
+        {
+          "name": "CNBC Economy",
+          "type": "rss",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
+          "require": "Fed|central bank|ECB|BOJ|rates?|inflation|CPI|PCE|jobs|payroll|Treasury|fiscal|tariff"
+        },
+        {
+          "name": "InvestingLive",
+          "type": "rss",
+          "url": "https://www.forexlive.com/feed/",
+          "title_require": "Fed|FOMC|ECB|BOJ|BoJ|central bank|CPI|PCE|payroll|inflation|fiscal|rate",
+          "exclude": "reference rate|USD/CNY"
+        }
+      ],
+      "exclude": "Statistics on|统计|release schedule|期货小幅|期货走稳|澳元兑美元|华尔街期货",
+      "cluster_caps": [
+        {
+          "pattern": "LPR",
+          "max": 3
+        },
+        {
+          "pattern": "威廉姆斯|Williams",
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "fx_bonds",
+      "label": "汇率 · 债市",
+      "top_n": 5,
+      "candidate_limit": 12,
+      "min_candidates_ok": 6,
+      "source_mode": "rss_api",
+      "feeds": [
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=%E4%BA%BA%E6%B0%91%E5%B8%81%E6%B1%87%E7%8E%87%20OR%20%E7%BE%8E%E5%85%83%E6%8C%87%E6%95%B0%20OR%20%E7%BE%8E%E5%80%BA%E6%94%B6%E7%9B%8A%E7%8E%87%20OR%20%E6%97%A5%E5%85%83%20OR%20%E5%80%BA%E5%B8%82%20when%3A2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "title_require": "汇率|美元指数|美债|国债|收益率|日元汇率|日元兑|兑日元|日元走|日元升|日元贬|日元跌|日元涨|日元年内|人民币|债市|债券|离岸|中间价|欧元兑|美元兑|日债|美债收益率|利率债|国债期货",
+          "weight": 2
+        },
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=Treasury%20yields%20OR%20dollar%20index%20OR%20USD%2FJPY%20OR%20bond%20market%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+          "title_require": "Treasury|yields?|dollar|USD|yen|yuan|bond|forex|FX|currency|currencies|euro|pound",
+          "exclude": "ETF Q|Real estate"
+        },
+        {
+          "name": "InvestingLive",
+          "type": "rss",
+          "url": "https://www.forexlive.com/feed/",
+          "title_require": "dollar|yen|yuan|euro|pound|currency|currencies|FX|forex|Treasury|yields?|bond|USD|JPY|CNH|CNY|AUD|NZD|CAD|CHF|GBP|EUR"
+        },
+        {
+          "name": "FXStreet",
+          "type": "rss",
+          "url": "https://www.fxstreet.com/rss/news",
+          "title_require": "dollar|yen|yuan|euro|pound|currency|FX|forex|Treasury|yields?|bond|USD|JPY|CNH|AUD|NZD|CAD|CHF|GBP|EUR|Franc|Loonie"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=forex-channel&client=pc&limit=40",
+          "title_require": "汇率|美元指数|美债|国债|收益率|日元|人民币|债市|债券|离岸|中间价|欧元|美元兑|日债"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "汇率|美元指数|美债|国债收益率|收益率|日元|人民币兑|债市|离岸人民币|中间价|美元兑"
+        },
+        {
+          "name": "港台財經",
+          "type": "rss",
+          "url": "https://rthk9.rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+          "title_require": "匯率|美元|日圓|人民幣|債|孳息",
+          "tz": "Asia/Shanghai"
+        }
+      ],
+      "exclude": "摩托车|防卫|安保|液晶面板|面板工厂|扩产|售价|售价起|之旅|旅游|旅行"
+    },
+    {
+      "id": "commodities",
+      "label": "商品 · 期货",
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
+      "source_mode": "rss_api",
+      "exclude": "早间提示|周报|沥燃|Overview \\(|Solar Boom|Geothermal|金饰|Company Limited|日供气量",
+      "feeds": [
+        {
+          "name": "OilPrice",
+          "type": "rss",
+          "url": "https://oilprice.com/rss/main"
+        },
+        {
+          "name": "Mining.com",
+          "type": "rss",
+          "url": "https://www.mining.com/feed/"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=commodity-channel&client=pc&limit=40",
+          "title_require": "原油|油价|布伦特|WTI|黄金|金价|白银|银价|铜|期货|天然气|OPEC|欧佩克|大豆|铁矿|锂|铝|商品|煤炭|焦煤|棕榈|玉米|小麦"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=oil-channel&client=pc&limit=40",
+          "title_require": "原油|油价|布伦特|WTI|石油|OPEC|欧佩克|天然气|燃油|汽油"
+        },
+        {
+          "name": "东方财富",
+          "type": "eastmoney_fast",
+          "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=106&sortEnd=&pageSize=200&req_trace=1",
+          "title_require": "原油|油价|布伦特|WTI|黄金|金价|白银|银价|铜|期货|天然气|OPEC|欧佩克|大豆|铁矿|锂|铝|商品|煤炭|焦煤"
+        },
+        {
+          "name": "Google News",
+          "type": "rss",
+          "google": true,
+          "url": "https://news.google.com/rss/search?q=oil%20prices%20OR%20gold%20price%20OR%20copper%20OR%20natural%20gas%20OR%20OPEC%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+          "title_require": "oil|crude|Brent|WTI|gold|silver|copper|natural gas|OPEC|commodit|lithium|wheat|soybean|iron ore|metal",
+          "exclude": "gas prices|pump|Diesel prices|LA, Orange"
+        },
+        {
+          "name": "CNBC Energy",
+          "type": "rss",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19836768"
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "label": "地缘政治",
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
+      "source_mode": "rss_api",
+      "exclude": "malnutrition|widows|cyclists|GTA|recipe|football|cricket|heatwave|pudding|Christmas pudding|protest against Victorian|Lake Ontario|Lake America|Epstein|staffer|university fire|pre-Christmas Mass|Coalition's plan",
+      "feeds": [
+        {
+          "name": "BBC World",
+          "type": "rss",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "title_require": "Iran|Israel|Russia|Ukraine|China|Chinese|Taiwan|Trump|war|strike|sanction|tariff|military|ceasefire|Gaza|Houthi|NATO|missile|attack|nuclear|Korea|Venezuela|Syria|Lebanon|Hezbollah|trade|diplomat|foreign|minister|president|Hormuz|army|troops|conflict|Hamas|Saudi|Palestin|export.control|Putin|Kremlin|UN |United Nations|cyber"
+        },
+        {
+          "name": "The Guardian",
+          "type": "rss",
+          "url": "https://www.theguardian.com/world/rss",
+          "title_require": "Iran|Israel|Russia|Ukraine|China|Chinese|Taiwan|Trump|war|strike|sanction|tariff|military|ceasefire|Gaza|Houthi|NATO|missile|attack|nuclear|Korea|Venezuela|Syria|Lebanon|Hezbollah|trade|diplomat|foreign|minister|president|Hormuz|army|troops|conflict|Hamas|Saudi|Palestin|export.control|Putin|Kremlin|UN |United Nations|cyber"
+        },
+        {
+          "name": "Al Jazeera",
+          "type": "rss",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml",
+          "require": "Iran|Israel|Russia|Ukraine|China|Taiwan|Trump|war|strike|sanction|tariff|military|ceasefire|Gaza|Houthi|NATO|missile|attack|nuclear|Korea|Venezuela|Syria|Lebanon|trade|diplomat|minister|president|Hormuz|army|troops|conflict|Hamas|Saudi"
+        },
+        {
+          "name": "NPR World",
+          "type": "rss",
+          "url": "https://feeds.npr.org/1004/rss.xml",
+          "title_require": "Iran|Israel|Russia|Ukraine|China|Chinese|Taiwan|Trump|war|strike|sanction|tariff|military|ceasefire|Gaza|Houthi|NATO|missile|attack|nuclear|Korea|Venezuela|Syria|Lebanon|Hezbollah|trade|diplomat|foreign|minister|president|Hormuz|army|troops|conflict|Hamas|Saudi|Palestin|export.control|Putin|Kremlin|UN |United Nations|cyber"
+        },
+        {
+          "name": "华尔街见闻",
+          "type": "wscn_lives",
+          "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=40",
+          "title_require": "伊朗|以色列|俄罗斯|乌克兰|胡塞|霍尔木兹|关税|制裁|停火|袭击|导弹|北约|美军|国防部|白宫|特朗普.*(关税|制裁|伊朗|乌|俄)|商务部|实体清单|出口管制|外交|联合国|委内瑞拉|台海"
+        },
+        {
+          "name": "CNBC",
+          "type": "rss",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362",
+          "title_require": "Iran|Israel|Russia|Ukraine|Houthi|Hormuz|tariff|sanction|ceasefire|strike|missile|NATO|military|China|Taiwan|trade war|export control|Venezuela|war"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "label": "Polymarket",
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
+      "source_mode": "rss_api",
+      "feeds": [
+        {
+          "name": "Polymarket Economy",
+          "type": "polymarket_gamma",
+          "url": "https://gamma-api.polymarket.com/events?active=true&closed=false&order=volume24hr&ascending=false&limit=100&tag_slug=economy"
+        },
+        {
+          "name": "Polymarket Finance",
+          "type": "polymarket_gamma",
+          "url": "https://gamma-api.polymarket.com/events?active=true&closed=false&order=volume24hr&ascending=false&limit=100&tag_slug=finance"
+        },
+        {
+          "name": "Polymarket Geopolitics",
+          "type": "polymarket_gamma",
+          "url": "https://gamma-api.polymarket.com/events?active=true&closed=false&order=volume24hr&ascending=false&limit=100&tag_slug=geopolitics"
+        },
+        {
+          "name": "Polymarket Tech",
+          "type": "polymarket_gamma",
+          "url": "https://gamma-api.polymarket.com/events?active=true&closed=false&order=volume24hr&ascending=false&limit=100&tag_slug=tech"
+        }
+      ],
+      "cluster_caps": [
+        {
+          "pattern": "average rental price",
+          "max": 2
+        },
+        {
+          "pattern": "Iranian regime fall",
+          "max": 1
+        },
+        {
+          "pattern": "Millennium|math problems",
+          "max": 1
+        },
+        {
+          "pattern": "ceasefire continues",
+          "max": 2
+        }
+      ]
+    }
+  ]
+}
