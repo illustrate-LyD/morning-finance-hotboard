@@ -77,9 +77,9 @@
     {
       "id": "a_shares",
       "label": "A 股",
-      "top_n": 5,
-      "candidate_limit": 12,
-      "min_candidates_ok": 6,
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
       "source_mode": "rss_api",
       "exclude": "成立科技新公司|成立新公司|成立.{0,12}公司，|港股|H股|农机|红十字|地震|纳斯达克|标普|道指|美股|港股|香港IPO|香港上市",
       "feeds": [
@@ -128,9 +128,9 @@
     {
       "id": "hk_cn_adr",
       "label": "港股 · 中概",
-      "top_n": 5,
-      "candidate_limit": 12,
-      "min_candidates_ok": 6,
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
       "source_mode": "rss_api",
       "exclude": "屋苑|楼市|成交均|阿奇霉素|CEP认证",
       "feeds": [
@@ -193,9 +193,9 @@
     {
       "id": "jp_kr_stocks",
       "label": "日韩股市",
-      "top_n": 5,
-      "candidate_limit": 12,
-      "min_candidates_ok": 6,
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
       "source_mode": "rss_api",
       "exclude": "KBO|baseball|free agents|hotel|travel|approval rating|impeach|Constitutional Court|relocation|Olympic|North Korea.*missile",
       "feeds": [
@@ -324,9 +324,9 @@
     {
       "id": "central_banks",
       "label": "央行 · 财政",
-      "top_n": 5,
-      "candidate_limit": 12,
-      "min_candidates_ok": 6,
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
       "source_mode": "rss_api",
       "feeds": [
         {
@@ -399,9 +399,9 @@
     {
       "id": "fx_bonds",
       "label": "汇率 · 债市",
-      "top_n": 5,
-      "candidate_limit": 12,
-      "min_candidates_ok": 6,
+      "top_n": 10,
+      "candidate_limit": 20,
+      "min_candidates_ok": 10,
       "source_mode": "rss_api",
       "feeds": [
         {
