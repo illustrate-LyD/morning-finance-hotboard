@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic daily snapshot generator for the morning finance hotboard.
+"""Daily snapshot generator for the morning finance hotboard.
 
 Reads columns_config.json and data/raw_candidates.json (from fetch_sources.py),
 selects Top N items per enabled column with URL/title dedupe, recency + weight
 + source-diversity ranking, and writes data/YYYY-MM-DD.json plus data/latest.json
-as regular files (never a symlink). Stdlib only; no LLM or paid API calls.
+as regular files (never a symlink). Stdlib only.
+
+When DEEPSEEK_API_KEY is set, each enabled column is optionally refined by
+DeepSeek (Chinese titles + one-sentence notes). URLs are always backfilled from
+the original candidates. API failures fall back to the deterministic ranker.
 
 Usage:
   python3 generate_daily.py [--config PATH] [--candidates PATH] [--data-dir PATH]
@@ -13,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures as cf
 import datetime as dt
 import json
 import os
@@ -20,7 +25,10 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +41,13 @@ NOTE_MAX = 120
 SOURCE_SOFT_CAP = 3
 TITLE_JACCARD = 0.72
 TOKEN_JACCARD = 0.80
+DEFAULT_CANDIDATE_LIMIT = 20
+DEEPSEEK_DEFAULT_BASE = "https://api.deepseek.com/v1/chat/completions"
+DEEPSEEK_DEFAULT_MODEL = "deepseek-chat"
+DEEPSEEK_DEFAULT_TIMEOUT = 45.0
+DEEPSEEK_DEFAULT_WORKERS = 4
+DEEPSEEK_RETRY_BACKOFF = 1.5
+DEEPSEEK_TEMPERATURE = 0.2
 DEFAULT_FOOTER = [
     {"name": "华尔街见闻", "sub": "快讯 / 热门", "href": "https://wallstreetcn.com/"},
     {"name": "财联社", "sub": "电报 / 深度", "href": "https://www.cls.cn/"},
@@ -44,6 +59,7 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _PUNCT_RE = re.compile(r"[\W_]+", re.UNICODE)
 _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
 
 def clean_text(s: Any) -> str:
@@ -255,13 +271,11 @@ def existing_footer(data_dir: Path) -> list[dict[str, Any]]:
     return [dict(x) for x in DEFAULT_FOOTER]
 
 
-def rank_column(
+def prepare_ranked(
     items: list[dict[str, Any]],
     col_cfg: dict[str, Any],
-    top_n: int,
     now: dt.datetime,
     window_hours: float,
-    note_max: int,
 ) -> list[dict[str, Any]]:
     prepared: list[dict[str, Any]] = []
     for idx, raw in enumerate(items or []):
@@ -288,27 +302,38 @@ def rank_column(
                 "order": idx,
             }
         )
-
     prepared.sort(key=lambda r: (-r["score"], r["order"]))
+    return prepared
+
+
+def select_ranked(
+    prepared: list[dict[str, Any]],
+    top_n: int,
+    *,
+    seen_urls: set[str] | None = None,
+    seen_titles: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    seen_urls = set(seen_urls or [])
+    seen_titles = list(seen_titles or [])
 
     def select(cap: int | None) -> list[dict[str, Any]]:
         chosen: list[dict[str, Any]] = []
-        seen_urls: set[str] = set()
-        seen_titles: list[str] = []
+        local_urls = set(seen_urls)
+        local_titles = list(seen_titles)
         src_count: dict[str, int] = {}
         for rec in prepared:
             if len(chosen) >= top_n:
                 break
             key = rec["href"].rstrip("/").lower()
-            if key in seen_urls:
+            if key in local_urls:
                 continue
-            if any(titles_near_duplicate(rec["title"], t) for t in seen_titles):
+            if any(titles_near_duplicate(rec["title"], t) for t in local_titles):
                 continue
             src = rec["source"] or "_"
             if cap is not None and src_count.get(src, 0) >= cap:
                 continue
-            seen_urls.add(key)
-            seen_titles.append(rec["title"])
+            local_urls.add(key)
+            local_titles.append(rec["title"])
             src_count[src] = src_count.get(src, 0) + 1
             chosen.append(rec)
         return chosen
@@ -316,9 +341,12 @@ def rank_column(
     chosen = select(SOURCE_SOFT_CAP)
     if len(chosen) < top_n:
         chosen = select(None)
+    return chosen
 
+
+def items_from_ranked(chosen: list[dict[str, Any]], note_max: int) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
-    for rank, rec in enumerate(chosen[:top_n], start=1):
+    for rank, rec in enumerate(chosen, start=1):
         out.append(
             {
                 "rank": rank,
@@ -332,8 +360,462 @@ def rank_column(
     return out
 
 
+def rank_column(
+    items: list[dict[str, Any]],
+    col_cfg: dict[str, Any],
+    top_n: int,
+    now: dt.datetime,
+    window_hours: float,
+    note_max: int,
+) -> list[dict[str, Any]]:
+    prepared = prepare_ranked(items, col_cfg, now, window_hours)
+    chosen = select_ranked(prepared, top_n)
+    return items_from_ranked(chosen[:top_n], note_max)
+
+
 def today_shanghai() -> str:
     return dt.datetime.now(BJ).date().isoformat()
+
+
+def env_stripped(name: str, default: str = "") -> str:
+    return (os.environ.get(name) or default).strip()
+
+
+def redact_secret(text: str, secret: str) -> str:
+    if not text:
+        return ""
+    out = str(text)
+    if secret:
+        out = out.replace(secret, "***")
+    return out
+
+
+def normalize_deepseek_endpoint(base: str) -> str:
+    url = (base or DEEPSEEK_DEFAULT_BASE).strip() or DEEPSEEK_DEFAULT_BASE
+    url = url.rstrip("/")
+    if not url.endswith("/chat/completions"):
+        url = url + "/chat/completions"
+    return url
+
+
+def clamp_workers(raw: Any, default: int = DEEPSEEK_DEFAULT_WORKERS) -> int:
+    try:
+        n = int(str(raw).strip())
+    except (TypeError, ValueError, AttributeError):
+        n = default
+    return max(1, min(8, n))
+
+
+def parse_timeout(raw: Any, default: float = DEEPSEEK_DEFAULT_TIMEOUT) -> float:
+    try:
+        n = float(str(raw).strip())
+    except (TypeError, ValueError, AttributeError):
+        return default
+    if n <= 0:
+        return default
+    return n
+
+
+def load_deepseek_config() -> dict[str, Any] | None:
+    api_key = env_stripped("DEEPSEEK_API_KEY")
+    if not api_key:
+        return None
+    timeout_raw = env_stripped("DEEPSEEK_TIMEOUT")
+    workers_raw = env_stripped("DEEPSEEK_WORKERS")
+    return {
+        "api_key": api_key,
+        "endpoint": normalize_deepseek_endpoint(env_stripped("DEEPSEEK_BASE_URL") or DEEPSEEK_DEFAULT_BASE),
+        "model": env_stripped("DEEPSEEK_MODEL") or DEEPSEEK_DEFAULT_MODEL,
+        "timeout": parse_timeout(timeout_raw or DEEPSEEK_DEFAULT_TIMEOUT),
+        "workers": clamp_workers(workers_raw or DEEPSEEK_DEFAULT_WORKERS),
+    }
+
+
+def candidate_limit_for(col_cfg: dict[str, Any]) -> int:
+    try:
+        n = int(col_cfg.get("candidate_limit") or DEFAULT_CANDIDATE_LIMIT)
+    except (TypeError, ValueError):
+        n = DEFAULT_CANDIDATE_LIMIT
+    if n <= 0:
+        return DEFAULT_CANDIDATE_LIMIT
+    return min(DEFAULT_CANDIDATE_LIMIT, n) if n > DEFAULT_CANDIDATE_LIMIT else n
+
+
+def prepare_llm_candidates(
+    items: list[dict[str, Any]],
+    col_cfg: dict[str, Any],
+    now: dt.datetime,
+    window_hours: float,
+) -> list[dict[str, Any]]:
+    """Pre-clean, URL-dedupe, rank, then tag up to 20 candidates with idx 0..M-1."""
+    prepared = prepare_ranked(items, col_cfg, now, window_hours)
+    limit = candidate_limit_for(col_cfg)
+    chosen: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    for rec in prepared:
+        key = rec["href"].rstrip("/").lower()
+        if key in seen_urls:
+            continue
+        seen_urls.add(key)
+        chosen.append(dict(rec))
+        if len(chosen) >= limit:
+            break
+    for i, rec in enumerate(chosen):
+        rec["idx"] = i
+    return chosen
+
+
+def llm_prompt_payload(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "idx": rec["idx"],
+            "title": rec["title"],
+            "source": rec["source"],
+            "published_at": rec["published_at"],
+            "snippet": rec["snippet"],
+        }
+        for rec in candidates
+    ]
+
+
+def build_deepseek_messages(col_cfg: dict[str, Any], candidates: list[dict[str, Any]], top_n: int) -> list[dict[str, str]]:
+    label = clean_text(col_cfg.get("label") or col_cfg.get("id") or "")
+    cid = clean_text(col_cfg.get("id") or "")
+    payload = llm_prompt_payload(candidates)
+    system = (
+        "你是财经编辑。只根据用户提供的候选新闻做筛选与中文精炼，"
+        "不得编造候选之外的事实、数字或链接。必须返回严格 JSON 对象。"
+    )
+    user = {
+        "task": (
+            f"为栏目「{label}」({cid}) 选出最重要、互不重复的 {top_n} 条财经/市场新闻。"
+            "将英文标题译为自然、简洁的中文财经标题；过长的中文标题应压缩，但保留具体数字、代码与主体。"
+            "为每条写一句约 20–45 个汉字的中文核心摘要，突出关键事实、数字或市场影响；"
+            "不要使用「本文报道」等套话，也不要只重复标题。"
+            "idx 必须来自候选列表（从 0 开始）。不要返回 URL。"
+        ),
+        "output_schema": {
+            "items": [{"idx": "<int>", "title": "<精炼中文标题>", "note": "<20-45字一句话中文核心摘要>"}]
+        },
+        "top_n": top_n,
+        "candidates": payload,
+        "response_example": {
+            "items": [{"idx": 0, "title": "精炼中文标题", "note": "一句二十到四十五字的中文核心摘要"}]
+        },
+    }
+    return [
+        {"role": "system", "content": system},
+        {
+            "role": "user",
+            "content": (
+                "请只返回 JSON："
+                '{"items":[{"idx":<int>,"title":"<精炼中文标题>","note":"<20-45字一句话中文核心摘要>"}]}\n'
+                + json.dumps(user, ensure_ascii=False)
+            ),
+        },
+    ]
+
+
+def extract_json_object(text: str) -> dict[str, Any]:
+    raw = (text or "").strip()
+    if raw.startswith("```"):
+        raw = _FENCE_RE.sub("", raw).strip()
+    try:
+        obj = json.loads(raw)
+        if isinstance(obj, dict):
+            return obj
+    except json.JSONDecodeError:
+        pass
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start >= 0 and end > start:
+        obj = json.loads(raw[start : end + 1])
+        if isinstance(obj, dict):
+            return obj
+    raise ValueError("response is not a JSON object")
+
+
+def parse_usage(payload: dict[str, Any]) -> dict[str, int | None]:
+    usage = payload.get("usage") if isinstance(payload, dict) else None
+    if not isinstance(usage, dict):
+        return {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None}
+
+    def _int(v: Any) -> int | None:
+        try:
+            return int(v)
+        except (TypeError, ValueError):
+            return None
+
+    return {
+        "prompt_tokens": _int(usage.get("prompt_tokens")),
+        "completion_tokens": _int(usage.get("completion_tokens")),
+        "total_tokens": _int(usage.get("total_tokens")),
+    }
+
+
+def parse_deepseek_items(content: Any) -> list[dict[str, Any]]:
+    if isinstance(content, dict):
+        obj = content
+    elif isinstance(content, str):
+        obj = extract_json_object(content)
+    else:
+        raise ValueError("missing message content")
+    items = obj.get("items")
+    if not isinstance(items, list):
+        raise ValueError("JSON schema missing items array")
+    return items
+
+
+def coerce_idx(value: Any) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, str) and re.fullmatch(r"-?\d+", value.strip()):
+        return int(value.strip())
+    return None
+
+
+def apply_llm_selection(
+    llm_items: list[Any],
+    candidates: list[dict[str, Any]],
+    top_n: int,
+    note_max: int,
+    raw_items: list[dict[str, Any]],
+    col_cfg: dict[str, Any],
+    now: dt.datetime,
+    window_hours: float,
+) -> tuple[list[dict[str, Any]], int, int]:
+    by_idx = {int(rec["idx"]): rec for rec in candidates}
+    accepted: list[dict[str, Any]] = []
+    used_idx: set[int] = set()
+    seen_urls: set[str] = set()
+    seen_titles: list[str] = []
+
+    for raw in llm_items:
+        if len(accepted) >= top_n:
+            break
+        if not isinstance(raw, dict):
+            continue
+        idx = coerce_idx(raw.get("idx"))
+        title = clean_text(raw.get("title"))
+        if idx is None or idx not in by_idx or idx in used_idx or not title:
+            continue
+        rec = by_idx[idx]
+        href = rec["href"]
+        if not valid_https(href):
+            continue
+        url_key = href.rstrip("/").lower()
+        if url_key in seen_urls:
+            continue
+        if any(titles_near_duplicate(rec["title"], t) for t in seen_titles):
+            continue
+        note = clean_text(raw.get("note"))
+        if not note:
+            note = make_note(title, rec["snippet"], rec["source"], rec["published_at"], note_max)
+        else:
+            note = truncate(note, note_max)
+        used_idx.add(idx)
+        seen_urls.add(url_key)
+        seen_titles.append(rec["title"])
+        accepted.append({"title": title, "href": href, "note": note, "orig_title": rec["title"]})
+
+    llm_count = len(accepted)
+    if llm_count < top_n:
+        unused_raw = []
+        used_urls = {rec["href"].rstrip("/").lower() for rec in candidates if rec["idx"] in used_idx}
+        # Fill from unused original candidates (not only the LLM shortlist) using deterministic ranking.
+        for raw in raw_items or []:
+            if not isinstance(raw, dict):
+                continue
+            href = norm_url(str(raw.get("url") or raw.get("href") or ""))
+            if href and href.rstrip("/").lower() in used_urls:
+                continue
+            unused_raw.append(raw)
+        prepared = prepare_ranked(unused_raw, col_cfg, now, window_hours)
+        fills = select_ranked(
+            prepared,
+            top_n - llm_count,
+            seen_urls=seen_urls,
+            seen_titles=seen_titles,
+        )
+        for rec in fills:
+            accepted.append(
+                {
+                    "title": rec["title"],
+                    "href": rec["href"],
+                    "note": make_note(
+                        rec["title"], rec["snippet"], rec["source"], rec["published_at"], note_max
+                    ),
+                    "orig_title": rec["title"],
+                }
+            )
+
+    fill_count = max(0, len(accepted) - llm_count)
+    out: list[dict[str, Any]] = []
+    for rank, rec in enumerate(accepted[:top_n], start=1):
+        out.append({"rank": rank, "title": rec["title"], "href": rec["href"], "note": rec["note"]})
+    return out, llm_count, fill_count
+
+
+class DeepSeekError(RuntimeError):
+    pass
+
+
+def _http_error_label(exc: BaseException, secret: str) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code}"
+    if isinstance(exc, urllib.error.URLError):
+        reason = getattr(exc, "reason", exc)
+        return redact_secret(f"URLError: {reason}", secret)[:160]
+    return redact_secret(f"{type(exc).__name__}: {exc}", secret)[:160]
+
+
+def call_deepseek(
+    ds_cfg: dict[str, Any],
+    messages: list[dict[str, str]],
+) -> tuple[list[dict[str, Any]], dict[str, int | None]]:
+    body = json.dumps(
+        {
+            "model": ds_cfg["model"],
+            "messages": messages,
+            "temperature": DEEPSEEK_TEMPERATURE,
+            "response_format": {"type": "json_object"},
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    secret = ds_cfg["api_key"]
+    last_err = "unknown error"
+    attempts = 2  # initial try + 1 retry
+    for attempt in range(attempts):
+        req = urllib.request.Request(
+            ds_cfg["endpoint"],
+            data=body,
+            method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Authorization": f"Bearer {secret}",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=ds_cfg["timeout"]) as resp:
+                status = getattr(resp, "status", None) or resp.getcode()
+                raw = resp.read()
+            if int(status) != 200:
+                raise DeepSeekError(f"HTTP {status}")
+            payload = json.loads(raw.decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise DeepSeekError("response JSON is not an object")
+            choices = payload.get("choices")
+            if not isinstance(choices, list) or not choices:
+                raise DeepSeekError("response missing choices")
+            message = (choices[0] or {}).get("message") if isinstance(choices[0], dict) else None
+            if not isinstance(message, dict):
+                raise DeepSeekError("response missing message")
+            items = parse_deepseek_items(message.get("content"))
+            return items, parse_usage(payload)
+        except Exception as exc:  # HTTP / network / JSON / schema
+            if isinstance(exc, urllib.error.HTTPError):
+                try:
+                    exc.read()
+                except Exception:
+                    pass
+                try:
+                    exc.close()
+                except Exception:
+                    pass
+            last_err = _http_error_label(exc, secret)
+            if attempt + 1 < attempts:
+                time.sleep(DEEPSEEK_RETRY_BACKOFF)
+                continue
+            raise DeepSeekError(last_err) from None
+    raise DeepSeekError(last_err)
+
+
+def refine_column_deepseek(
+    raw_items: list[dict[str, Any]],
+    col_cfg: dict[str, Any],
+    top_n: int,
+    now: dt.datetime,
+    window_hours: float,
+    note_max: int,
+    ds_cfg: dict[str, Any],
+) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    cid = str(col_cfg.get("id") or "")
+    candidates = prepare_llm_candidates(raw_items, col_cfg, now, window_hours)
+    if not candidates:
+        items = rank_column(raw_items, col_cfg, top_n, now, window_hours, note_max)
+        return {
+            "id": cid,
+            "mode": "deterministic",
+            "items": items,
+            "elapsed": time.perf_counter() - t0,
+            "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
+            "llm_count": 0,
+            "fill_count": len(items),
+            "warning": None,
+        }
+    try:
+        messages = build_deepseek_messages(col_cfg, candidates, top_n)
+        llm_items, usage = call_deepseek(ds_cfg, messages)
+        items, llm_count, fill_count = apply_llm_selection(
+            llm_items,
+            candidates,
+            top_n,
+            note_max,
+            raw_items,
+            col_cfg,
+            now,
+            window_hours,
+        )
+        if not items:
+            raise DeepSeekError("no valid items after selection")
+        return {
+            "id": cid,
+            "mode": "deepseek",
+            "items": items,
+            "elapsed": time.perf_counter() - t0,
+            "usage": usage,
+            "llm_count": llm_count,
+            "fill_count": fill_count,
+            "warning": None,
+        }
+    except Exception as exc:
+        warning = redact_secret(
+            f"{cid} DeepSeek failed ({_http_error_label(exc, ds_cfg['api_key'])}); "
+            "falling back to deterministic ranking",
+            ds_cfg["api_key"],
+        )
+        items = rank_column(raw_items, col_cfg, top_n, now, window_hours, note_max)
+        return {
+            "id": cid,
+            "mode": "fallback",
+            "items": items,
+            "elapsed": time.perf_counter() - t0,
+            "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
+            "llm_count": 0,
+            "fill_count": len(items),
+            "warning": warning,
+        }
+
+
+def format_tokens(usage: dict[str, int | None]) -> str:
+    p, c, t = usage.get("prompt_tokens"), usage.get("completion_tokens"), usage.get("total_tokens")
+    if p is None and c is None and t is None:
+        return "tokens=-"
+    return f"tokens={p if p is not None else '-'} / {c if c is not None else '-'} / {t if t is not None else '-'}"
+
+
+def print_column_stats(stat: dict[str, Any]) -> None:
+    print(
+        f"  {stat['id']:<14} mode={stat['mode']:<13} "
+        f"elapsed={stat['elapsed']:.2f}s {format_tokens(stat['usage'])} "
+        f"llm={stat['llm_count']} fill={stat['fill_count']}"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -368,23 +850,100 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     now = dt.datetime.now(dt.timezone.utc)
-    columns_out: list[dict[str, Any]] = []
+    ds_cfg = load_deepseek_config()
+    enabled_cols: list[dict[str, Any]] = []
     for col in cfg.get("columns") or []:
         if not isinstance(col, dict) or not col.get("id"):
             continue
         if col.get("enabled", True) is False:
             continue
+        enabled_cols.append(col)
+
+    results_by_id: dict[str, dict[str, Any]] = {}
+    if ds_cfg is None:
+        for col in enabled_cols:
+            cid = str(col["id"])
+            top_n = int(col.get("top_n") or 10)
+            src_col = by_id.get(cid) or {}
+            t0 = time.perf_counter()
+            items = rank_column(
+                src_col.get("items") or [],
+                col,
+                top_n,
+                now,
+                window_hours,
+                note_max,
+            )
+            results_by_id[cid] = {
+                "id": cid,
+                "mode": "deterministic",
+                "items": items,
+                "elapsed": time.perf_counter() - t0,
+                "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
+                "llm_count": 0,
+                "fill_count": len(items),
+                "warning": None,
+            }
+    else:
+        workers = min(ds_cfg["workers"], max(1, len(enabled_cols)))
+        with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {}
+            for col in enabled_cols:
+                cid = str(col["id"])
+                top_n = int(col.get("top_n") or 10)
+                src_col = by_id.get(cid) or {}
+                fut = pool.submit(
+                    refine_column_deepseek,
+                    src_col.get("items") or [],
+                    col,
+                    top_n,
+                    now,
+                    window_hours,
+                    note_max,
+                    ds_cfg,
+                )
+                futs[fut] = cid
+            for fut in cf.as_completed(futs):
+                cid = futs[fut]
+                try:
+                    results_by_id[cid] = fut.result()
+                except Exception as exc:
+                    # refine_column_deepseek already falls back; this is a last-resort guard.
+                    col = next(c for c in enabled_cols if str(c["id"]) == cid)
+                    src_col = by_id.get(cid) or {}
+                    items = rank_column(
+                        src_col.get("items") or [],
+                        col,
+                        int(col.get("top_n") or 10),
+                        now,
+                        window_hours,
+                        note_max,
+                    )
+                    results_by_id[cid] = {
+                        "id": cid,
+                        "mode": "fallback",
+                        "items": items,
+                        "elapsed": 0.0,
+                        "usage": {
+                            "prompt_tokens": None,
+                            "completion_tokens": None,
+                            "total_tokens": None,
+                        },
+                        "llm_count": 0,
+                        "fill_count": len(items),
+                        "warning": redact_secret(
+                            f"{cid} DeepSeek worker failed ({type(exc).__name__}); "
+                            "falling back to deterministic ranking",
+                            ds_cfg["api_key"],
+                        ),
+                    }
+
+    columns_out: list[dict[str, Any]] = []
+    stats: list[dict[str, Any]] = []
+    for col in enabled_cols:
         cid = str(col["id"])
-        top_n = int(col.get("top_n") or 10)
-        src_col = by_id.get(cid) or {}
-        items = rank_column(
-            src_col.get("items") or [],
-            col,
-            top_n,
-            now,
-            window_hours,
-            note_max,
-        )
+        result = results_by_id[cid]
+        items = result["items"]
         columns_out.append(
             {
                 "id": cid,
@@ -393,6 +952,7 @@ def main(argv: list[str] | None = None) -> int:
                 "items": items,
             }
         )
+        stats.append(result)
 
     data_dir = Path(args.data_dir)
     payload = {
@@ -409,8 +969,34 @@ def main(argv: list[str] | None = None) -> int:
     atomic_write_json(latest, payload)
 
     print(f"wrote {dated} and {latest} ({dated.stat().st_size} bytes) date={date}")
-    for col in columns_out:
+    for col, stat in zip(columns_out, stats):
         print(f"  {col['id']:<14} status={col['status']:<5} items={len(col['items'])}")
+        if stat.get("warning"):
+            print(f"WARNING: {stat['warning']}", file=sys.stderr)
+        print_column_stats(stat)
+
+    mode_counts = {"deepseek": 0, "fallback": 0, "deterministic": 0}
+    token_total = 0
+    token_known = False
+    llm_total = 0
+    fill_total = 0
+    for stat in stats:
+        mode_counts[stat["mode"]] = mode_counts.get(stat["mode"], 0) + 1
+        llm_total += int(stat["llm_count"])
+        fill_total += int(stat["fill_count"])
+        tot = stat["usage"].get("total_tokens")
+        if tot is not None:
+            token_total += int(tot)
+            token_known = True
+    engine = "deepseek" if ds_cfg is not None else "deterministic"
+    token_part = f" tokens_total={token_total}" if token_known else ""
+    print(
+        f"summary engine={engine} columns={len(stats)} "
+        f"deepseek={mode_counts.get('deepseek', 0)} "
+        f"fallback={mode_counts.get('fallback', 0)} "
+        f"deterministic={mode_counts.get('deterministic', 0)} "
+        f"llm_items={llm_total} fill_items={fill_total}{token_part}"
+    )
 
     if args.build:
         cmd = [sys.executable, str(ROOT / "build.py")]
