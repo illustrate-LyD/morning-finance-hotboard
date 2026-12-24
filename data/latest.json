@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-24T23:48:12+08:00",
+  "updated_at": "2026-12-25T07:21:34+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -268,6 +268,73 @@
           "title": "日产汽车大涨12.75%领涨日经225，铠侠控股成交额居首",
           "href": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLU9EQ3hPMjdxaWtMRDhlM3REWXdFQXVHdmNteFJYdHhjSFpwYmhNN1IzTmN0dEZGWDN0Q0ZTeUQtOWhCX3JYMmlPZS1tenJ4YVNNY2tjd3ozN2NMai16dXJSTWVXTmV3Qzdzbmh5alljUzdZQ1NhVTNYTjluTkhINi1jckFGNzFkVE01cHRQbDEwRGdZTFduUFE3N1A?oc=5",
           "note": "日产汽车股价大涨12.75%，成为日经225成分股中涨幅最大者，铠侠控股成交额居首。"
+        }
+      ]
+    },
+    {
+      "id": "x_ai",
+      "title": "X · AI",
+      "status": "ok",
+      "items": [
+        {
+          "rank": 1,
+          "title": "OpenAI 升级 ChatGPT 与 Codex 立体声音频生成能力",
+          "href": "https://x.com/OpenAIDevs/status/2135893530501685493",
+          "note": "支持高保真立体声音效、环境音、器乐与人声分层生成，直接服务游戏、视频与交互场景开发。"
+        },
+        {
+          "rank": 2,
+          "title": "Mistral 发布新版 Vibe 编程 Agent 框架，评测大幅跃升",
+          "href": "https://x.com/MistralAI/status/2136113685974421903",
+          "note": "Mistral 5 发布一周后升级 Vibe harness，Nano 编程榜得分从 31 升至 42，Flash 升至 47。"
+        },
+        {
+          "rank": 3,
+          "title": "Greg Brockman 晒出 OpenAI 新模型 GPT-Ada 模拟幕后",
+          "href": "https://x.com/gdb/status/2136195685477486879",
+          "note": "OpenAI 总裁披露 Voyager 系列模型 GPT-Ada 模拟演示幕后片段，Sam Altman 亦转发力挺。"
+        },
+        {
+          "rank": 4,
+          "title": "Hugging Face CEO 谈 AI 安全圈现状引热议",
+          "href": "https://x.com/ClementDelangue/status/2135889975313125710",
+          "note": "Clément Delangue 借法国谚语讽刺“嘴上最常谈 AI 安全的人往往做得最少”，获超 3300 赞。"
+        },
+        {
+          "rank": 5,
+          "title": "Anthropic 团队分享 Claude Opus 5.6 解说视频提示词技巧",
+          "href": "https://x.com/alexalbert__/status/2136114693060313461",
+          "note": "提示词加入“假设观众无背景且只看一遍、聚焦 2–3 个要点”，可显著提升解说视频质量。"
+        },
+        {
+          "rank": 6,
+          "title": "François Chollet：AI Agent 擅长子任务但缺全局发明力",
+          "href": "https://x.com/fchollet/status/2136153852248485997",
+          "note": "他认为现有 Agent 已胜任发明所需的各子环节，仅缺宏观统筹流程，且该能力有望被训练出来。"
+        },
+        {
+          "rank": 7,
+          "title": "Artificial Analysis 智商榜升级 v5.1.1，DeepSeek 提分显著",
+          "href": "https://x.com/ArtificialAnlys/status/2135920927972237477",
+          "note": "Terminal-Bench 引入上下文压缩后，DeepSeek V4.1 Flash 科学榜涨 10.9 分，MiniMax-M4 同步走高。"
+        },
+        {
+          "rank": 8,
+          "title": "Google AI Studio Build 累计构建应用突破 5000 万",
+          "href": "https://x.com/OfficialLoganK/status/2136213844511060276",
+          "note": "Google AI 产品负责人披露，自 2026 年 2 月中旬以来全球用户已直接在平台构建超 5000 万应用。"
+        },
+        {
+          "rank": 9,
+          "title": "Google DeepMind 展示 Gemini Helium 编排微型机器人共舞",
+          "href": "https://x.com/GoogleDeepMind/status/2136144985380864079",
+          "note": "借助 Google Antigravity 全新人机交互插件，可将音轨直接转化为节拍同步的机器人实时动作。"
+        },
+        {
+          "rank": 10,
+          "title": "DeepRSI v1.1 科研基准发布：Claude Opus 5.6 领跑 GPT-6.3",
+          "href": "https://x.com/ArtificialAnlys/status/2136162065693966674",
+          "note": "48 小时真实 ML 科研任务评测中，Opus 5.6 以 1987 Elo 领先 GPT-6.3 Astra 193 分且单任务成本更低。"
         }
       ]
     },
