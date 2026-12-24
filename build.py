@@ -64,6 +64,18 @@ def column_top_n(col_id: str) -> int:
     return n if n > 0 else DEFAULT_TOP_N
 
 
+def is_column_enabled(col_id: str) -> bool:
+    """Return whether a column should be fetched/rendered (default True if unspecified)."""
+    entry = COLUMNS_CONFIG.get(str(col_id) or "")
+    if not entry:
+        return True
+    return bool(entry.get("enabled", True))
+
+
+def enabled_canonical_ids() -> list[str]:
+    return [cid for cid in CANONICAL_IDS if is_column_enabled(cid)]
+
+
 def subtitle_text(columns: list[dict[str, Any]]) -> str:
     """Header subtitle generated from the distinct top_n values of rendered columns.
 
@@ -83,15 +95,22 @@ def subtitle_text(columns: list[dict[str, Any]]) -> str:
 def normalize_columns(columns: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return columns in render order.
 
-    - If every canonical id is present (e.g. the 11-source snapshot), keep the
-      given order as-is.
+    Disabled columns (`enabled: false` in columns_config.json) are dropped from
+    both the snapshot input and the canonical missing-column fallbacks, so a
+    hidden id such as x_ai never produces an empty/dashed card.
+
+    - If every enabled canonical id is present, keep the given order as-is.
     - Otherwise (legacy 7-source snapshots, partial data) merge into the
-      canonical 11-column order; missing canonical columns become
+      canonical enabled-column order; missing enabled canonical columns become
       status "empty" cards (rendered as the dashed empty state).
-    - Unknown / future ids beyond the 11 are always preserved and appended
-      after the canonical columns.
+    - Unknown / future ids beyond the canonical set are preserved and appended
+      after the canonical columns when they are enabled (or unspecified).
     """
-    cols = [c for c in (columns or []) if isinstance(c, dict)]
+    cols = [
+        c for c in (columns or [])
+        if isinstance(c, dict) and is_column_enabled(str(c.get("id") or ""))
+    ]
+    canonical_ids = enabled_canonical_ids()
     by_id: dict[str, dict[str, Any]] = {}
     extras: list[dict[str, Any]] = []
     for c in cols:
@@ -100,10 +119,10 @@ def normalize_columns(columns: list[dict[str, Any]]) -> list[dict[str, Any]]:
             by_id[cid] = c
         else:
             extras.append(c)
-    if all(cid in by_id for cid in CANONICAL_IDS):
+    if all(cid in by_id for cid in canonical_ids):
         return cols
     merged: list[dict[str, Any]] = []
-    for cid in CANONICAL_IDS:
+    for cid in canonical_ids:
         if cid in by_id:
             merged.append(by_id[cid])
         else:
@@ -115,6 +134,7 @@ def normalize_columns(columns: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "items": [],
                 }
             )
+    extras = [c for c in extras if is_column_enabled(str(c.get("id") or ""))]
     return merged + extras
 
 

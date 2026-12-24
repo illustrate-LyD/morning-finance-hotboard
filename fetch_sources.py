@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Zero-model-search fetcher for the morning finance hotboard.
 
-Reads /workspace/hotboard/columns_config.json (single source of truth for the 11
-columns, per-column candidate limits and feed list), pulls public RSS / JSON
-sources concurrently, pre-cleans them and writes a compact candidate file
-(default /workspace/hotboard/data/raw_candidates.json) atomically.
+Reads columns_config.json (single source of truth for the columns, per-column
+candidate limits and feed list), pulls public RSS / JSON sources concurrently,
+pre-cleans them and writes a compact candidate file
+(default data/raw_candidates.json) atomically.
 
-Stdlib only. x_ai is never fetched here (handled by the routine via X public read).
+Stdlib only. Columns with "enabled": false are skipped entirely (not fetched,
+not marked needs_supplement). x_ai uses source_mode x_public_read and is never
+fetched here even when re-enabled, until it is given RSS/API feeds.
 
 Usage:
   python3 fetch_sources.py [--hours 36] [--max-per-col N] [--output PATH]
@@ -575,6 +577,8 @@ def main(argv=None) -> int:
 
     urls = {}
     for c in columns:
+        if c.get("enabled", True) is False:
+            continue
         if c.get("source_mode") == "x_public_read":
             continue
         for f in c.get("feeds") or []:
@@ -609,6 +613,8 @@ def main(argv=None) -> int:
     total = 0
     for c in columns:
         cid = c["id"]
+        if c.get("enabled", True) is False:
+            continue
         top_n = int(c.get("top_n", 10))
         base = {"id": cid, "label": c.get("label", cid), "top_n": top_n, "target_top": top_n,
                 "source_mode": c.get("source_mode", "rss_api")}
