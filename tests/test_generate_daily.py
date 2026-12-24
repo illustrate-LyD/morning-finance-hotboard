@@ -95,7 +95,7 @@ def _write_fixture(tmpdir: Path, columns: list[dict] | None = None) -> tuple[Pat
     config_path = tmpdir / "columns_config.json"
     cand_path = tmpdir / "raw_candidates.json"
     data_dir = tmpdir / "data"
-    data_dir.mkdir()
+    data_dir.mkdir(exist_ok=True)
     config_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
     cand_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
     return config_path, cand_path, data_dir
@@ -396,6 +396,341 @@ class GenerateDailyTests(unittest.TestCase):
         self.assertEqual(generate_daily.clamp_workers("0"), 1)
         self.assertEqual(generate_daily.clamp_workers("99"), 8)
         self.assertEqual(generate_daily.clamp_workers("nope"), 4)
+
+
+HYBRID_COLUMNS = [
+    {
+        "id": "us_stocks",
+        "enabled": True,
+        "label": "美股",
+        "top_n": 10,
+        "candidate_limit": 20,
+        "source_mode": "rss_api",
+        "feeds": [],
+    },
+    {
+        "id": "x_ai",
+        "enabled": True,
+        "label": "X · AI",
+        "top_n": 10,
+        "candidate_limit": 0,
+        "min_candidates_ok": 0,
+        "source_mode": "x_public_read",
+        "maintainer": "nibble",
+        "feeds": [],
+    },
+    {
+        "id": "a_shares",
+        "enabled": True,
+        "label": "A 股",
+        "top_n": 10,
+        "candidate_limit": 20,
+        "source_mode": "rss_api",
+        "feeds": [],
+    },
+]
+
+
+def _x_ai_items(n: int = 12, prefix: str = "kept") -> list[dict]:
+    items = []
+    for i in range(n):
+        items.append(
+            {
+                "rank": 99 - i,
+                "title": f"@lab {prefix} AI headline {i}",
+                "href": f"https://x.com/{prefix}/status/{1000 + i}",
+                "note": f"preserved note {prefix}-{i}",
+            }
+        )
+    return items
+
+
+def _board_column(cid: str, title: str, items: list[dict], status: str = "ok") -> dict:
+    return {"id": cid, "title": title, "status": status, "items": items}
+
+
+def _write_hybrid_fixture(tmpdir: Path) -> tuple[Path, Path, Path]:
+    return _write_fixture(tmpdir, columns=HYBRID_COLUMNS)
+
+
+def _write_snapshot(path: Path, columns: list[dict], date: str = DATE) -> None:
+    payload = {
+        "date": date,
+        "timezone": "Asia/Shanghai",
+        "updated_at": f"{date}T07:00:00+08:00",
+        "columns": columns,
+        "footer": [{"name": "Reuters", "sub": "World / Markets", "href": "https://www.reuters.com/"}],
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+class PreserveAndPatchTests(unittest.TestCase):
+    def run_hybrid(
+        self,
+        tmpdir: Path,
+        extra_env: dict | None = None,
+        extra_args: list[str] | None = None,
+    ) -> tuple[int, str, str, Path, Path, Path]:
+        config_path, cand_path, data_dir = _write_hybrid_fixture(tmpdir)
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        env = extra_env or {}
+        argv = [
+            "--config",
+            str(config_path),
+            "--candidates",
+            str(cand_path),
+            "--data-dir",
+            str(data_dir),
+            "--date",
+            DATE,
+        ]
+        if extra_args:
+            argv.extend(extra_args)
+        with EnvGuard(**env), mock.patch("sys.stdout", stdout), mock.patch("sys.stderr", stderr):
+            code = generate_daily.main(argv)
+        return code, stdout.getvalue(), stderr.getvalue(), config_path, cand_path, data_dir
+
+    def test_preserve_x_ai_from_latest_without_deepseek(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            _config, _cand, data_dir = _write_hybrid_fixture(tmpdir)
+            kept = _x_ai_items(12, "latest")
+            _write_snapshot(
+                data_dir / "latest.json",
+                [
+                    _board_column("us_stocks", "美股", []),
+                    _board_column("x_ai", "X · AI", kept),
+                    _board_column("a_shares", "A 股", []),
+                ],
+            )
+            with mock.patch("generate_daily.urllib.request.urlopen") as urlopen:
+                urlopen.side_effect = AssertionError("DeepSeek must not be called without a key")
+                code, out, err, _c, _r, data_dir = self.run_hybrid(tmpdir)
+            self.assertEqual(code, 0, err)
+            urlopen.assert_not_called()
+            payload = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
+            self.assertEqual([c["id"] for c in payload["columns"]], ["us_stocks", "x_ai", "a_shares"])
+            x_ai = payload["columns"][1]
+            self.assertEqual(x_ai["status"], "ok")
+            self.assertEqual(len(x_ai["items"]), 10)
+            self.assertEqual([it["rank"] for it in x_ai["items"]], list(range(1, 11)))
+            self.assertEqual(x_ai["items"][0]["title"], kept[0]["title"])
+            self.assertEqual(x_ai["items"][0]["href"], kept[0]["href"])
+            self.assertEqual(x_ai["items"][9]["title"], kept[9]["title"])
+            self.assertEqual(
+                (data_dir / f"{DATE}.json").read_bytes(),
+                (data_dir / "latest.json").read_bytes(),
+            )
+            self.assertIn("mode=preserved", out)
+            self.assertIn("source=latest.json", out)
+            self.assertIn("preserved=1", out)
+            self.assertIn("deterministic=2", out)
+
+    def test_preserve_x_ai_from_latest_does_not_call_deepseek_for_x_ai(self):
+        called_labels = []
+
+        def fake_urlopen(req, timeout=None):
+            body = json.loads(req.data.decode("utf-8"))
+            user = body["messages"][1]["content"]
+            marker = '{"task":'
+            prompt = json.loads(user[user.find(marker) :])
+            called_labels.append(prompt["task"])
+            self.assertNotIn("x_ai", prompt["task"])
+            self.assertNotIn("X · AI", prompt["task"])
+            items = []
+            payload = prompt
+            for cand in payload["candidates"][:10]:
+                items.append(
+                    {
+                        "idx": cand["idx"],
+                        "title": f"精炼标题{cand['idx']}",
+                        "note": f"这是第{cand['idx']}条新闻的中文核心摘要，突出关键市场影响。",
+                    }
+                )
+            return FakeResponse(deepseek_ok_payload(items))
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            _config, _cand, data_dir = _write_hybrid_fixture(tmpdir)
+            kept = _x_ai_items(10, "deepseek")
+            _write_snapshot(
+                data_dir / "latest.json",
+                [_board_column("x_ai", "X · AI", kept)],
+            )
+            with mock.patch("generate_daily.urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
+                "generate_daily.time.sleep"
+            ):
+                code, out, err, _c, _r, data_dir = self.run_hybrid(
+                    tmpdir, extra_env={"DEEPSEEK_API_KEY": FAKE_KEY, "DEEPSEEK_WORKERS": "2"}
+                )
+            self.assertEqual(code, 0, err)
+            self.assertEqual(len(called_labels), 2)
+            payload = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
+            self.assertEqual([c["id"] for c in payload["columns"]], ["us_stocks", "x_ai", "a_shares"])
+            x_ai = payload["columns"][1]
+            self.assertEqual([it["title"] for it in x_ai["items"]], [it["title"] for it in kept])
+            self.assertEqual([it["href"] for it in x_ai["items"]], [it["href"] for it in kept])
+            for col in payload["columns"]:
+                if col["id"] == "x_ai":
+                    continue
+                self.assertTrue(all(it["title"].startswith("精炼标题") for it in col["items"]))
+            self.assertIn("mode=preserved", out)
+            self.assertIn("source=latest.json", out)
+            self.assertIn("preserved=1", out)
+            self.assertIn("deepseek=2", out)
+            self.assertNotIn(FAKE_KEY, out + err)
+
+    def test_preserve_falls_back_to_most_recent_dated_snapshot(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            _config, _cand, data_dir = _write_hybrid_fixture(tmpdir)
+            older = _x_ai_items(10, "old")
+            newer = _x_ai_items(10, "new")
+            _write_snapshot(
+                data_dir / "latest.json",
+                [
+                    _board_column("us_stocks", "美股", [{"rank": 1, "title": "US", "href": "https://example.com/us", "note": "n"}]),
+                    _board_column("a_shares", "A 股", [{"rank": 1, "title": "CN", "href": "https://example.com/cn", "note": "n"}]),
+                ],
+            )
+            _write_snapshot(
+                data_dir / "2026-12-21.json",
+                [_board_column("x_ai", "X · AI", older)],
+                date="2026-12-21",
+            )
+            _write_snapshot(
+                data_dir / "2026-12-22.json",
+                [_board_column("x_ai", "X · AI", [], status="empty")],
+                date="2026-12-22",
+            )
+            _write_snapshot(
+                data_dir / "2026-12-23.json",
+                [_board_column("x_ai", "X · AI", newer)],
+                date="2026-12-23",
+            )
+            code, out, err, _c, _r, data_dir = self.run_hybrid(tmpdir)
+            self.assertEqual(code, 0, err)
+            payload = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
+            x_ai = next(c for c in payload["columns"] if c["id"] == "x_ai")
+            self.assertEqual(payload["columns"][1]["id"], "x_ai")
+            self.assertEqual([it["title"] for it in x_ai["items"]], [it["title"] for it in newer])
+            self.assertEqual([it["rank"] for it in x_ai["items"]], list(range(1, 11)))
+            self.assertIn("mode=preserved", out)
+            self.assertIn("source=2026-12-23.json", out)
+            self.assertNotIn("source=2026-12-21.json", out)
+            self.assertIn("preserved=1", out)
+
+    def test_patch_column_updates_only_x_ai_and_keeps_other_columns(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            config_path, _cand, data_dir = _write_hybrid_fixture(tmpdir)
+            us_items = [
+                {"rank": 1, "title": "US keep 1", "href": "https://example.com/us/keep-1", "note": "us-1"},
+                {"rank": 2, "title": "US keep 2", "href": "https://example.com/us/keep-2", "note": "us-2"},
+            ]
+            cn_items = [
+                {"rank": 1, "title": "CN keep 1", "href": "https://example.com/cn/keep-1", "note": "cn-1"},
+            ]
+            old_x = _x_ai_items(3, "oldx")
+            _write_snapshot(
+                data_dir / f"{DATE}.json",
+                [
+                    _board_column("us_stocks", "美股", us_items),
+                    _board_column("a_shares", "A 股", cn_items),
+                ],
+            )
+            _write_snapshot(
+                data_dir / "latest.json",
+                [
+                    _board_column("us_stocks", "美股", us_items),
+                    _board_column("x_ai", "X · AI", old_x),
+                    _board_column("a_shares", "A 股", cn_items),
+                ],
+            )
+            patch_items = [
+                {"title": "patched AI 1", "href": "https://x.com/nibble/status/1", "note": "n1"},
+                {"rank": 8, "title": "patched AI 2", "href": "https://x.com/nibble/status/2", "note": "n2"},
+                {"title": "", "href": "https://x.com/nibble/status/bad", "note": "skip empty title"},
+                {"title": "http rejected", "href": "http://x.com/nibble/status/3", "note": "skip"},
+                {"title": "patched AI 3", "href": "https://x.com/nibble/status/3", "note": "n3"},
+            ]
+            patch_path = tmpdir / "x_ai_patch.json"
+            patch_path.write_text(json.dumps({"items": patch_items}, ensure_ascii=False), encoding="utf-8")
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with mock.patch("sys.stdout", stdout), mock.patch("sys.stderr", stderr):
+                code = generate_daily.main(
+                    [
+                        "--config",
+                        str(config_path),
+                        "--data-dir",
+                        str(data_dir),
+                        "--date",
+                        DATE,
+                        "--patch-column",
+                        "x_ai",
+                        "--patch-file",
+                        str(patch_path),
+                    ]
+                )
+            self.assertEqual(code, 0, stderr.getvalue())
+            dated = data_dir / f"{DATE}.json"
+            latest = data_dir / "latest.json"
+            self.assertTrue(dated.is_file())
+            self.assertTrue(latest.is_file())
+            self.assertFalse(dated.is_symlink())
+            self.assertFalse(latest.is_symlink())
+            self.assertEqual(dated.read_bytes(), latest.read_bytes())
+            payload = json.loads(latest.read_text(encoding="utf-8"))
+            self.assertEqual(payload["date"], DATE)
+            self.assertTrue(str(payload["updated_at"]).endswith("+08:00"))
+            self.assertEqual([c["id"] for c in payload["columns"]], ["us_stocks", "x_ai", "a_shares"])
+            self.assertEqual(payload["columns"][0]["items"], us_items)
+            self.assertEqual(payload["columns"][2]["items"], cn_items)
+            x_ai = payload["columns"][1]
+            self.assertEqual(x_ai["status"], "ok")
+            self.assertEqual(len(x_ai["items"]), 3)
+            self.assertEqual([it["rank"] for it in x_ai["items"]], [1, 2, 3])
+            self.assertEqual(
+                [it["title"] for it in x_ai["items"]],
+                ["patched AI 1", "patched AI 2", "patched AI 3"],
+            )
+            self.assertIn("patched x_ai", stdout.getvalue())
+
+            bare_path = tmpdir / "x_ai_bare.json"
+            bare_path.write_text(
+                json.dumps(
+                    [{"title": "bare AI", "href": "https://x.com/nibble/status/9", "note": "bare"}],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch("sys.stdout", io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
+                code = generate_daily.main(
+                    [
+                        "--config",
+                        str(config_path),
+                        "--data-dir",
+                        str(data_dir),
+                        "--date",
+                        DATE,
+                        "--patch-column",
+                        "x_ai",
+                        "--patch-file",
+                        str(bare_path),
+                    ]
+                )
+            self.assertEqual(code, 0)
+            payload = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
+            self.assertEqual(payload["columns"][0]["items"], us_items)
+            self.assertEqual(payload["columns"][2]["items"], cn_items)
+            self.assertEqual(payload["columns"][1]["items"][0]["title"], "bare AI")
+            self.assertEqual(payload["columns"][1]["items"][0]["rank"], 1)
+            self.assertEqual(
+                (data_dir / f"{DATE}.json").read_bytes(),
+                (data_dir / "latest.json").read_bytes(),
+            )
 
 
 if __name__ == "__main__":
