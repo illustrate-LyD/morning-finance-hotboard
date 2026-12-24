@@ -6,13 +6,20 @@ selects Top N items per enabled column with URL/title dedupe, recency + weight
 + source-diversity ranking, and writes data/YYYY-MM-DD.json plus data/latest.json
 as regular files (never a symlink). Stdlib only.
 
-When DEEPSEEK_API_KEY is set, each enabled column is optionally refined by
-DeepSeek (Chinese titles + one-sentence notes). URLs are always backfilled from
-the original candidates. API failures fall back to the deterministic ranker.
+When DEEPSEEK_API_KEY is set, each enabled RSS/API column is optionally refined
+by DeepSeek (Chinese titles + one-sentence notes). URLs are always backfilled
+from the original candidates. API failures fall back to the deterministic ranker.
+
+Columns with source_mode x_public_read (x_ai) are externally maintained: they
+are not ranked or sent to DeepSeek. Existing items are preserved from
+data/latest.json, or from the most recent dated snapshot if needed.
 
 Usage:
   python3 generate_daily.py [--config PATH] [--candidates PATH] [--data-dir PATH]
                             [--date YYYY-MM-DD] [--build]
+  python3 generate_daily.py --patch-column COL_ID --patch-file PATH
+                            [--config PATH] [--data-dir PATH] [--date YYYY-MM-DD]
+                            [--build]
 """
 from __future__ import annotations
 
@@ -48,6 +55,8 @@ DEEPSEEK_DEFAULT_TIMEOUT = 45.0
 DEEPSEEK_DEFAULT_WORKERS = 4
 DEEPSEEK_RETRY_BACKOFF = 1.5
 DEEPSEEK_TEMPERATURE = 0.2
+EXTERNAL_SOURCE_MODE = "x_public_read"
+DATED_JSON_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
 DEFAULT_FOOTER = [
     {"name": "华尔街见闻", "sub": "快讯 / 热门", "href": "https://wallstreetcn.com/"},
     {"name": "财联社", "sub": "电报 / 深度", "href": "https://www.cls.cn/"},
@@ -811,11 +820,253 @@ def format_tokens(usage: dict[str, int | None]) -> str:
 
 
 def print_column_stats(stat: dict[str, Any]) -> None:
+    if stat.get("mode") == "preserved":
+        source = stat.get("source_file") or "-"
+        print(
+            f"  {stat['id']:<14} mode=preserved    "
+            f"items={len(stat.get('items') or [])} source={source}"
+        )
+        return
     print(
         f"  {stat['id']:<14} mode={stat['mode']:<13} "
         f"elapsed={stat['elapsed']:.2f}s {format_tokens(stat['usage'])} "
         f"llm={stat['llm_count']} fill={stat['fill_count']}"
     )
+
+
+def is_external_column(col: dict[str, Any]) -> bool:
+    return str(col.get("source_mode") or "") == EXTERNAL_SOURCE_MODE
+
+
+def enabled_columns(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for col in cfg.get("columns") or []:
+        if not isinstance(col, dict) or not col.get("id"):
+            continue
+        if col.get("enabled", True) is False:
+            continue
+        out.append(col)
+    return out
+
+
+def snapshot_column(payload: Any, cid: str) -> dict[str, Any] | None:
+    if not isinstance(payload, dict):
+        return None
+    for col in payload.get("columns") or []:
+        if isinstance(col, dict) and str(col.get("id") or "") == cid:
+            return col
+    return None
+
+
+def load_snapshot(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    try:
+        payload = load_json(path)
+    except Exception:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def normalize_board_items(
+    items: Any,
+    top_n: int,
+    *,
+    require_https_prefix: bool = False,
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    if not isinstance(items, list):
+        return out
+    for raw in items:
+        if not isinstance(raw, dict):
+            continue
+        title = clean_text(raw.get("title"))
+        href = str(raw.get("href") or raw.get("url") or "").strip()
+        if require_https_prefix:
+            if not href.startswith("https://"):
+                continue
+        else:
+            href = norm_url(href)
+        if not title or not valid_https(href):
+            continue
+        note = clean_text(raw.get("note") or raw.get("snippet") or "")
+        out.append({"rank": len(out) + 1, "title": title, "href": href, "note": note})
+        if len(out) >= top_n:
+            break
+    return out
+
+
+def preserved_column_result(
+    col: dict[str, Any],
+    data_dir: Path,
+) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    cid = str(col.get("id") or "")
+    top_n = int(col.get("top_n") or 10)
+    items: list[dict[str, Any]] = []
+    source_file = ""
+
+    latest = load_snapshot(data_dir / "latest.json")
+    latest_col = snapshot_column(latest, cid) if latest else None
+    latest_items = (latest_col or {}).get("items") if latest_col else None
+    if isinstance(latest_items, list) and latest_items:
+        items = normalize_board_items(latest_items, top_n)
+        if items:
+            source_file = "latest.json"
+
+    if not items:
+        dated: list[tuple[str, Path]] = []
+        if data_dir.exists():
+            for path in data_dir.glob("*.json"):
+                match = DATED_JSON_RE.match(path.name)
+                if match:
+                    dated.append((match.group(1), path))
+        dated.sort(key=lambda pair: pair[0], reverse=True)
+        for _date, path in dated:
+            payload = load_snapshot(path)
+            found = snapshot_column(payload, cid) if payload else None
+            if not found or found.get("status") != "ok":
+                continue
+            raw_items = found.get("items")
+            if not isinstance(raw_items, list) or not raw_items:
+                continue
+            items = normalize_board_items(raw_items, top_n)
+            if items:
+                source_file = path.name
+                break
+
+    return {
+        "id": cid,
+        "mode": "preserved",
+        "items": items,
+        "elapsed": time.perf_counter() - t0,
+        "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
+        "llm_count": 0,
+        "fill_count": 0,
+        "source_file": source_file,
+        "warning": None,
+    }
+
+
+def parse_patch_payload(raw: Any) -> list[Any]:
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, dict) and isinstance(raw.get("items"), list):
+        return raw["items"]
+    raise ValueError("patch file must be a list of items or an object with an items array")
+
+
+def invoke_build(data_dir: Path, date: str) -> None:
+    cmd = [sys.executable, str(ROOT / "build.py")]
+    if data_dir.resolve() == DEFAULT_DATA_DIR.resolve():
+        cmd.extend(["--date", date])
+    subprocess.check_call(cmd, cwd=str(ROOT))
+
+
+def write_snapshot(data_dir: Path, date: str, payload: dict[str, Any]) -> tuple[Path, Path]:
+    dated = data_dir / f"{date}.json"
+    latest = data_dir / "latest.json"
+    atomic_write_json(dated, payload)
+    atomic_write_json(latest, payload)
+    return dated, latest
+
+
+def patch_column_main(args: argparse.Namespace, cfg: dict[str, Any], date: str) -> int:
+    col_id = str(args.patch_column or "").strip()
+    patch_path = Path(args.patch_file)
+    if not col_id:
+        print("missing --patch-column", file=sys.stderr)
+        return 2
+    if not patch_path.exists():
+        print(f"patch file not found: {patch_path}", file=sys.stderr)
+        return 2
+
+    enabled = enabled_columns(cfg)
+    col_cfg = next((c for c in enabled if str(c.get("id")) == col_id), None)
+    if col_cfg is None:
+        known = next(
+            (
+                c
+                for c in (cfg.get("columns") or [])
+                if isinstance(c, dict) and str(c.get("id") or "") == col_id
+            ),
+            None,
+        )
+        if known is None:
+            print(f"unknown column id: {col_id}", file=sys.stderr)
+            return 2
+        print(f"column is disabled: {col_id}", file=sys.stderr)
+        return 2
+
+    try:
+        patch_raw = load_json(patch_path)
+        patch_items_raw = parse_patch_payload(patch_raw)
+    except Exception as exc:
+        print(f"invalid patch file: {exc}", file=sys.stderr)
+        return 2
+
+    top_n = int(col_cfg.get("top_n") or 10)
+    items = normalize_board_items(patch_items_raw, top_n, require_https_prefix=True)
+    patched = {
+        "id": col_id,
+        "title": col_cfg.get("label") or col_id,
+        "status": "ok" if items else "empty",
+        "items": items,
+    }
+
+    data_dir = Path(args.data_dir)
+    dated_path = data_dir / f"{date}.json"
+    latest_path = data_dir / "latest.json"
+    base = load_snapshot(dated_path) or load_snapshot(latest_path) or {}
+    existing_by_id = {
+        str(c.get("id")): c
+        for c in (base.get("columns") or [])
+        if isinstance(c, dict) and c.get("id")
+    }
+
+    columns_out: list[dict[str, Any]] = []
+    for col in enabled:
+        cid = str(col["id"])
+        if cid == col_id:
+            columns_out.append(patched)
+            continue
+        prev = existing_by_id.get(cid)
+        if isinstance(prev, dict):
+            kept_items = prev.get("items") if isinstance(prev.get("items"), list) else []
+            columns_out.append(
+                {
+                    "id": cid,
+                    "title": prev.get("title") or col.get("label") or cid,
+                    "status": prev.get("status") or ("ok" if kept_items else "empty"),
+                    "items": kept_items,
+                }
+            )
+        else:
+            columns_out.append(
+                {
+                    "id": cid,
+                    "title": col.get("label") or cid,
+                    "status": "empty",
+                    "items": [],
+                }
+            )
+
+    footer = base.get("footer") if isinstance(base.get("footer"), list) and base.get("footer") else existing_footer(data_dir)
+    payload = {
+        "date": date,
+        "timezone": "Asia/Shanghai",
+        "updated_at": dt.datetime.now(BJ).replace(microsecond=0).isoformat(),
+        "columns": columns_out,
+        "footer": footer,
+    }
+    dated, latest = write_snapshot(data_dir, date, payload)
+    print(
+        f"patched {col_id} in {dated} and {latest} "
+        f"({dated.stat().st_size} bytes) date={date} items={len(items)} status={patched['status']}"
+    )
+    if args.build:
+        invoke_build(data_dir, date)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -825,6 +1076,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data-dir", default=str(DEFAULT_DATA_DIR))
     ap.add_argument("--date", default=None, help="YYYY-MM-DD in Asia/Shanghai (default: today)")
     ap.add_argument("--build", action="store_true", help="also invoke build.py after writing JSON")
+    ap.add_argument("--patch-column", default=None, help="replace only this column id from --patch-file")
+    ap.add_argument("--patch-file", default=None, help="JSON items for --patch-column")
     args = ap.parse_args(argv)
 
     cfg = load_json(Path(args.config))
@@ -837,6 +1090,14 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError:
         print(f"invalid --date: {date}", file=sys.stderr)
         return 2
+
+    patch_column = (args.patch_column or "").strip() if args.patch_column else ""
+    patch_file = (args.patch_file or "").strip() if args.patch_file else ""
+    if patch_column or patch_file:
+        if not patch_column or not patch_file:
+            print("both --patch-column and --patch-file are required together", file=sys.stderr)
+            return 2
+        return patch_column_main(args, cfg, date)
 
     cand_path = Path(args.candidates)
     if not cand_path.exists():
@@ -851,17 +1112,12 @@ def main(argv: list[str] | None = None) -> int:
 
     now = dt.datetime.now(dt.timezone.utc)
     ds_cfg = load_deepseek_config()
-    enabled_cols: list[dict[str, Any]] = []
-    for col in cfg.get("columns") or []:
-        if not isinstance(col, dict) or not col.get("id"):
-            continue
-        if col.get("enabled", True) is False:
-            continue
-        enabled_cols.append(col)
+    enabled_cols = enabled_columns(cfg)
+    rank_cols = [col for col in enabled_cols if not is_external_column(col)]
 
     results_by_id: dict[str, dict[str, Any]] = {}
     if ds_cfg is None:
-        for col in enabled_cols:
+        for col in rank_cols:
             cid = str(col["id"])
             top_n = int(col.get("top_n") or 10)
             src_col = by_id.get(cid) or {}
@@ -884,11 +1140,11 @@ def main(argv: list[str] | None = None) -> int:
                 "fill_count": len(items),
                 "warning": None,
             }
-    else:
-        workers = min(ds_cfg["workers"], max(1, len(enabled_cols)))
+    elif rank_cols:
+        workers = min(ds_cfg["workers"], max(1, len(rank_cols)))
         with cf.ThreadPoolExecutor(max_workers=workers) as pool:
             futs = {}
-            for col in enabled_cols:
+            for col in rank_cols:
                 cid = str(col["id"])
                 top_n = int(col.get("top_n") or 10)
                 src_col = by_id.get(cid) or {}
@@ -909,7 +1165,7 @@ def main(argv: list[str] | None = None) -> int:
                     results_by_id[cid] = fut.result()
                 except Exception as exc:
                     # refine_column_deepseek already falls back; this is a last-resort guard.
-                    col = next(c for c in enabled_cols if str(c["id"]) == cid)
+                    col = next(c for c in rank_cols if str(c["id"]) == cid)
                     src_col = by_id.get(cid) or {}
                     items = rank_column(
                         src_col.get("items") or [],
@@ -938,23 +1194,31 @@ def main(argv: list[str] | None = None) -> int:
                         ),
                     }
 
+    data_dir = Path(args.data_dir)
+    for col in enabled_cols:
+        if is_external_column(col):
+            results_by_id[str(col["id"])] = preserved_column_result(col, data_dir)
+
     columns_out: list[dict[str, Any]] = []
     stats: list[dict[str, Any]] = []
     for col in enabled_cols:
         cid = str(col["id"])
         result = results_by_id[cid]
         items = result["items"]
+        if result.get("mode") == "preserved":
+            status = "ok" if items else "empty"
+        else:
+            status = "ok" if items else "error"
         columns_out.append(
             {
                 "id": cid,
                 "title": col.get("label") or cid,
-                "status": "ok" if items else "error",
+                "status": status,
                 "items": items,
             }
         )
         stats.append(result)
 
-    data_dir = Path(args.data_dir)
     payload = {
         "date": date,
         "timezone": "Asia/Shanghai",
@@ -963,10 +1227,7 @@ def main(argv: list[str] | None = None) -> int:
         "footer": existing_footer(data_dir),
     }
 
-    dated = data_dir / f"{date}.json"
-    latest = data_dir / "latest.json"
-    atomic_write_json(dated, payload)
-    atomic_write_json(latest, payload)
+    dated, latest = write_snapshot(data_dir, date, payload)
 
     print(f"wrote {dated} and {latest} ({dated.stat().st_size} bytes) date={date}")
     for col, stat in zip(columns_out, stats):
@@ -975,7 +1236,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"WARNING: {stat['warning']}", file=sys.stderr)
         print_column_stats(stat)
 
-    mode_counts = {"deepseek": 0, "fallback": 0, "deterministic": 0}
+    mode_counts = {"deepseek": 0, "fallback": 0, "deterministic": 0, "preserved": 0}
     token_total = 0
     token_known = False
     llm_total = 0
@@ -995,14 +1256,12 @@ def main(argv: list[str] | None = None) -> int:
         f"deepseek={mode_counts.get('deepseek', 0)} "
         f"fallback={mode_counts.get('fallback', 0)} "
         f"deterministic={mode_counts.get('deterministic', 0)} "
+        f"preserved={mode_counts.get('preserved', 0)} "
         f"llm_items={llm_total} fill_items={fill_total}{token_part}"
     )
 
     if args.build:
-        cmd = [sys.executable, str(ROOT / "build.py")]
-        if Path(args.data_dir).resolve() == DEFAULT_DATA_DIR.resolve():
-            cmd.extend(["--date", date])
-        subprocess.check_call(cmd, cwd=str(ROOT))
+        invoke_build(data_dir, date)
     return 0
 
 

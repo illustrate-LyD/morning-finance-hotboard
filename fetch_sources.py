@@ -7,8 +7,8 @@ pre-cleans them and writes a compact candidate file
 (default data/raw_candidates.json) atomically.
 
 Stdlib only. Columns with "enabled": false are skipped entirely (not fetched,
-not marked needs_supplement). x_ai uses source_mode x_public_read and is never
-fetched here even when re-enabled, until it is given RSS/API feeds.
+not marked needs_supplement). Columns with source_mode x_public_read (x_ai) are
+externally maintained by Nibble and are never HTTP-fetched here.
 
 Usage:
   python3 fetch_sources.py [--hours 36] [--max-per-col N] [--output PATH]

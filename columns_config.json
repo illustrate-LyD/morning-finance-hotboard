@@ -1,5 +1,5 @@
 {
-  "_doc": "Single source of truth for the hotboard columns (fixed order). enabled = whether the column is fetched, generated, and rendered (default true if omitted); set enabled false to hide a column without deleting its modular entry (x_ai is currently disabled). top_n = items shown per card (build.py badge 'TOP {top_n}' + items[:top_n]); candidate_limit = max candidates fetch_sources.py keeps per column; min_candidates_ok = needs_supplement threshold; source_mode = rss_api | x_public_read. Feed fields: name, type (rss | eastmoney_fast | wscn_lives | sina_roll | polymarket_gamma), url, require (regex: title+snippet must match), title_require (regex: title must match), exclude (regex), strict (true = no fallback to unmatched items), official (true = allow items up to official_window_hours old), google (true = Google News redirect links; title suffix ' - Publisher' becomes source), weight (score bonus), max_hours, tz (naive timestamps), lang.",
+  "_doc": "Single source of truth for the hotboard columns (fixed order). enabled = whether the column is fetched, generated, and rendered (default true if omitted); set enabled false to hide a column without deleting its modular entry. top_n = items shown per card (build.py badge 'TOP {top_n}' + items[:top_n]); candidate_limit = max candidates fetch_sources.py keeps per column; min_candidates_ok = needs_supplement threshold; source_mode = rss_api | x_public_read. Columns with source_mode x_public_read are externally maintained by Nibble: skipped by fetch_sources.py and preserved by generate_daily.py during GitHub Actions runs. Feed fields: name, type (rss | eastmoney_fast | wscn_lives | sina_roll | polymarket_gamma), url, require (regex: title+snippet must match), title_require (regex: title must match), exclude (regex), strict (true = no fallback to unmatched items), official (true = allow items up to official_window_hours old), google (true = Google News redirect links; title suffix ' - Publisher' becomes source), weight (score bonus), max_hours, tz (naive timestamps), lang.",
   "defaults": {
     "window_hours": 36,
     "official_window_hours": 96,
@@ -255,12 +255,13 @@
     },
     {
       "id": "x_ai",
-      "enabled": false,
+      "enabled": true,
       "label": "X · AI",
       "top_n": 10,
       "candidate_limit": 0,
       "min_candidates_ok": 0,
       "source_mode": "x_public_read",
+      "maintainer": "nibble",
       "feeds": []
     },
     {
