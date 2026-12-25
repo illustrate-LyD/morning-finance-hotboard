@@ -55,6 +55,9 @@ DEEPSEEK_DEFAULT_TIMEOUT = 45.0
 DEEPSEEK_DEFAULT_WORKERS = 4
 DEEPSEEK_RETRY_BACKOFF = 1.5
 DEEPSEEK_TEMPERATURE = 0.2
+# 10 Chinese titles + 10 one-sentence notes typically need well under 1k tokens;
+# 4096 leaves ample headroom so JSON is not cut off mid-object.
+DEEPSEEK_MAX_TOKENS = 4096
 EXTERNAL_SOURCE_MODE = "x_public_read"
 DATED_JSON_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
 DEFAULT_FOOTER = [
@@ -69,6 +72,7 @@ _WS_RE = re.compile(r"\s+")
 _PUNCT_RE = re.compile(r"[\W_]+", re.UNICODE)
 _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
+_FENCE_BLOCK_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```", re.IGNORECASE)
 
 
 def clean_text(s: Any) -> str:
@@ -493,7 +497,7 @@ def build_deepseek_messages(col_cfg: dict[str, Any], candidates: list[dict[str, 
     payload = llm_prompt_payload(candidates)
     system = (
         "你是财经编辑。只根据用户提供的候选新闻做筛选与中文精炼，"
-        "不得编造候选之外的事实、数字或链接。必须返回严格 JSON 对象。"
+        "不得编造候选之外的事实、数字或链接。必须返回严格 JSON 对象，不要输出 JSON 以外的文字。"
     )
     user = {
         "task": (
@@ -525,22 +529,131 @@ def build_deepseek_messages(col_cfg: dict[str, Any], candidates: list[dict[str, 
     ]
 
 
+def _strip_trailing_commas(text: str) -> str:
+    """Drop commas that immediately precede } or ], ignoring commas inside strings."""
+    out: list[str] = []
+    in_str = False
+    escape = False
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if in_str:
+            out.append(ch)
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == ",":
+            j = i + 1
+            while j < n and text[j] in " \t\r\n":
+                j += 1
+            if j < n and text[j] in "}]":
+                i += 1
+                continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def _extract_balanced_json(text: str, opener: str, closer: str) -> str | None:
+    start = text.find(opener)
+    if start < 0:
+        return None
+    depth = 0
+    in_str = False
+    escape = False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_str:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == opener:
+            depth += 1
+        elif ch == closer:
+            depth -= 1
+            if depth == 0:
+                return text[start : i + 1]
+    return None
+
+
+def _coerce_json_payload(obj: Any) -> dict[str, Any] | None:
+    if isinstance(obj, dict):
+        return obj
+    if isinstance(obj, list):
+        return {"items": obj}
+    return None
+
+
+def _try_load_json_object(text: str) -> dict[str, Any] | None:
+    raw = (text or "").strip()
+    if not raw:
+        return None
+    for candidate in (raw, _strip_trailing_commas(raw)):
+        try:
+            parsed = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        coerced = _coerce_json_payload(parsed)
+        if coerced is not None:
+            return coerced
+    return None
+
+
 def extract_json_object(text: str) -> dict[str, Any]:
     raw = (text or "").strip()
+    if not raw:
+        raise ValueError("response is not a JSON object")
+
+    candidates: list[str] = [raw]
     if raw.startswith("```"):
-        raw = _FENCE_RE.sub("", raw).strip()
-    try:
-        obj = json.loads(raw)
-        if isinstance(obj, dict):
-            return obj
-    except json.JSONDecodeError:
-        pass
-    start = raw.find("{")
-    end = raw.rfind("}")
-    if start >= 0 and end > start:
-        obj = json.loads(raw[start : end + 1])
-        if isinstance(obj, dict):
-            return obj
+        stripped = _FENCE_RE.sub("", raw).strip()
+        if stripped and stripped not in candidates:
+            candidates.append(stripped)
+    for match in _FENCE_BLOCK_RE.finditer(raw):
+        inner = (match.group(1) or "").strip()
+        if inner and inner not in candidates:
+            candidates.append(inner)
+
+    for cand in candidates:
+        loaded = _try_load_json_object(cand)
+        if loaded is not None:
+            return loaded
+        for opener, closer in (("{", "}"), ("[", "]")):
+            balanced = _extract_balanced_json(cand, opener, closer)
+            if not balanced:
+                continue
+            loaded = _try_load_json_object(balanced)
+            if loaded is not None:
+                return loaded
+        start = cand.find("{")
+        end = cand.rfind("}")
+        if start >= 0 and end > start:
+            loaded = _try_load_json_object(cand[start : end + 1])
+            if loaded is not None:
+                return loaded
+        start = cand.find("[")
+        end = cand.rfind("]")
+        if start >= 0 and end > start:
+            loaded = _try_load_json_object(cand[start : end + 1])
+            if loaded is not None:
+                return loaded
     raise ValueError("response is not a JSON object")
 
 
@@ -565,6 +678,8 @@ def parse_usage(payload: dict[str, Any]) -> dict[str, int | None]:
 def parse_deepseek_items(content: Any) -> list[dict[str, Any]]:
     if isinstance(content, dict):
         obj = content
+    elif isinstance(content, list):
+        obj = {"items": content}
     elif isinstance(content, str):
         obj = extract_json_object(content)
     else:
@@ -682,23 +797,49 @@ def _http_error_label(exc: BaseException, secret: str) -> str:
     return redact_secret(f"{type(exc).__name__}: {exc}", secret)[:160]
 
 
+def build_deepseek_request_payload(
+    ds_cfg: dict[str, Any],
+    messages: list[dict[str, str]],
+    *,
+    json_mode: bool = True,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "model": ds_cfg["model"],
+        "messages": messages,
+        "temperature": DEEPSEEK_TEMPERATURE,
+        "max_tokens": DEEPSEEK_MAX_TOKENS,
+    }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    return payload
+
+
+def _drain_http_error(exc: urllib.error.HTTPError) -> None:
+    try:
+        exc.read()
+    except Exception:
+        pass
+    try:
+        exc.close()
+    except Exception:
+        pass
+
+
 def call_deepseek(
     ds_cfg: dict[str, Any],
     messages: list[dict[str, str]],
 ) -> tuple[list[dict[str, Any]], dict[str, int | None]]:
-    body = json.dumps(
-        {
-            "model": ds_cfg["model"],
-            "messages": messages,
-            "temperature": DEEPSEEK_TEMPERATURE,
-            "response_format": {"type": "json_object"},
-        },
-        ensure_ascii=False,
-    ).encode("utf-8")
     secret = ds_cfg["api_key"]
     last_err = "unknown error"
     attempts = 2  # initial try + 1 retry
-    for attempt in range(attempts):
+    json_mode = True
+    downgraded = False
+    attempt = 0
+    while attempt < attempts:
+        body = json.dumps(
+            build_deepseek_request_payload(ds_cfg, messages, json_mode=json_mode),
+            ensure_ascii=False,
+        ).encode("utf-8")
         req = urllib.request.Request(
             ds_cfg["endpoint"],
             data=body,
@@ -728,16 +869,16 @@ def call_deepseek(
             return items, parse_usage(payload)
         except Exception as exc:  # HTTP / network / JSON / schema
             if isinstance(exc, urllib.error.HTTPError):
-                try:
-                    exc.read()
-                except Exception:
-                    pass
-                try:
-                    exc.close()
-                except Exception:
-                    pass
+                _drain_http_error(exc)
+                # Custom OpenAI-compatible gateways may reject response_format with HTTP 400.
+                if exc.code == 400 and json_mode and not downgraded:
+                    json_mode = False
+                    downgraded = True
+                    last_err = _http_error_label(exc, secret)
+                    continue
             last_err = _http_error_label(exc, secret)
-            if attempt + 1 < attempts:
+            attempt += 1
+            if attempt < attempts:
                 time.sleep(DEEPSEEK_RETRY_BACKOFF)
                 continue
             raise DeepSeekError(last_err) from None
