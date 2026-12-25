@@ -255,6 +255,9 @@ class GenerateDailyTests(unittest.TestCase):
             self.assertEqual(captured["body"]["model"], "deepseek-chat")
             self.assertEqual(captured["body"]["temperature"], 0.2)
             self.assertEqual(captured["body"]["response_format"], {"type": "json_object"})
+            self.assertGreaterEqual(int(captured["body"]["max_tokens"]), 2000)
+            prompt_blob = json.dumps(captured["body"]["messages"], ensure_ascii=False)
+            self.assertIn("JSON", prompt_blob)
             payload = json.loads((self.data_dir / "latest.json").read_text(encoding="utf-8"))
             self.assertEqual(
                 (self.data_dir / f"{DATE}.json").read_bytes(),
@@ -396,6 +399,166 @@ class GenerateDailyTests(unittest.TestCase):
         self.assertEqual(generate_daily.clamp_workers("0"), 1)
         self.assertEqual(generate_daily.clamp_workers("99"), 8)
         self.assertEqual(generate_daily.clamp_workers("nope"), 4)
+
+    def test_request_payload_forces_json_object_and_prompt_mentions_json(self):
+        captured = {}
+
+        def fake_urlopen(req, timeout=None):
+            body = json.loads(req.data.decode("utf-8"))
+            captured["body"] = body
+            user = body["messages"][1]["content"]
+            marker = '{"task":'
+            payload = json.loads(user[user.find(marker) :])
+            items = [
+                {
+                    "idx": cand["idx"],
+                    "title": f"精炼标题{cand['idx']}",
+                    "note": f"这是第{cand['idx']}条新闻的中文核心摘要，突出关键市场影响。",
+                }
+                for cand in payload["candidates"][:10]
+            ]
+            return FakeResponse(deepseek_ok_payload(items))
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            with mock.patch("generate_daily.urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
+                "generate_daily.time.sleep"
+            ):
+                code, out, err = self.run_generate(tmpdir, extra_env={"DEEPSEEK_API_KEY": FAKE_KEY})
+            self.assertEqual(code, 0, err)
+            body = captured["body"]
+            self.assertEqual(body["response_format"], {"type": "json_object"})
+            self.assertGreaterEqual(int(body["max_tokens"]), 2000)
+            self.assertGreaterEqual(generate_daily.DEEPSEEK_MAX_TOKENS, 2000)
+            system = body["messages"][0]["content"]
+            user = body["messages"][1]["content"]
+            self.assertIn("JSON", system)
+            self.assertIn("JSON", user)
+            self.assertIn("mode=deepseek", out)
+            self.assertNotIn(FAKE_KEY, out + err)
+
+    def test_http_400_response_format_downgrades_and_retries_without_leaking_key(self):
+        bodies = []
+
+        def fake_urlopen(req, timeout=None):
+            body = json.loads(req.data.decode("utf-8"))
+            bodies.append(body)
+            if "response_format" in body:
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    400,
+                    f"response_format is not supported {FAKE_KEY}",
+                    hdrs={},
+                    fp=io.BytesIO(f"unsupported response_format secret={FAKE_KEY}".encode("utf-8")),
+                )
+            user = body["messages"][1]["content"]
+            marker = '{"task":'
+            payload = json.loads(user[user.find(marker) :])
+            items = [
+                {
+                    "idx": cand["idx"],
+                    "title": f"降级标题{cand['idx']}",
+                    "note": f"这是第{cand['idx']}条降级后的中文核心摘要，突出关键市场影响。",
+                }
+                for cand in payload["candidates"][:10]
+            ]
+            return FakeResponse(deepseek_ok_payload(items))
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            with mock.patch("generate_daily.urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
+                "generate_daily.time.sleep"
+            ):
+                code, out, err = self.run_generate(tmpdir, extra_env={"DEEPSEEK_API_KEY": FAKE_KEY})
+            self.assertEqual(code, 0, err)
+            self.assertGreaterEqual(len(bodies), 4)
+            json_mode_calls = [b for b in bodies if b.get("response_format") == {"type": "json_object"}]
+            downgraded_calls = [b for b in bodies if "response_format" not in b]
+            self.assertEqual(len(json_mode_calls), 2)
+            self.assertEqual(len(downgraded_calls), 2)
+            for body in bodies:
+                self.assertGreaterEqual(int(body["max_tokens"]), 2000)
+            payload = json.loads((self.data_dir / "latest.json").read_text(encoding="utf-8"))
+            for col in payload["columns"]:
+                self.assertEqual(len(col["items"]), 10)
+                self.assertTrue(all(it["title"].startswith("降级标题") for it in col["items"]))
+            self.assertIn("mode=deepseek", out)
+            self.assertNotIn("mode=fallback", out)
+            combined = out + err
+            self.assertNotIn(FAKE_KEY, combined)
+            self.assertNotIn(FAKE_KEY, json.dumps(payload, ensure_ascii=False))
+
+    def test_extract_json_object_tolerates_fences_prose_and_trailing_commas(self):
+        fenced = '```json\n{"items":[{"idx":0,"title":"标题","note":"摘要"}]}\n```'
+        prose = 'Sure, here is the JSON:\n{"items":[{"idx":1,"title":"标题一","note":"摘要一"}]}\nThanks.'
+        trailing = '{"items":[{"idx":2,"title":"标题二","note":"摘要二",},],}'
+        nested_braces = (
+            'prefix {"items":[{"idx":3,"title":"含}括号","note":"摘要三"}]} suffix } leftover'
+        )
+        array_payload = '[{"idx":4,"title":"数组标题","note":"数组摘要"}]'
+        self.assertEqual(generate_daily.extract_json_object(fenced)["items"][0]["idx"], 0)
+        self.assertEqual(generate_daily.extract_json_object(prose)["items"][0]["idx"], 1)
+        self.assertEqual(generate_daily.extract_json_object(trailing)["items"][0]["title"], "标题二")
+        self.assertEqual(generate_daily.extract_json_object(nested_braces)["items"][0]["idx"], 3)
+        self.assertEqual(generate_daily.extract_json_object(array_payload)["items"][0]["idx"], 4)
+        with self.assertRaises(ValueError):
+            generate_daily.extract_json_object("this is not json {")
+        with self.assertRaises(ValueError):
+            generate_daily.extract_json_object("   ")
+
+    def test_hardened_json_content_is_accepted_and_malformed_falls_back_per_column(self):
+        def fake_urlopen(req, timeout=None):
+            body = json.loads(req.data.decode("utf-8"))
+            user = body["messages"][1]["content"]
+            marker = '{"task":'
+            payload = json.loads(user[user.find(marker) :])
+            task = payload["task"]
+            if "us_stocks" in task:
+                items = [
+                    {
+                        "idx": cand["idx"],
+                        "title": f"围栏标题{cand['idx']}",
+                        "note": f"这是第{cand['idx']}条新闻的中文核心摘要，突出关键市场影响。",
+                    }
+                    for cand in payload["candidates"][:10]
+                ]
+                fenced = "```json\n" + json.dumps({"items": items}, ensure_ascii=False) + ",\n```"
+                return FakeResponse(
+                    {
+                        "choices": [{"message": {"content": "Here is the result:\n" + fenced}}],
+                        "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30},
+                    }
+                )
+            return FakeResponse(
+                {
+                    "choices": [{"message": {"content": "totally malformed not-json {"}}],
+                    "usage": {"prompt_tokens": 10, "completion_tokens": 4, "total_tokens": 14},
+                }
+            )
+
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            with mock.patch("generate_daily.urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
+                "generate_daily.time.sleep"
+            ):
+                code, out, err = self.run_generate(tmpdir, extra_env={"DEEPSEEK_API_KEY": FAKE_KEY})
+            self.assertEqual(code, 0, err)
+            payload = json.loads((self.data_dir / "latest.json").read_text(encoding="utf-8"))
+            by_id = {col["id"]: col for col in payload["columns"]}
+            us_items = by_id["us_stocks"]["items"]
+            cn_items = by_id["a_shares"]["items"]
+            self.assertEqual(len(us_items), 10)
+            self.assertEqual(len(cn_items), 10)
+            self.assertTrue(all(it["title"].startswith("围栏标题") for it in us_items))
+            self.assertTrue(all(it["href"].startswith("https://example.com/us/") for it in us_items))
+            self.assertTrue(all(not it["title"].startswith("围栏标题") for it in cn_items))
+            self.assertTrue(all(it["href"].startswith("https://example.com/cn/") for it in cn_items))
+            self.assertIn("us_stocks", out)
+            self.assertIn("mode=deepseek", out)
+            self.assertIn("mode=fallback", out)
+            self.assertIn("a_shares DeepSeek failed", err)
+            self.assertIn("falling back to deterministic ranking", err)
+            self.assertNotIn(FAKE_KEY, out + err)
 
 
 HYBRID_COLUMNS = [
