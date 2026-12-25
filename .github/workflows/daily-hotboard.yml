@@ -2,7 +2,7 @@ name: Daily Finance Hotboard
 
 on:
   schedule:
-    - cron: '0 23 * * 0-4'
+    - cron: '42 22 * * 0-4'
   workflow_dispatch:
 
 permissions:
