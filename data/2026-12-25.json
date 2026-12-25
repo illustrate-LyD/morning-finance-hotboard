@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-25T07:21:34+08:00",
+  "updated_at": "2026-12-25T08:58:22+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -10,63 +10,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "贸易乐观情绪与大型科技股带动美股上涨",
-          "href": "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746",
-          "note": "圣诞前交易中，贸易乐观情绪升温，大型科技股走强，推动华尔街主要股指上涨。"
+          "title": "特朗普将签法案限制中国获取AI芯片，北京威胁反制",
+          "href": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+          "note": "特朗普拟签署出口管制法案，限制中国获取AI芯片，中方警告将采取报复措施。"
         },
         {
           "rank": 2,
-          "title": "美股上涨，投资者押注圣诞老人行情",
-          "href": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-          "note": "缩短交易时段内美股走高，投资者押注年末反弹行情将在圣诞前后延续。"
+          "title": "美股三大指数集体收涨，存储芯片承压、中国资产走强",
+          "href": "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfhyfa0974897.shtml",
+          "note": "标普500涨0.71%报7430.93点，纳指涨0.63%，道指涨0.86%，存储芯片板块走弱。"
         },
         {
           "rank": 3,
-          "title": "道指重回5万点上方，黄仁勋再度公开露面",
-          "href": "https://finance.yahoo.com/video/dow-back-above-50k-huang-returns-to-the-public-eye-bridging-the-gap-between-ai-and-main-st-150721877.html?.tsrc=rss",
-          "note": "道指重返5万点上方，黄仁勋重回公众视野，市场关注AI与实体经济的衔接。"
+          "title": "通胀黏性令美债本周区间震荡，加息押注仍稳固",
+          "href": "https://stocktwits.com/news-articles/markets/equity/the-weekly-bond-spread-sticky-inflation-keeps-treasuries-boxed-in-this-week-as-fed-rate-hike-bets-hold-firm/cNdN1JlRaJv?.tsrc=rss",
+          "note": "假日缩短交易周内美债窄幅波动，通胀数据略超预期，市场维持美联储加息押注。"
         },
         {
           "rank": 4,
-          "title": "美股AI云服务公司转涨，IREN涨超7%",
-          "href": "https://finance.eastmoney.com/a/202612243963681678.html",
-          "note": "AI云服务板块转涨，IREN涨超7%，NEBIUS、甲骨文与CoreWeave均涨超1%。"
+          "title": "标普500连涨两周，投资者押注年末行情",
+          "href": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-gains-for-second-straight-week-as-investors-brace-for-year-end-rally-spcx-mrna-ant-be-vktx-in-focus/cNdlBNYRaJH?.tsrc=rss",
+          "note": "标普500连续第二周上涨，特朗普称不否决出口管制法案，SPCX、MRNA等个股受关注。"
         },
         {
           "rank": 5,
-          "title": "周四美股异动股：Generac、Anthropic、SK海力士等",
-          "href": "https://www.cnbc.com/2026/12/24/stocks-making-the-biggest-moves-premarket-coin-ant-skhy-and-more-live-updates.html",
-          "note": "CNBC盘点当日最大波动个股，Generac、XPLR Infrastructure、Anthropic与SK海力士在列。"
+          "title": "花旗上调Celsius目标价至48美元，看好品牌复苏",
+          "href": "https://www.investing.com/news/stock-market-news/citi-raises-celsius-price-target-to-48-sees-brand-recovery-and-alani-nu-growth-5104042",
+          "note": "花旗看好Celsius品牌复苏与Alani Nu增长，将目标价上调至48美元。"
         },
         {
           "rank": 6,
-          "title": "帝国烟草初步支持385亿美元收购要约",
-          "href": "https://www.investing.com/news/stock-market-news/imperial-provisionally-backs-final-385-billion-altria-japan-tobacco-offer-5103719",
-          "note": "帝国烟草初步支持奥驰亚与日本烟草提出的385亿美元最终收购报价。"
+          "title": "Rithm（RITM）跑赢大盘，收报8.73美元",
+          "href": "https://finance.yahoo.com/markets/stocks/articles/rithm-ritm-exceeds-market-returns-221504588.html?.tsrc=rss",
+          "note": "Rithm收涨1.39%至8.73美元，表现强于大盘，市场关注其后续走势。"
         },
         {
           "rank": 7,
-          "title": "Aterian大涨后回落，股价跌15%",
-          "href": "https://seekingalpha.com/news/4686644-aterian-slumps-15-percent-as-shares-pull-back-from-steep-run-up?feed_item_type=news",
-          "note": "Aterian股价在经历大幅上涨后回调，当日下跌15%，回吐部分前期涨幅。"
+          "title": "Annaly（NLY）跑赢大盘，收报18.2美元",
+          "href": "https://finance.yahoo.com/markets/stocks/articles/annaly-capital-management-nly-exceeds-221504288.html?.tsrc=rss",
+          "note": "Annaly Capital收涨1.17%至18.2美元，涨幅超过大盘，抵押贷款REIT受关注。"
         },
         {
           "rank": 8,
-          "title": "英伟达股价今日上涨原因解析",
-          "href": "https://www.investing.com/news/stock-market-news/why-is-nvidia-stock-gaining-today-93CH-5103917",
-          "note": "英伟达股价当日走高，市场关注其AI芯片需求与年末资金流向的影响。"
+          "title": "贝莱德（BLK）跑赢大盘，涨1.09%",
+          "href": "https://finance.yahoo.com/markets/stocks/articles/blackrock-blk-outperforms-broader-market-221503310.html?.tsrc=rss",
+          "note": "贝莱德最新交易日上涨1.09%，表现优于大盘，资产管理龙头获资金青睐。"
         },
         {
           "rank": 9,
-          "title": "Robinhood股价回调，现在买入是否过早",
-          "href": "https://www.trefis.com/stock/hood/articles/638294/is-it-too-early-to-buy-robinhood-stock/2026-12-24?.tsrc=rss",
-          "note": "Robinhood股价自9月初高点回落，周三收盘较峰值低近40%，引发抄底讨论。"
+          "title": "佳明（GRMN）领跑市场，收报285.71美元",
+          "href": "https://finance.yahoo.com/markets/stocks/articles/garmin-grmn-laps-stock-market-221503715.html?.tsrc=rss",
+          "note": "佳明收涨1.53%至285.71美元，涨幅超过大盘，消费电子需求预期支撑股价。"
         },
         {
           "rank": 10,
-          "title": "Agility Robotics股价今日为何飙升",
-          "href": "https://www.investing.com/news/stock-market-news/why-is-agility-robotics-stock-surging-today-93CH-5103924",
-          "note": "Agility Robotics股价当日大幅上涨，市场关注其人形机器人业务进展。"
+          "title": "隔夜全球要闻：美股提前收盘收涨，货币基金资产升至8.08万亿美元",
+          "href": "https://finance.eastmoney.com/a/202612253963723490.html",
+          "note": "美股提前收盘三大指数齐涨，美国货币市场基金资产升至8.08万亿美元，以色列拟对伊行动。"
         }
       ]
     },
@@ -77,63 +77,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "工商银行完成1000亿元A股定增",
-          "href": "https://finance.eastmoney.com/a/202612243963529397.html",
-          "note": "工行向特定对象发行105.49亿股，发行价9.48元/股，募资净额999.69亿元，为年内最大规模银行定增。"
+          "title": "两市融资余额减少7.19亿元",
+          "href": "https://finance.eastmoney.com/a/202612253963970276.html",
+          "note": "截至12月24日，上交所融资余额11466.02亿元，深交所10307.24亿元，两市合计21773.26亿元。"
         },
         {
           "rank": 2,
-          "title": "央行行长与证监会主席会谈稳市机制",
-          "href": "https://www.chinanews.com.cn/cj/2026/12-24/10754414.shtml",
-          "note": "潘功胜与吴清就完善资本市场稳市机制等议题交换意见，释放跨部门协同维护市场稳定信号。"
+          "title": "北交所年内IPO达74家 占A股新上市半数以上",
+          "href": "https://finance.eastmoney.com/a/202612253963735220.html",
+          "note": "截至12月23日，北交所年内新上市公司74家，远超2025年全年的26家，为券商投行业务带来新增量。"
         },
         {
           "rank": 3,
-          "title": "上交所研究推出REITs ETF产品",
-          "href": "https://finance.eastmoney.com/a/202612243963422696.html",
-          "note": "上交所发文优化REITs发行交易机制，拟丰富指数体系并推动公募基金加大REITs配置力度。"
+          "title": "沪深交易所优化REITs发行交易机制",
+          "href": "https://finance.eastmoney.com/a/202612253963707520.html",
+          "note": "两所发布通知，围绕资产评估、发行定价、询价配售、二级交易及配套支持政策完善REITs市场制度。"
         },
         {
           "rank": 4,
-          "title": "A股成交额1.2万亿创年内新低",
-          "href": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTzFjMkxFUW1OSHcwMTFscndFUTlzTFVsVGFnTi03QTByTW55TlJFX3hSUmVvSExOdDkzZDNMbHVvT1JSYUoteGpoaHRFYi1KV0tta0lPNnRZMEJtLVdENm9TT2ZYeFR6VGl4VGZTRlFRRDJGR2NWMFJtVGhDZXF6TWhkM2tKelJtRkZlV1VWVzBOa1dR?oc=5",
-          "note": "两市成交额萎缩至1.2万亿元，创年内新低，市场关注地量之后能否迎来地价反弹。"
+          "title": "“巨无霸”ETF密集举牌上市公司",
+          "href": "https://finance.eastmoney.com/a/202612253963701157.html",
+          "note": "科创50ETF华夏、科创半导体ETF华夏近期密集举牌多家公司，指数化资金对个股定价的影响力持续外溢。"
         },
         {
           "rank": 5,
-          "title": "2026年半导体设备领涨A股行业",
-          "href": "https://finance.eastmoney.com/a/202612243963445796.html",
-          "note": "千亿市值三级行业中半导体设备年内涨34.37%居首，玻纤、半导体材料、PCB紧随其后。"
+          "title": "A股市值年终洗牌 银行能源股占TOP20半数",
+          "href": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWm9FeTB0ZGE0Umx4a2REVG00MzhOeDlXNUtwWFFvMk1iRWh3c01rSDY0cWtrLTd4UGhZRGpwQ1hpck5BZ0JCc1l4bFdRX3ZwOWI0d2xZYVFMMmpfNW5EZzJib3Jma0twcXVVakloSERvYWtJOTNEY0hZT1FELUV6OE5ucmo?oc=5",
+          "note": "长鑫科技退居市值第四，银行与能源股占据前20名半数席位，红利资产表现稳健。"
         },
         {
           "rank": 6,
-          "title": "2026年A股新股六大年度冠军",
-          "href": "https://finance.eastmoney.com/a/202612243963445641.html",
-          "note": "年内出现募资超600亿元巨型IPO、单签浮盈超55万元大肉签及首日涨超15倍新股。"
+          "title": "9个跌停板！A股光伏组件第一股锁定退市",
+          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBDa3ZMMS04QlZ0dmxrcjJyUVItNjVxOTFtZnlsQUdkV1RraC05Mkx0ZEt4dHVGbzZUSVZIUVZ0amQxV1BfSEVQXzRzdGMybDI5enJ6V2NycnJ2TUhvb1pRVHlB?oc=5",
+          "note": "该光伏组件龙头连续9个交易日跌停，股价触及退市标准，退市进程已锁定。"
         },
         {
           "rank": 7,
-          "title": "券商廉洁从业罚单六年增逾九成",
-          "href": "https://finance.eastmoney.com/a/202612243963449783.html",
-          "note": "中证协调研显示2025年廉洁从业罚单较2018年增加96%，飞单、违规兼职、返佣屡查屡犯。"
+          "title": "燧原科技登陆A股 科创板补强DSA算力拼图",
+          "href": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9LejlGV1BnSG8yekRnNXZvWUNGZ3otblROQjNUcHdPZVNNYllkbWIyRnZJRkxGMUxRbjlETEhRZk5fZnBPWVJnTQ?oc=5",
+          "note": "燧原科技上市补强科创板DSA架构算力布局，万亿市值产业集群加速成型。"
         },
         {
           "rank": 8,
-          "title": "近20家A股公司布局AI制药",
-          "href": "https://finance.eastmoney.com/a/202612243963472687.html",
-          "note": "AI驱动医药研发变革加速，麦肯锡预测AI制药市场规模有望达280亿至530亿美元。"
+          "title": "A股成交额创年内新低 市场演绎结构性行情",
+          "href": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLQ3ptMFUySU5TZjgxWlViZy1URnpiejg2Sm5PbkQtN3JiRHJvdXdPXzBxRG1NOHNKdFl2dzNjcFNaOFo0OFFocWRaSDc1MGpac3hqQlREQVN4Ri10OUNrSA?oc=5",
+          "note": "两市成交额刷新年内低点，资金聚焦局部板块，市场呈现明显的结构性行情特征。"
         },
         {
           "rank": 9,
-          "title": "两家A股公司锁定退市",
-          "href": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaEZuQk1heDZzekIwbHpQSGlZRENQTzNja0ZSdTg2RG94VlJTVWE0d2NJNlhoSjkwOENmY2I1a3owSV9sWU11Rmg1T0JudWtVM0EzZ3dEWkxnbkVEMjd5ZEdSXzlNcl9LMmF2SHdTWXoyNnZpZVNNLTg0QllaRXh1emhR?oc=5",
-          "note": "年末退市常态化推进，两家A股公司触及退市条件，投资者需警惕相关个股风险。"
+          "title": "高盛看好A股2027年行情",
+          "href": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNeTBmQ0JxT0Qtano4VkVWdTNNLW4yUmNIcmtPeTNhbDRybU9UN19oVDhWSGdwbjN6SjdCR3pLTnRFXzJjazdXcHlOdmlnZTA0OTJaazY5U1NDMVV4QWxYNDRYdVBleWlZclJtM1E2MUVpc3EtWFQtTlhrb0tlcUNtM1l0Zw?oc=5",
+          "note": "高盛发布观点，对A股2027年走势持乐观态度，看好后续市场表现。"
         },
         {
           "rank": 10,
-          "title": "锐鹰传感科创板IPO获受理",
-          "href": "https://finance.eastmoney.com/a/202612243963474787.html",
-          "note": "浙江锐鹰传感技术科创板IPO申请获受理，拟募集资金26.05亿元，传感赛道再添新军。"
+          "title": "中信明明：央行将延续中长期工具灵活调控",
+          "href": "https://wallstreetcn.com/livenews/3220578",
+          "note": "中信明明预计央行延续中长期工具灵活调控、短端适时补位，配合适度宽松货币政策保持流动性充裕。"
         }
       ]
     },
@@ -144,63 +144,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "香港金管局拟推“网络韧性测试框架”",
-          "href": "https://wallstreetcn.com/livenews/3220476",
-          "note": "金管局与业界共同制订新框架，为银行提供系统性测试方法，评估应对实际入侵及恢复能力。"
+          "title": "债券“南向通”投资范围拓展至澳门市场",
+          "href": "https://wallstreetcn.com/livenews/3220618",
+          "note": "MCSD、上海清算所与迅清结算宣布扩容，内地投资者新增离岸人民币债券配置渠道。"
         },
         {
           "rank": 2,
-          "title": "天图投资9000万港元出售八马茶业股份",
-          "href": "https://wallstreetcn.com/livenews/3220390",
-          "note": "天图兴华以每股25港元大宗出售360万股八马茶业，清仓后较初始成本实现约4915万港元收益。"
+          "title": "纳斯达克金龙中国指数涨超2%，禾赛涨6.4%",
+          "href": "https://wallstreetcn.com/livenews/3220519",
+          "note": "CQQQ、KWEB涨超1%，禾赛、再鼎医药、汽车之家、联想等热门中概股集体走强。"
         },
         {
           "rank": 3,
-          "title": "花旗维持津上机床中国“买入”评级",
-          "href": "https://wallstreetcn.com/livenews/3220270",
-          "note": "花旗给予57港元目标价，公司自11月13日起已回购23次约719万股，占总股本约2.0%。"
+          "title": "香港金管局拟推银行“网络韧性测试框架”",
+          "href": "https://wallstreetcn.com/livenews/3220476",
+          "note": "金管局与业界共同制订系统性测试方法，评估银行应对实际入侵及恢复能力。"
         },
         {
           "rank": 4,
-          "title": "中信里昂维持复星医药“优于大市”评级",
-          "href": "https://wallstreetcn.com/livenews/3220249",
-          "note": "目标价27.1港元，公司行使AR1001全球授权扩展选择权，计划2027年三至四季度提交新药申请。"
+          "title": "天图投资9000万港元出售八马茶业股份",
+          "href": "https://wallstreetcn.com/livenews/3220390",
+          "note": "附属公司以每股25港元大宗出售360万股，完成后清仓，整体收益约4915万港元。"
         },
         {
           "rank": 5,
-          "title": "交银国际：港股潜在升幅值得期待",
-          "href": "https://wallstreetcn.com/livenews/3220183",
-          "note": "恒指未来12个月远期市盈率不足11倍，约为标普500一半，估值具性价比，关键在催化剂。"
+          "title": "花旗维持津上机床中国“买入”，目标价57港元",
+          "href": "https://wallstreetcn.com/livenews/3220270",
+          "note": "公司自11月13日起已回购23次、约719万股，占总股本约2.0%，花旗维持买入评级。"
         },
         {
           "rank": 6,
-          "title": "热门中概股美股盘前多数上涨，小鹏涨超3%",
-          "href": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1rLTZ1RmtkV0pKdTlfQzdqbGpvX3puTkdpdWFkcVY5UXhkQU9EeDR5dkU4ZmdjelQtNDNoMG9OeEpPUFhrbG9rektfNW53NnNwMmJSTUJMYmM?oc=5",
-          "note": "中概股盘前普遍走高，小鹏集团涨幅超过3%，显示市场对中概板块情绪回暖。"
+          "title": "中信里昂维持复星医药“优于大市”，目标价27.1港元",
+          "href": "https://wallstreetcn.com/livenews/3220249",
+          "note": "复星医药行使AR1001全球授权扩展选择权，计划2027年三至四季度提交新药申请。"
         },
         {
           "rank": 7,
-          "title": "中国儒意与腾讯订立AI影视服务协议",
-          "href": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5NRVh4Yk0wclJvWklfOWFHSUdPQmREc1Jzb0FZejNMWWdTUlR5TEZvRnlBNW9IdlZCLXdtWTZjX2lJOVNQT2Y5Y0NVWWl5M2o4VEQ3allsOG5RNzlCZmpsbjIzZw?oc=5",
-          "note": "港股公告精选显示，中国儒意与腾讯达成AI影视服务协议，北控水务获约7亿元特许经营终止补偿。"
+          "title": "美股三大指数齐涨，热门中概股爆发",
+          "href": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5MeXhCQ0RpQzhtWi1RTmsyTVBhaTNpTlNIbGtlLVgzQVVLOERQbkVzTm95ZVBVcVA4cUNCVFlGSWZsczk5aUI4NUt6NmIyRmFJNkE5aGJfLXhZUzRZUVZtUzJQRQ?oc=5",
+          "note": "半导体与存储芯片板块承压，中概股走强；以色列称正筹划一场军事行动。"
         },
         {
           "rank": 8,
-          "title": "港股通腾讯净流入3.94亿港元",
-          "href": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON0wydU1BSDJDbklLTzU4MlZtcDdqZUdmZ3RUSWVNOUt3Q294a3JGU1llTnplUjBlZ0pGNjdMWFpoTlUwY3pfZnZQMHpNVVZXeEwxVzFXYW04djNMTFUzUXNpaXFYQ1BmRThEOGE3R0tqMlk1RmhKSVVoS21nbE51cktldDVqdll2NlV4cmJlc28yLUowaVUtcw?oc=5",
-          "note": "南向资金当日净买入腾讯3.94亿港元，反映港股通资金对龙头科技股保持配置意愿。"
+          "title": "中信证券：港股通成分股调整事件效应有何变化",
+          "href": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5VQ2lHYURQc3F3UnV3VkZwRjR4LWVlLVpFM194YU03QTRzSXlSUGlDWE5mcUo5aGFDWFV5N2hQbkgtYl9xVkxjUUF0Z0h2bHlEOW92LUpWYmQ1b056dXRKNlNFaGJYSldwS0RyaG1XMA?oc=5",
+          "note": "中信证券梳理港股通成分股调整前后的事件效应变化，为相关交易策略提供参考。"
         },
         {
           "rank": 9,
-          "title": "港股本周累涨690点，大行料明年盈利增速高于趋势",
-          "href": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqTVdacm9WaENhZTRFUHl4ZXhqcDlJWG1JTEpfY2Jha0tBeFplcDkwQ285SzRxU1Z2LWRRSTN2cE15TTlXeDVQLTlHSU9VaER2XzNoWDRKRkpZOWQyRWtwYjd2Z2xRNFZsU3o5WHdMVnIzelU?oc=5",
-          "note": "恒指本周累计上涨690点，大行预计明年企业盈利增速将高于长期趋势水平。"
+          "title": "Los Bronces再度延期停产，铜价预期上行",
+          "href": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JODFPSEZyLW5qVjY1SXVQbkZJLXF1ejZpMzlYdnJvQTFxaU8xbnJzRF9jQ2FqbTdTNnozVFlycnpJU2M1bUlkdHBkc0xwcE5uenhpOGNGLWtKcExtQVFnY3VtaFc5LVFsS0ZFZkYydVk?oc=5",
+          "note": "智利铜产量复苏预期受挫，铜价预期上行，相关港股铜业概念股受关注。"
         },
         {
           "rank": 10,
-          "title": "永升服务完成收购目标公司100%股权",
-          "href": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUXF4Y0gybFpZNE96TDJWZV9sUFhwOXFMdnk4emcwMVV2TWg0c1VaSnNpaHc1OUpuLUZoNVAtMXJ3N1pDUjVhSG1SOGNzcTdMUFA0WUlTYWpmYUtKSnNaWW1wLUZBUl95WHBkM3hUYkJLMWJFeTk3OGRQT3Zfc2dSTGVCclFoMXFqNnIycg?oc=5",
-          "note": "永升服务公告完成对目标公司全部股权的收购，交易落地后有望扩大其物业管理业务规模。"
+          "title": "12月25日热门中概股多数上涨，京东涨1.34%",
+          "href": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfhprx7364942.shtml",
+          "note": "纳斯达克中国金龙指数收涨2.03%，阿里、拼多多、网易等多数中概股走高。"
         }
       ]
     },
@@ -211,63 +211,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "丰田11月全球销量降7.8%至890,849辆，连续第十个月下滑",
-          "href": "https://www.japantimes.co.jp/business/2026/12/24/toyota-sales-fall-tenth-month/",
-          "note": "中国市场低迷拖累丰田全球销量连续第十个月下降，11月含大发共售出890,849辆。"
+          "title": "日经225指数低开0.20%报60493.36点，韩国股市休市",
+          "href": "https://finance.eastmoney.com/a/202612253963919848.html",
+          "note": "日经225指数开盘下跌0.20%，报60493.36点；韩国股市因节假日休市。"
         },
         {
           "rank": 2,
-          "title": "日经收涨0.7%，台股大涨2.1%，亚洲股市圣诞前夕普涨",
-          "href": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRi1pak9yMGVoV2IzdzB0bjlQUWFtbFJpZm9pOG9rUExNal9VaWhzYXJ6ZlRmQW1acHU3aV9rejBpbWRtbUlQeGJQZ0dVUjdRa3R4Zk5xenZLUjhyMnJBOGJGdGc1cXFfZFJCUE05VDZ5TG9oSmIxek80U01VZlhURVczOEpZUXVEeFFOWmdR?oc=5",
-          "note": "圣诞前夕亚洲主要股指走高，日经225收涨0.7%，台湾加权指数大涨2.1%。"
+          "title": "日经收涨418日元，实体AI带动机器人零部件，日产汽车飙升13%",
+          "href": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZ1Bfd1g2RUgzV1dQX1pISFdjUHRFeGZPQUdyMWgxRkJVbmw0V1BZekJPWVJITTNKVWowQm1fT0xpRUFWODh6dk1ZS2lJOW9qcENJUGd5N3J1VEM1cldXb1JhWnFQbUtGMnBDLXhfcW9Ud0ZXcDNVamZ5RXJERkt2dFZmbWRZNDQ5WG9tXzNKaGkzVUx1eHZTQ1dvRXVqVzdJSDJKN2dXWGdDOHFxU0owSl9LNG5JRUEtRFNIQUlpVQ?oc=5",
+          "note": "日经指数上涨418日元，实体AI概念推升机器人零部件股，日产汽车大涨13%。"
         },
         {
           "rank": 3,
-          "title": "KOSPI连涨两日收报5,246点，机构净买入1.54万亿韩元，现代汽车涨3%",
-          "href": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43QnhZR2pEVG9sZXZSWDVOeHo2ZmFQaWlEaXN5eUc1em55bE9nVl80bVFIMlZSM0sweTM5S3puWEcxeW9pS1pqeEJwUlYwd21ha2k0WHFUbHh2dS1fWVgtUUxQcnVXOHI2UUxXSVpXT2NLUE1aTHc?oc=5",
-          "note": "机构大举买入1.54万亿韩元支撑韩股，KOSPI连续第二日上涨，现代汽车涨3%。"
+          "title": "丰田11月全球销量降7.8%至890849辆，连续第十个月下滑",
+          "href": "https://www.japantimes.co.jp/business/2026/12/24/toyota-sales-fall-tenth-month/",
+          "note": "丰田11月含大发销量同比降7.8%至890849辆，中国市场需求疲软加剧。"
         },
         {
           "rank": 4,
           "title": "外资净卖出超3万亿韩元时，KOSPI几乎必然大跌",
           "href": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9jUHZZS0g0QWF1MmxpeTF4eUtGaHhHZjgwa2FhM0xtNkVSZERuVVRjenltUThXMUVFd2xjVElWMHdJdGhidDlWQ0FaSVUwU1JRdjBoeA?oc=5",
-          "note": "历史数据显示，外资单日净卖出超过3万亿韩元时，KOSPI几乎无一例外出现大幅下挫。"
+          "note": "历史数据显示，外资净卖出超3万亿韩元时，KOSPI几乎无一例外出现大幅下跌。"
         },
         {
           "rank": 5,
-          "title": "SK海力士拟在首尔江南区新建办公楼",
-          "href": "https://en.yna.co.kr/view/AEN20261224008300320",
-          "note": "SK海力士计划在首尔江南区建设新办公楼，扩大其在首都核心区域的办公布局。"
+          "title": "机构资金护盘，KOSPI守住5200点关口",
+          "href": "https://news.google.com/rss/articles/CBMidEFVX3lxTE55aU9sVXBIcGx6YnRGYVRJLW1Wd2hpZHJJSTFfbEtGcTI3ZnBqanllY3NfYnE2UmZWS19lV3RDNEdBU2s3S2Q3Q3FVNUl6djBVcmVXRnFOOUJGQTQ4cFlSdkV6bXl6RERVdDZkbjd1REZXdEFQ?oc=5",
+          "note": "韩国股市收盘时机构投资者入场护盘，KOSPI指数守住5200点整数关口。"
         },
         {
           "rank": 6,
-          "title": "美中同意延长贸易休战六个月，KOSPI微涨0.44%",
-          "href": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRkU5SENJbDEzMVU4anZvamhkT3VfRFM3VFZJX0JHQlVJa3YtRjdaX0NVNnkyRTkybWlVTUZ1WWNqUm5FUHZLUmp3cnVpcGdVUVlMb0wwdElBY1EyeDNfYlNkWmx0dTh5M2s4TlotTXlCTURDZlBSajdGaXFSSnVxYk1hQnNtY0NReDdTTUR3SF9YQTVFS01vcUpxVU53RHhKTEwyOGhsVlI3SEljUUlpTmFZT1gzcmhkN2tDNjZab09nTHZuQmtwOA?oc=5",
-          "note": "美中同意将贸易休战延长六个月，缓解市场担忧，KOSPI收涨0.44%。"
+          "title": "SK海力士拟在首尔江南区新建办公楼",
+          "href": "https://en.yna.co.kr/view/AEN20261224008300320",
+          "note": "SK海力士计划在首尔江南区建设新办公楼，扩大其在首都圈的办公布局。"
         },
         {
           "rank": 7,
-          "title": "日经225反弹418点至60,615点，结束三连跌",
-          "href": "https://news.google.com/rss/articles/CBMidkFVX3lxTE44a081WTRiaUJ2MG5UMmQxNi1ETHpLZFFCTEpMX2dlREFhRFFuQXVJUEU0ejRpSmFINHRkVHhLd0Z1Wjhsa1Y0NWFvajVBblNZV0dVVnREYU13b0J0NkZTMktCbUJMSnJkSjExZTRxUTlvd2ZyeFE?oc=5",
-          "note": "油价下跌与美中贸易休战延长提振市场，日经225反弹418点至60,615点。"
+          "title": "中美同意延长贸易休战六个月，KOSPI微涨0.44%",
+          "href": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRkU5SENJbDEzMVU4anZvamhkT3VfRFM3VFZJX0JHQlVJa3YtRjdaX0NVNnkyRTkybWlVTUZ1WWNqUm5FUHZLUmp3cnVpcGdVUVlMb0wwdElBY1EyeDNfYlNkWmx0dTh5M2s4TlotTXlCTURDZlBSajdGaXFSSnVxYk1hQnNtY0NReDdTTUR3SF9YQTVFS01vcUpxVU53RHhKTEwyOGhsVlI3SEljUUlpTmFZT1gzcmhkN2tDNjZab09nTHZuQmtwOA?oc=5",
+          "note": "中美同意将贸易休战延长六个月，韩国KOSPI指数收盘上涨0.44%。"
         },
         {
           "rank": 8,
-          "title": "年末市场迷雾重重，KOSPI新年高点何在？机构看好二季度后半导体行情",
-          "href": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5SbXBrTnRHbWhXVmtsd2tmajNpMFJ1RVBQUUUtWWZQWHJWcUprMDVORmh1Snh6a003MXVNZmRONWx6R08xbHFQMkpvb1RITHk0SGFDXzA1bEZLVWJNVmVSNmVhcW9iZ0FkU0wzblJ30gFmQVVfeXFMUHNfU2t4dWlMOUhzM1FpUVZ1VVZNcGtJV3FQQkgxTk5MUWwtMllYRGFRaXJSWmdOcDV3VXY4M1BuQzhET3Q3MTlKMk45SDJfakJMOENXWG1jMVdZTUYtRWJ1M0d2NFhn?oc=5",
-          "note": "年末市场方向不明，机构预计半导体板块将在明年二季度后迎来上涨行情。"
+          "title": "KOSPI收报5246点连涨两日，机构买入1.54万亿韩元，现代汽车涨3%",
+          "href": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43QnhZR2pEVG9sZXZSWDVOeHo2ZmFQaWlEaXN5eUc1em55bE9nVl80bVFIMlZSM0sweTM5S3puWEcxeW9pS1pqeEJwUlYwd21ha2k0WHFUbHh2dS1fWVgtUUxQcnVXOHI2UUxXSVpXT2NLUE1aTHc?oc=5",
+          "note": "KOSPI收报5246点连续第二日上涨，机构净买入1.54万亿韩元，现代汽车涨3%。"
         },
         {
           "rank": 9,
-          "title": "KOSPI圣诞前微涨0.44%，KOSDAQ下跌",
-          "href": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0zUTlhMlNGYmFBdFNsUEJxdjVHNzkzekdEQkctd0ZrM1BVSm1JOGNQamRzZEdhVjV4TloyOHNZc1c5em5LODB3azdQQUVOM2M?oc=5",
-          "note": "圣诞假期前KOSPI小幅收涨0.44%，而KOSDAQ指数则出现下跌。"
+          "title": "日产汽车涨12.75%领涨日经225，铠侠控股成交额居首",
+          "href": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLU9EQ3hPMjdxaWtMRDhlM3REWXdFQXVHdmNteFJYdHhjSFpwYmhNN1IzTmN0dEZGWDN0Q0ZTeUQtOWhCX3JYMmlPZS1tenJ4YVNNY2tjd3ozN2NMai16dXJSTWVXTmV3Qzdzbmh5alljUzdZQ1NhVTNYTjluTkhINi1jckFGNzFkVE01cHRQbDEwRGdZTFduUFE3N1A?oc=5",
+          "note": "日产汽车上涨12.75%领涨日经225成分股，铠侠控股位居成交额榜首。"
         },
         {
           "rank": 10,
-          "title": "日产汽车大涨12.75%领涨日经225，铠侠控股成交额居首",
-          "href": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLU9EQ3hPMjdxaWtMRDhlM3REWXdFQXVHdmNteFJYdHhjSFpwYmhNN1IzTmN0dEZGWDN0Q0ZTeUQtOWhCX3JYMmlPZS1tenJ4YVNNY2tjd3ozN2NMai16dXJSTWVXTmV3Qzdzbmh5alljUzdZQ1NhVTNYTjluTkhINi1jckFGNzFkVE01cHRQbDEwRGdZTFduUFE3N1A?oc=5",
-          "note": "日产汽车股价大涨12.75%，成为日经225成分股中涨幅最大者，铠侠控股成交额居首。"
+          "title": "芯片股拖累KOSPI下挫，韩国假日奢侈品消费降温",
+          "href": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5haUtXU2JIS3hyS3hya2dWdlF1Y3JjSHhWTkxQb0xVWVd6ejY5ZlZ3WHQyRHUtLXRrMHJEZE9CUmJiMEFEX2xwS0g3NHdUMkZocmJvNXZFQURMZWxCUk8zNkRIWnM1Zzgw?oc=5",
+          "note": "芯片股领跌导致KOSPI大幅下挫，韩国假日季奢侈品消费随之明显降温。"
         }
       ]
     },
@@ -345,63 +345,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "中国芯片设备进口额创纪录达315亿美元",
-          "href": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-chipmaking-equipment-imports-hit-a-record-usd31-5-billion-us-suppliers-pivot-to-southeast-asia-as-tight-asml-supply-limits-lithography-buys",
-          "note": "前11个月半导体生产设备进口额达315亿美元，创历史新高，凸显扩产与设备国产化并行。"
+          "title": "台积电产能利用率升至97%，2/3/5nm几无余量",
+          "href": "https://finance.eastmoney.com/a/202612253963921766.html",
+          "note": "AI数据中心需求推动，台积电先进制程供不应求，台湾晶圆代工整体利用率超90%。"
         },
         {
           "rank": 2,
-          "title": "出口管制漏洞：中企可在美租用AI GPU",
-          "href": "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub",
-          "note": "美方新规试图封堵漏洞，但中国企业仍可通过在美租用AI GPU获取算力，监管效果存疑。"
+          "title": "特朗普称不会否决芯片管制法案",
+          "href": "https://finance.eastmoney.com/a/202612253963722598.html",
+          "note": "特朗普表示虽有疑虑仍将签署国会一致通过的全面出口管制措施，使其成为法律。"
         },
         {
           "rank": 3,
-          "title": "珂玛科技拟收购沈阳晶润66.69%股权并复牌",
-          "href": "https://finance.eastmoney.com/a/202612243963474641.html",
-          "note": "公司拟以发股、可转债及现金收购半导体石英零部件商沈阳晶润66.69%股权，股票明日复牌。"
+          "title": "中国芯片制造设备进口额创315亿美元纪录",
+          "href": "https://www.techpowerup.com/356105/china-imports-record-usd-31-5-billion-worth-of-chipmaking-tools",
+          "note": "中国半导体厂商持续采购，芯片制造设备进口规模刷新历史高位，达315亿美元。"
         },
         {
           "rank": 4,
-          "title": "光力科技：国产半导体划片设备满产",
-          "href": "https://finance.eastmoney.com/a/202612243963420813.html",
-          "note": "国产半导体机械划片设备满产，航空港厂区2027年一季度完工后规划产能将超现有三倍。"
+          "title": "AI企业寻求最长七年存储芯片长约",
+          "href": "https://www.tomshardware.com/tech-industry/semiconductors/ai-tech-companies-now-seek-up-to-7-year-long-term-memory-supply-agreements-report-says-customers-from-mobile-automotive-industries-also-locking-down-multi-year-contracts-to-secure-memory-chips",
+          "note": "AI及手机、汽车客户锁定多年期合同，以保障存储芯片供应，部分要求延长两年。"
         },
         {
           "rank": 5,
-          "title": "方正科技批量生产1.6T光模块及AI服务器PCB",
-          "href": "https://finance.eastmoney.com/a/202612243963458498.html",
-          "note": "公司已批量生产用于1.6T交换机、光模块及AI服务器的PCB，稼动率较高，2026年产能将提升。"
+          "title": "美新限制下英伟达AI芯片现过剩，二手市场遇冷",
+          "href": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
+          "note": "美国新一轮出口限制后，英伟达AI芯片出现积压，二手服务器买家减少、市场受冲击。"
         },
         {
           "rank": 6,
-          "title": "汇绿生态子公司拟建年产100万支光模块基地三期",
-          "href": "https://finance.eastmoney.com/a/202612243963499427.html",
-          "note": "控股子公司钧恒科技与鄂州临空经济区签约，投建年产100万支光模块生产基地三期项目。"
+          "title": "“大空头”伯里清仓英伟达看涨期权后转多博通",
+          "href": "https://finance.eastmoney.com/a/202612243963688770.html",
+          "note": "伯里披露已买入博通普通股及长期看涨期权，持仓规模可观但尚未达到目标仓位。"
         },
         {
           "rank": 7,
-          "title": "行云科技签订3.52亿元算力服务器销售合同",
-          "href": "https://finance.eastmoney.com/a/202612243963569163.html",
-          "note": "公司与VJ客户签署3.52亿元含税服务器销售合同，设备已全部交付，已收预付款7042万元。"
+          "title": "AI硅光集成芯片龙头羲禾科技今日科创板上市",
+          "href": "https://finance.eastmoney.com/a/202612253963737327.html",
+          "note": "羲禾科技（688815.SH）专注硅光集成芯片，产品速率覆盖400G至1.6T。"
         },
         {
           "rank": 8,
-          "title": "万向钱潮：2026年机器人业务营收占比不超1%",
-          "href": "https://finance.eastmoney.com/a/202612243963503837.html",
-          "note": "公司称机器人零部件为战略方向，多种专用轴承已配套，但2026年机器人业务营收占比预计不超1%。"
+          "title": "行云科技签3.52亿元算力服务器销售合同",
+          "href": "https://finance.eastmoney.com/a/202612243963681377.html",
+          "note": "行云科技（300209.SZ）与VJ客户签约，含税总额3.52亿元，设备已全部交付。"
         },
         {
           "rank": 9,
-          "title": "11月算力中心用电指数276.7 同比增22.3%",
-          "href": "https://finance.eastmoney.com/a/202612243963445444.html",
-          "note": "中电联数据显示11月算力中心用电指数276.7，同比增长22.3%，反映算力需求持续扩张。"
+          "title": "人形机器人企业加力推动场景验证",
+          "href": "https://finance.eastmoney.com/a/202612253963702962.html",
+          "note": "上半年我国人形机器人整机产量超4万台，全年有望突破10万台，产业链热度抬升。"
         },
         {
           "rank": 10,
-          "title": "茉莉奶白联合优必选开设具身智能机器人茶饮旗舰店",
-          "href": "https://finance.eastmoney.com/a/202612243963429713.html",
-          "note": "双方打造的全球首家具身智能机器人茶饮旗舰店12月28日开业，覆盖迎宾、点单等场景。"
+          "title": "优必选跨界卖奶茶，CFO详解商业化新布局",
+          "href": "https://finance.eastmoney.com/a/202612243963676180.html",
+          "note": "优必选与茉莉奶白合建具身智能机器人茶饮旗舰店，12月28日开业，机器人承担多环节工作。"
         }
       ]
     },
@@ -412,63 +412,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "中国人保150亿元定增落地，财政部全额认购",
-          "href": "https://wallstreetcn.com/livenews/3220461",
-          "note": "中国人保向财政部发行19.95亿股，发行价7.52元/股，募资150亿元，财政部以现金全额认购。"
+          "title": "潘功胜与吴清会谈：优化中央汇金类“平准基金”功能",
+          "href": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeDZHTVFram9ZQlJsRVowVGhsU2xtNzFRZHdxcHBwYXhNNnZ1MXdBZElMVVM1aGJ3STVpaTU3MUw5dGJmVW50NHJxdGVmeWtOdDc3a29JcVBXWFZrRTJTM2FoakxiQUVwbTJ4c1d2WjZEVUJuTDB6VDA3bVhma040MGJmSHA1d1My?oc=5",
+          "note": "双方就用好支持资本市场两项工具、完善稳市机制及债券市场互联互通协同监管等议题交换意见。"
         },
         {
           "rank": 2,
-          "title": "美国4周期国库券中标收益率4.165%，投标倍数2.89倍",
-          "href": "https://finance.eastmoney.com/a/202612243963678976.html",
-          "note": "美国财政部同日发行8周期国库券，中标收益率4.295%，投标倍数3.07倍，需求整体稳健。"
+          "title": "东京12月核心CPI涨3.1%，日本央行料续行加息",
+          "href": "https://finance.eastmoney.com/a/202612253963951440.html",
+          "note": "东京剔除生鲜食品CPI同比涨3.1%，为2025年6月以来最大涨幅，略低于预期3.2%。"
         },
         {
           "rank": 3,
-          "title": "欧洲央行新掌门释放信号：支持渐进加息",
-          "href": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1jX1RZdVJsbXF5bVA5V1I2OFp5VjBjd09xaFl6RlNDTXZZbDVqSmxzU0hHQkU5TldaWmxkWTNUTjV0NFpobFcySg?oc=5",
-          "note": "欧洲央行新任行长表态支持渐进加息，并称必要时将果断出手遏制通胀。"
+          "title": "美联储观察：明年1月加息25个基点概率85%",
+          "href": "https://finance.eastmoney.com/a/202612253963736190.html",
+          "note": "CME数据显示1月维持利率不变概率仅15%；到3月累计加息50个基点概率达62.4%。"
         },
         {
           "rank": 4,
-          "title": "欧洲央行管委斯图纳拉斯：下次会议大概率暂停加息",
-          "href": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbm5hRWtJMGhRYkE5VjY4WFVud3R2T1lrS3h0SS1fVm14eXo4LURxNXhpUlRlRkcyLXBER2RUc1lOMnJjUl92WmI1b3VXOHcyYTdGOEdyTlprTzNfLXdEOE9NV29IZUFXaDJ3Q3hkcWVPbDBldVRENk9SQnJfQmhqZXRLTkJYTlpla1lwVQ?oc=5",
-          "note": "欧洲央行管委斯图纳拉斯预计下次货币政策会议大概率按兵不动，暂停加息。"
+          "title": "美11月核心PCE上涨，美联储明年或再加息",
+          "href": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBpNU9Delo5bGVLMDVCQXRtWUk2YjdMMkM0a0JDeFFPY2xEeWs1ZHpTZnhhNmZGSlZZc3BrOFpITnNpQy01VDg3Rl80N05VVTRjckJEV0Qtbl9LVkRFbVJ6ONIBZkFVX3lxTE1rRTJaTUpZb29hUnMxbGViV2NlQkszal80aV85NU1ERkJsN3U0UVpid1lWY0tpVW9mTGZXaVlvR0d1WERheTg1UlBiUGh0djMyUTY0ZDJxRHJYS3pEUEFHanJubU9wQQ?oc=5",
+          "note": "美国11月核心PCE通胀回升，市场对美联储明年继续加息的预期升温。"
         },
         {
           "rank": 5,
-          "title": "日本央行行长：AI动向是决定加息时机与速度的重要变量",
-          "href": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMVNod0FnR0ExbGFkNG01T29jNG42LUltMG1BYVpxRnAyZFUzUmVZa3V3bUptclBqdC1rOXFQdldHOE1GRktqOFZKSlM3aUcyQmM2NVpQd25aZ3BQbk1FLXkwUjdnTUhKcDBVQ0EtY1NxaVgtTExzYlllN1BaM1IyREc3SG1XVzN3Tkx6Uw?oc=5",
-          "note": "植田和男在经团联会议上表示，人工智能发展动向将影响日本央行加息时机与节奏。"
+          "title": "金价势将连续第三周下跌，受美联储加息担忧拖累",
+          "href": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9EX3c2NW5ybTFQMDdnaVhZRWo0c1JCaEFrR3lyM1JtWVhBY0dBSXJUdEZtZFoxZjU2WDMzSkNFWGpPNzZqNDRnWXpndGlrcERMaG1zdkprak1pbTQxSkJlYS16R0VIV2xKaFl5NElSQm94THhXVnUw?oc=5",
+          "note": "美联储加息预期升温压制贵金属，国际金价料录得连续第三周下跌。"
         },
         {
           "rank": 6,
-          "title": "日本央行加息，政策分歧与人事变动增添变数",
-          "href": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5XX2IzNktIZXJCSU0tbVVEVXZUdHRvbnpyQVo2U3NzZDNmcTU2M0hOSUlNVG9lRXdIVjdnOVNhNGtabVdkVUpVdWtkTFgxQzJEMkQ4?oc=5",
-          "note": "日本央行推进加息之际，内部政策分歧与人事变动令后续路径不确定性上升。"
+          "title": "华尔街对2027年分歧创金融危机以来次高",
+          "href": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBhREFHRHQxcm95SF9Mb2tyaUxLcE1IZFVETk5ya2JpcW45NnZsOGsxLTFPMmM0eEROa0wzcmpkTndCRlVhdmxpRzJsVGUzZGJJVnZHVGtXQ3Z0bHpfRDA4RXo1TGRlVFdlMFV6WThfc0o?oc=5",
+          "note": "美联储政策路径与AI资本支出成最大变数，华尔街对2027年前景分歧加剧。"
         },
         {
           "rank": 7,
-          "title": "关键通胀数据爆表，美联储加息恐“马不停蹄”",
-          "href": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZFMxbjlwMUxGNGtZQWtmVV9nWl9tMW5oWm1JbVo3dWVPU0ZmMTdIWEZ4OXVaT0JfQVRibjhhdi1KaTFZckVueGR0QnhGYzAyUGpUYWFabG5DNW9aUFpMdzdrU1BBTTNzRjhaTUlLQlRoZl9ydDltV3BkRUNnRU44Nl9FWktaUjVNcDEzQg?oc=5",
-          "note": "美国关键通胀指标超预期，市场担忧美联储加息节奏难以放缓。"
+          "title": "美联储维持大型银行附加资本要求至2027年底",
+          "href": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+          "note": "美联储宣布最大最复杂银行的附加资本要求维持2026年水平，直至新规生效。"
         },
         {
           "rank": 8,
-          "title": "美元逼近21个月高位却涨不动了",
-          "href": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8xUDBsRm1LWVdXT2tDdTdITTFTR0lsRmxqRXhELURieTJoVWFDaF9VRkZxamw3LV9MRnlTRGt2Q2NlRWN2Z09scnd1SzgzVzhMcm02V0JuaDFMUQ?oc=5",
-          "note": "美元指数逼近21个月高位后涨势停滞，除美联储加息预期外，市场另有隐忧。"
+          "title": "特朗普抨击美联储是加息“最大问题”而非中国",
+          "href": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUXU0QkIxOUlNMnhzLWNVck9QM2FhLTM4WDRtcVRmWklQQXZIZDROd3Y2ZHVEaC1nZkxyaDFTZW4wWFdEeV9jLURYUldWdWo4M1pnbDUzY0pmaGxOR0FLUW1vRFJLSTB1OHhiRnlhWVhUZjZYVkFSWWthTU5QOWJWQ09TdERaMEFQSmZGMmFxWHpaRjAzR2NpRTJpOGlCMEtD?oc=5",
+          "note": "特朗普将加息归咎于美联储而非中国，再度施压货币政策立场。"
         },
         {
           "rank": 9,
-          "title": "俄罗斯央行黄金和外汇储备降至6825亿美元",
-          "href": "https://finance.eastmoney.com/a/202612243963586110.html",
-          "note": "截至12月18日当周，俄罗斯央行黄金和外汇储备为6825亿美元，前值6987亿美元。"
+          "title": "日本央行公布第25轮“债券市场小组”会议纪要",
+          "href": "https://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+          "note": "日本央行披露12月7日至8日债券市场小组会议纪要，涉及国债市场运作讨论。"
         },
         {
           "rank": 10,
-          "title": "财政部、工信部印发新能源汽车政府采购需求标准（2026年版）",
-          "href": "https://finance.eastmoney.com/a/202612243963536662.html",
-          "note": "财政部办公厅与工信部办公厅联合印发2026年版新能源汽车政府采购需求标准。"
+          "title": "植田和男在经团联会议发表演讲谈AI与日本经济",
+          "href": "https://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
+          "note": "日本央行行长植田和男就人工智能与日本经济议题向经团联议员发表演讲。"
         }
       ]
     },
@@ -479,63 +479,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "美元指数跌破105关口，日内跌0.31%",
-          "href": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5RUGEteVZoQmFzZ1Q1THBoMURmdFBvMlAyRERsSFpEX1VraVlOZmNRbkpmdUU2bHlGdFgzbTR1VGpwNjRObFU2dGlLN2JDTHc?oc=5",
-          "note": "美元指数失守105关口，日内跌幅0.31%，反映假期交投清淡下美元走软。"
+          "title": "十年期美债收益率升至20多年高位",
+          "href": "https://news.google.com/rss/articles/CBMic0FVX3lxTE00WldvanFjQmdLZUF3T3JfcXFyMkQ5TDdGVHR6aFFQaWREaVhvRlVWQ3hWUU9fWVZfeFJXTm9uaVVKUkFPYlFmMVhSVGt2cHVjWGdCSHdJdzdiUFB4QWo3blBaSDR5VFk2bVBpZmpNdU0zNjQ?oc=5",
+          "note": "长端美债收益率创多年新高，全球无风险利率与资本成本线同步抬升。"
         },
         {
           "rank": 2,
-          "title": "2026年人民币汇率升超4%，跨境卖家利润承压",
-          "href": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9oanVwSVN2blBBUUZERXQtcTZPcGI4ZXQ4M1lfWHpOMzlYbEJsSHJOeEl0LWlOWjZJWmc0YVNBaGt0dnU3M2RzSjZTS0VBT3JP?oc=5",
-          "note": "人民币年内升值超4%，跨境卖家结汇收入缩水，需通过锁汇与定价守住利润。"
+          "title": "ICE美元指数周四纽约尾盘跌0.24%",
+          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OdFQwODVibmc1UDN1UTRMalVBOUgtV3FRN2RGVXdXZWpiMUJqYW1UbnBqY3hOUHowRE5jeFNOXzZ0M1NSVlFuY2RFUGVWdUxOWGp6eVpacXpJa2JtU1JNckxn?oc=5",
+          "note": "美元指数尾盘走弱，本周累计下跌0.17%，假期交投清淡下波动有限。"
         },
         {
           "rank": 3,
-          "title": "交易商协会整治债市乱象，机构承诺杜绝干预发行定价",
-          "href": "https://news.google.com/rss/articles/CBMieEFVX3lxTE51eUVoSGhGWGpJME9ORFFYQml3ZmY4Vk9GTVBtQVlKaW80MWlXQ0lxVVJMR2RvY1hod0xPUDBQRFNWU1VIdl9TZmRCSUJRRGNLUUx5Z2V3TTBWbjQ4YlBVaWZjYXJkNzNNdFRLSnVud2ZuNEVDSTd2ZQ?oc=5",
-          "note": "交易商协会开会整治债市乱象，与会机构承诺杜绝干预发行定价，强化一级市场约束。"
+          "title": "债市展望：利率1.5%关口拉锯、信用分化加剧",
+          "href": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTWFQRU45d1lYWVdHWnJmRDF3OWl1SnA1VG5LcTZMb2JxcGwxUUNKVks4emU1WFgxbUx6ZGJnc2ZxRHVVTkg1SjRnMU1uTHhsa1NfR3BsLTdYa1BrSUtIY1VlNTJvd0NVRm0xS1V4M1g2cHJuVDlUOFBNby16RUdlcXAtMA?oc=5",
+          "note": "利率在1.5%关口反复争夺，信用债资质分化持续，机构提示结构性机会。"
         },
         {
           "rank": 4,
-          "title": "美元兑日元逼近162，干预风险与加息预期升温",
-          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9xRGpWX090WXk5ZFRFc2oxdU11Zi1DYXhMRGctNDl0VExvN2F0c3BNMWhJRGluNnN6Y09oT25yLUFVSmVzNW0tQ0p2VDZBbzNFY3RMU0NkeFZjTjZudjRZbkdR?oc=5",
-          "note": "美元兑日元逼近162关口，日本干预风险与美联储加息预期同步升温，日元承压。"
+          "title": "日本下财年国债散户发行规模增逾一倍",
+          "href": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9IVVczQVo0d1lLRXM4TVl1UWszakxoZXg0MzU1TzVHekZWc2pqckI1TWYxckRQT2l2V3doNmpoUTh4ZjNySXJMbQ?oc=5",
+          "note": "日本扩大面向散户的国债发行规模逾一倍，以分担财政融资压力。"
         },
         {
           "rank": 5,
-          "title": "债市收盘：尾盘调整明显，10年期国债收益率回调超1bp",
+          "title": "债市尾盘调整，10年期国债收益率回调超1bp",
           "href": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE15WGE3SmNTLXF4NXU2dkJxdUhVQ2xpOW9mZVF5bmtNamY2NWE2UV9vazRsZWVRY2FBaUpVcEJfeHdMNHJqbjlDZw?oc=5",
-          "note": "债市尾盘明显调整，10年期国债收益率回调超1bp，短端与长端同步走弱。"
+          "note": "尾盘卖压明显，10年期国债收益率上行逾1个基点，短端相对抗跌。"
         },
         {
           "rank": 6,
-          "title": "国际清算银行：稳定币推高美元汇率、压低短期美债收益率",
-          "href": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE03OEVhRktGekFyVVNMbFFneWVxcFh1QlVaQ3kwaDdJUlpXcjJ5TmNtMVZod21FQ0FsanM0UlBsckhqMU1PTHAwTg?oc=5",
-          "note": "国际清算银行研究显示，稳定币需求推高美元汇率并压低短期美债收益率。"
+          "title": "2026年人民币汇率升超4%，跨境卖家利润承压",
+          "href": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9oanVwSVN2blBBUUZERXQtcTZPcGI4ZXQ4M1lfWHpOMzlYbEJsSHJOeEl0LWlOWjZJWmc0YVNBaGt0dnU3M2RzSjZTS0VBT3JP?oc=5",
+          "note": "人民币年内升值逾4%，出口卖家结汇收益缩水，需加强汇率对冲。"
         },
         {
           "rank": 7,
-          "title": "美元指数假期交投清淡走软至106.25附近，核心PCE降温",
-          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nbk44cDJaQkdtTDZnbU1INEQxRm1BeUNpVS13eHdIcXN0OUpfVlg2eDRYNGVyRnRWZU5Gb2huYXdzQVpxX3lWZnhuODBka0VnYzZoUndidVluR2pmZ2YyRU1R?oc=5",
-          "note": "核心PCE降温叠加假期交投清淡，美元指数走软至106.25附近。"
+          "title": "交易商协会整治债市乱象，机构承诺不干预定价",
+          "href": "https://news.google.com/rss/articles/CBMieEFVX3lxTE51eUVoSGhGWGpJME9ORFFYQml3ZmY4Vk9GTVBtQVlKaW80MWlXQ0lxVVJMR2RvY1hod0xPUDBQRFNWU1VIdl9TZmRCSUJRRGNLUUx5Z2V3TTBWbjQ4YlBVaWZjYXJkNzNNdFRLSnVud2ZuNEVDSTd2ZQ?oc=5",
+          "note": "与会机构承诺杜绝干预发行定价，债市一级市场秩序监管趋严。"
         },
         {
           "rank": 8,
-          "title": "日本拟将2027财年个人国债发行增至15.5万亿日元",
-          "href": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE11TnNrWWY5MHVDWU0yOWFFYnc5emJhUUNPVGxlWnF4ZXJRMFhVajZSODFGS1ZTWFE0RUlrV04wV05LSXVYLU43dTdXNlhYcGtCZTdQalhfN2w?oc=5",
-          "note": "日本计划将2027财年个人国债发行规模增至15.5万亿日元，规模增逾一倍以分担融资压力。"
+          "title": "美元兑日元逼近162，干预风险升温",
+          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9xRGpWX090WXk5ZFRFc2oxdU11Zi1DYXhMRGctNDl0VExvN2F0c3BNMWhJRGluNnN6Y09oT25yLUFVSmVzNW0tQ0p2VDZBbzNFY3RMU0NkeFZjTjZudjRZbkdR?oc=5",
+          "note": "日元逼近162关口，日本干预预期与美联储加息预期同时升温。"
         },
         {
           "rank": 9,
-          "title": "人民币汇率升值节奏或将放缓",
-          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0zc2tqR3ZYZjFCVm1LUDJyUlM5Q0JkX2M3Um12OXAtNmR5Sk1XWXB4MVBGVDBWbXk4RmY2RHg2NVFoRG01a2xHNU1jck5qUkZ2S0hwcWZTWks5dUl6V3lseWpB?oc=5",
-          "note": "宏观点评认为人民币升值节奏或放缓，出口与结汇需求变化将影响后续走势。"
+          "title": "债券“南向通”拓展至澳门市场",
+          "href": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5sQ09PUTdwVUxnTFhoaS04S0Q3ZHBxV2dZMU5aOUNDcUxnZjVsRjhleUFJVmVnaUd0UV9xaFZRT2k2VnpENi1FUGE3MUtmbjQ4c29Wcm0yemJjNVE4WVE?oc=5",
+          "note": "债券南向通覆盖范围扩至澳门，债市对外开放再进一步。"
         },
         {
           "rank": 10,
-          "title": "日本创纪录预算未引爆债市，财政平衡术面临长期考验",
-          "href": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4wdVd6NmNCVHo5SDdTZHh6NnVQV2xMRDJXb0VGazdsd0JaLTl6T3hOT0NhZlhHaXM1VWdwREFtc0xGbk1LM3BHN0VwT284Wkk?oc=5",
-          "note": "日本创纪录预算未引发债市抛售，但财政平衡的可持续性仍面临长期考验。"
+          "title": "美元指数走软至106.25附近，核心PCE降温",
+          "href": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nbk44cDJaQkdtTDZnbU1INEQxRm1BeUNpVS13eHdIcXN0OUpfVlg2eDRYNGVyRnRWZU5Gb2huYXdzQVpxX3lWZnhuODBka0VnYzZoUndidVluR2pmZ2YyRU1R?oc=5",
+          "note": "核心PCE通胀降温，美元指数假期交投清淡中回落至106.25附近。"
         }
       ]
     },
@@ -546,63 +546,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "英美资源智利Los Bronces铜矿再停产15天",
-          "href": "https://wallstreetcn.com/livenews/3220507",
-          "note": "因监管要求落实安全措施，该矿继融雪致水控超载泄漏后继续停产，或影响铜供应。"
+          "title": "黄金全年累跌15.5%，2027年能否迎来转机",
+          "href": "https://finance.eastmoney.com/a/202612243963583768.html",
+          "note": "金价年内自5598美元高点跌至3426美元，最大回撤38.8%，假期前获利了结情绪升温。"
         },
         {
           "rank": 2,
-          "title": "LME再下调铝合约升水上限至0.25%",
-          "href": "https://finance.eastmoney.com/a/202612243963679392.html",
-          "note": "铝市场异常持续，LME将Tom-Next每日现货升水上限与空头延期交割上限均减半并立即生效。"
+          "title": "WTI原油结算价报80.93美元，布油涨至90.8美元",
+          "href": "https://finance.eastmoney.com/a/202612253963708259.html",
+          "note": "WTI原油结算价跌0.44%至80.93美元/桶，布伦特原油涨0.17%至90.8美元/桶。"
         },
         {
           "rank": 3,
-          "title": "LME一个月内第四次出手应对铝逼仓",
-          "href": "https://wallstreetcn.com/livenews/3220504",
-          "note": "LME将铝现货溢价上限及递延交割机制再降50%，并称必要时可能采取进一步行动。"
+          "title": "智利铜矿停产提振，伦铜创10月以来最佳单周表现",
+          "href": "https://wallstreetcn.com/livenews/3220532",
+          "note": "英美资源延长智利铜矿停产，LME三个月期铜涨1.1%至12061美元/吨，录得10月来最大周涨幅。"
         },
         {
           "rank": 4,
-          "title": "夜盘焦煤收跌约2.8% 合成橡胶涨约3%",
-          "href": "https://wallstreetcn.com/livenews/3220502",
-          "note": "低硫燃油跌约2.7%、焦炭跌约1.7%、铁矿石跌约0.4%，合成橡胶逆势收涨约3%。"
+          "title": "LME金属期货收盘多数上涨，期锡涨987美元",
+          "href": "https://finance.eastmoney.com/a/202612253963705950.html",
+          "note": "三月期锌报3659美元、期锡报42033美元、期镍报14976美元，多数金属收涨。"
         },
         {
           "rank": 5,
-          "title": "美拟13年内向欧洲售450亿美元液化天然气",
-          "href": "https://finance.eastmoney.com/a/202612243963638926.html",
-          "note": "美驻比利时大使称此举旨在填补欧盟停止采购俄罗斯液化天然气后的供应缺口。"
+          "title": "CBOT农产品期货全线下跌，大豆跌0.64%",
+          "href": "https://finance.eastmoney.com/a/202612253963716872.html",
+          "note": "大豆报1276美分/蒲式耳，玉米跌0.22%报446美分，小麦跌0.63%报549.75美分。"
         },
         {
           "rank": 6,
-          "title": "福德士河与中国矿产资源集团完成铁矿石合同谈判",
-          "href": "https://finance.eastmoney.com/a/202612243963611417.html",
-          "note": "2027财年发货量指引维持1.97亿至2.07亿吨，赤铁矿C1现金成本与资本开支指引亦保持。"
+          "title": "ICE农产品期货全线下跌，棉花跌1.31%",
+          "href": "https://finance.eastmoney.com/a/202612253963717316.html",
+          "note": "原糖跌1.08%报17.48美分/磅，棉花报88.28美分，可可报5700美元/吨。"
         },
         {
           "rank": 7,
-          "title": "俄罗斯央行黄金外汇储备降至6825亿美元",
-          "href": "https://finance.eastmoney.com/a/202612243963586110.html",
-          "note": "截至12月18日当周储备为6825亿美元，较前值6987亿美元明显回落。"
+          "title": "本周芝加哥玉米、豆粕涨超1%，饲育牛累涨超3.8%",
+          "href": "https://wallstreetcn.com/livenews/3220573",
+          "note": "CBOT玉米周涨1.08%报4.46美元/蒲式耳，小麦微跌0.14%，棉花周跌超3.8%。"
         },
         {
           "rank": 8,
-          "title": "欧洲天然气价格一度下跌5.1%",
-          "href": "https://finance.eastmoney.com/a/202612243963545785.html",
-          "note": "欧洲天然气价格盘中一度跌5.1%至每兆瓦时63.12欧元，显示需求端压力缓解。"
+          "title": "国内贵金属及原油夜盘收盘，沪银大涨2.47%",
+          "href": "https://finance.eastmoney.com/a/202612253963708063.html",
+          "note": "沪银涨2.47%、沪金涨0.53%，上期所原油期货夜盘跌0.72%至568.60元/桶。"
         },
         {
           "rank": 9,
-          "title": "嘉能可CEO对2027年与力拓交易持开放态度",
-          "href": "https://www.mining.com/glencore-ceo-keeps-door-open-to-a-deal-with-rio-tinto-in-2027/",
-          "note": "铜扩张与刚果股权出售受关注，公司大宗商品交易利润有望接近创纪录水平。"
+          "title": "布油基金年内涨超107%，黄金ETF跌超16%",
+          "href": "https://wallstreetcn.com/livenews/3220552",
+          "note": "美股房地产ETF收涨1.15%领跑大类资产，布油基金年内涨超107%，黄金ETF跌超16%。"
         },
         {
           "rank": 10,
-          "title": "美天然气期货跌5% 暖冬预期压制取暖需求",
-          "href": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdkdXbm80VDFfMVNMM3I1Ym5QeHFMUmI4aWU3SWlHVVhDZ2pJdkZBVnZGQVZ1SzlxXzdIYWFWT18tMlFOZUdWOWd6dmFFVWcwX25RZ1dUckRGamdkcndwYWJXSXFyb3V2VUhBdW5ZWE9VRU9rN0lWSm1BekxPemxBMXM5bi1PV2RqRDFhRVJsLWFFTG9FUmF0V1hyY0syeUp6b2t6VUlqT0Y3R0k?oc=5",
-          "note": "美国天然气期货因天气转暖预期削弱取暖需求而下跌5%，供应增长或超需求。"
+          "title": "乌拉圭国家石油公司Ancap就海上勘探禁令上诉",
+          "href": "https://wallstreetcn.com/livenews/3220559",
+          "note": "Ancap针对暂停乌拉圭海域海上油气勘探的法院临时禁令提起上诉，主张延续二十余年勘探政策。"
         }
       ]
     },
@@ -613,63 +613,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "中美同意将贸易休战延长六个月",
-          "href": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o",
-          "note": "休战延期之际，特朗普正考虑收紧对华芯片限制，北京对此表示批评。"
+          "title": "特朗普签署文件对无烟煤进口征收100%关税",
+          "href": "https://wallstreetcn.com/livenews/3220637",
+          "note": "美国对无烟煤进口加征100%关税，特朗普称此举将推动本国煤矿业繁荣。"
         },
         {
           "rank": 2,
-          "title": "土耳其弃S-400换F-35，俄军火市场受挫",
-          "href": "https://www.aljazeera.com/news/2026/12/24/turkiye-drops-s-400s-for-f-35s-is-russia-losing-the-global-arms-market?traffic_source=rss",
-          "note": "安卡拉接近重返F-35项目，前提是放弃俄制防空系统，或削弱俄全球军售地位。"
+          "title": "特朗普将批准限制中国获取先进AI芯片",
+          "href": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+          "note": "特朗普表示不会否决国会通过的限制法案，中国获取先进AI芯片将受更严管控。"
         },
         {
           "rank": 3,
-          "title": "马斯克证实乌克兰星链降速",
-          "href": "https://www.aljazeera.com/news/2026/12/24/musk-confirms-ukraine-starlink-slowdown-did-kyiv-breach-spacex-contract?traffic_source=rss",
-          "note": "SpaceX称乌方将星链用于军事无人机违反和平用途政策，基辅或面临合同争议。"
+          "title": "特朗普称鲁比奥频繁与古巴接触",
+          "href": "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss",
+          "note": "特朗普称古巴为“失败国家”，未排除寻求政权更迭，美古关系走向受关注。"
         },
         {
           "rank": 4,
-          "title": "伊朗称击落第60架美军MQ-9无人机",
-          "href": "https://wallstreetcn.com/livenews/3220486",
-          "note": "革命卫队称在南部贾斯克以南摧毁一架美军MQ-9，并宣布累计击落达60架。"
+          "title": "美伊就霍尔木兹海峡油轮触雷说法交锋",
+          "href": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss",
+          "note": "伊朗称两天内14艘油轮在霍尔木兹海峡附近触雷，美方指其说法不实，航道风险升温。"
         },
         {
           "rank": 5,
-          "title": "美国防部发布2026年网络战略摘要",
-          "href": "https://wallstreetcn.com/livenews/3220496",
-          "note": "战略称AI与前沿模型加速网络威胁，将降低无成果的盟友网络合作优先级。"
+          "title": "特朗普：中东基地仅轻微受损，油价将继续走低",
+          "href": "https://wallstreetcn.com/livenews/3220627",
+          "note": "特朗普称中东美军基地仅轻微受损，预计油价续跌，并称将助乌克兰获得爱国者导弹。"
         },
         {
           "rank": 6,
-          "title": "特朗普政府拟废除甲烷排放限制规则",
-          "href": "https://www.theguardian.com/us-news/2026/dec/24/trump-administration-methane-rules",
-          "note": "EPA提议取消拜登时期的甲烷“超级排放者”计划，或影响油气行业监管成本。"
+          "title": "伊朗总统与马克龙通话否认网络攻击指控",
+          "href": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss",
+          "note": "马克龙敦促德黑兰停止敌对行动，巴黎指革命卫队入侵超市冰箱系统，伊方否认。"
         },
         {
           "rank": 7,
-          "title": "特朗普签署农业法案，SNAP削减推迟",
-          "href": "https://www.theguardian.com/us-news/2026/dec/24/trump-farm-bill",
-          "note": "新法旨在稳固农民与低收入家庭联邦安全网，同时延后食品援助削减。"
+          "title": "利比亚东部指挥官将兵权移交其子",
+          "href": "https://www.aljazeera.com/video/newsfeed/2026/12/24/25-12-clip-libya-khalifa-haftar-saddam-haftar?traffic_source=rss",
+          "note": "哈夫塔尔将东部武装部队指挥权交给儿子萨达姆，被视为权力世袭的接班布局。"
         },
         {
           "rank": 8,
-          "title": "伊朗为何对伊拉克发难",
-          "href": "https://www.aljazeera.com/features/2026/12/24/from-shareholder-to-mere-neighbour-why-iran-is-lashing-out-at-iraq?traffic_source=rss",
-          "note": "伊拉克推动限制伊朗影响力并深化对美关系，专家警告或使伊拉克成直接战场。"
+          "title": "圣诞夜风暴致美国航班混乱并发布洪水预警",
+          "href": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o",
+          "note": "圣诞夜风暴扰乱美国航空出行，美加沿海多地发布洪水预警，交通受阻。"
         },
         {
           "rank": 9,
-          "title": "欧盟与以色列同意重置关系",
-          "href": "https://www.aljazeera.com/news/2026/12/24/eu-israel-reset-roadmap-what-to-know?traffic_source=rss",
-          "note": "内塔尼亚胡时期欧以关系急剧恶化，双方在艾森科特任内寻求修复双边纽带。"
+          "title": "特朗普将签署出口管制法案，细节由其决定",
+          "href": "https://wallstreetcn.com/livenews/3220603",
+          "note": "特朗普称将签署出口管制法案，但部分执行细节取决于其本人，政策弹性受关注。"
         },
         {
           "rank": 10,
-          "title": "叙利亚大马士革汽车爆炸致2死数伤",
-          "href": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss",
-          "note": "叙内安部队称爆炸发生在大马士革梅泽区一辆出租车内，造成两人死亡、多人受伤。"
+          "title": "特朗普警告伊朗若不守规矩将难以为继",
+          "href": "https://wallstreetcn.com/livenews/3220599",
+          "note": "特朗普称美国掌控伊朗一切，警告德黑兰若不守规矩将难以长久，地区紧张加剧。"
         }
       ]
     },
@@ -680,63 +680,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "美联储1月加息25基点概率88%",
-          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
-          "note": "Polymarket显示1月加息25基点概率88%，不变12%，50基点以上仅1.1%，24小时成交71.4万美元。"
+          "title": "Trump out as President before 2027?",
+          "href": "https://polymarket.com/event/trump-out-as-president-before-2027",
+          "note": "Yes 0.2%；24h成交 $596K"
         },
         {
           "rank": 2,
-          "title": "美联储3月加息25基点概率62%",
-          "href": "https://polymarket.com/event/fed-decision-in-march-2027",
-          "note": "3月加息25基点概率62%，不变34%，降息25基点仅3.2%，24小时成交11.6万美元。"
+          "title": "Fed Decision in January?",
+          "href": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+          "note": "25 bps increase 88%；No change 12%；50+ bps increase 0.9%；24h成交 $522K"
         },
         {
           "rank": 3,
-          "title": "美国2026年底前衰退概率仅0.6%",
-          "href": "https://polymarket.com/event/us-recession-by-end-of-2026",
-          "note": "市场仅给0.6%概率押注美国2026年底前陷入衰退，24小时成交9万美元，衰退担忧明显降温。"
+          "title": "Venezuela leader end of 2026?",
+          "href": "https://polymarket.com/event/venezuela-leader-end-of-2026",
+          "note": "Nicolás Maduro 99%；Delcy Rodríguez 0.4%；Edmundo González 0.1%；24h成交 $262K"
         },
         {
           "rank": 4,
-          "title": "2026年底最佳AI模型：OpenAI 83%",
-          "href": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
-          "note": "OpenAI以83%概率领先2026年底最佳AI模型，Anthropic 8.5%、谷歌8.2%，24小时成交15.6万美元。"
+          "title": "Will the U.S. invade Iran before 2027?",
+          "href": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
+          "note": "Yes 0.5%；24h成交 $215K"
         },
         {
           "rank": 5,
-          "title": "2028年前AI公司违约：Nscale 28%",
-          "href": "https://polymarket.com/event/which-ai-companies-default-before-2028",
-          "note": "Nscale违约概率28%居首，CoreWeave 20%、Lambda 18%，24小时成交11.3万美元，AI算力融资风险受关注。"
+          "title": "US-Iran effective ceasefire continues through...?",
+          "href": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+          "note": "December 22, 2026 99%；December 25, 2026 97%；December 31, 2026 84%；24h成交 $201K"
         },
         {
           "rank": 6,
-          "title": "2027年1月H100均价超1.50美元概率99%",
-          "href": "https://polymarket.com/event/h100-average-rental-price-in-january-2027",
-          "note": "H100均价超1.50美元概率99%，超2.10美元96%，超2.30美元90%，24小时成交12.1万美元。"
+          "title": "US military action against Cuba by...?",
+          "href": "https://polymarket.com/event/us-strike-on-cuba-by",
+          "note": "December 31 7.8%；24h成交 $198K"
         },
         {
           "rank": 7,
-          "title": "2027年3月B200均价超3.50美元概率97%",
-          "href": "https://polymarket.com/event/b200-average-rental-price-in-march-2027",
-          "note": "B200均价超3.50美元概率97%，超6.00美元88%，超6.50美元80%，24小时成交9万美元。"
+          "title": "Strait of Hormuz traffic returns to normal by December 31?",
+          "href": "https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31",
+          "note": "Yes 0.4%；24h成交 $168K"
         },
         {
           "rank": 8,
-          "title": "特斯拉2026年推3万美元Cybercab概率82%",
-          "href": "https://polymarket.com/event/will-tesla-sell-a-cybercab-for-30k-or-less-in-2026",
-          "note": "市场给82%概率押注特斯拉2026年以3万美元或更低价格销售Cybercab，24小时成交10.7万美元。"
+          "title": "Which company has best AI model end of 2026?",
+          "href": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
+          "note": "OpenAI 91%；Google 6.8%；Anthropic 1.2%；24h成交 $160K"
         },
         {
           "rank": 9,
-          "title": "俄乌2027年底前停火概率39%",
-          "href": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
-          "note": "俄乌2027年12月31日前停火概率39%，2027年6月底24%、3月底14%，24小时成交21.2万美元。"
+          "title": "Russia military action against EU country by...?",
+          "href": "https://polymarket.com/event/russia-military-action-against-eu-country-byptptpt",
+          "note": "December 31, 2027 38%；December 31, 2026 4.8%；24h成交 $149K"
         },
         {
           "rank": 10,
-          "title": "美伊停火持续至2026年底概率84%",
-          "href": "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-          "note": "美伊有效停火持续至2026年12月22日概率99%，至12月31日降至84%，24小时成交16.7万美元。"
+          "title": "Russia x Ukraine Ceasefire by...?",
+          "href": "https://polymarket.com/event/russia-x-ukraine-ceasefire-by",
+          "note": "December 31, 2027 37%；June 30, 2027 20%；March 31, 2027 14%；24h成交 $131K"
         }
       ]
     }
