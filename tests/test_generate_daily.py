@@ -896,5 +896,195 @@ class PreserveAndPatchTests(unittest.TestCase):
             )
 
 
+def _valid_item(rank: int, title: str, href: str, note: str = "note") -> dict:
+    return {"rank": rank, "title": title, "href": href, "note": note}
+
+
+def _valid_snapshot(columns: list[dict] | None = None) -> dict:
+    return {
+        "date": DATE,
+        "timezone": "Asia/Shanghai",
+        "updated_at": f"{DATE}T07:00:00+08:00",
+        "columns": columns
+        or [
+            _board_column(
+                "us_stocks",
+                "美股",
+                [_valid_item(1, "US headline", "https://example.com/us/story-0")],
+            ),
+            _board_column(
+                "a_shares",
+                "A 股",
+                [_valid_item(1, "CN headline", "https://example.com/cn/story-0")],
+            ),
+        ],
+        "footer": [{"name": "Reuters", "sub": "World / Markets", "href": "https://www.reuters.com/"}],
+    }
+
+
+class SnapshotValidationTests(unittest.TestCase):
+    def _cfg(self) -> dict:
+        return {
+            "columns": [
+                {"id": "us_stocks", "enabled": True, "label": "美股", "source_mode": "rss_api"},
+                {"id": "a_shares", "enabled": True, "label": "A 股", "source_mode": "rss_api"},
+            ]
+        }
+
+    def test_valid_http_url_allowlist(self):
+        self.assertTrue(generate_daily.valid_http_url("https://example.com/a"))
+        self.assertTrue(generate_daily.valid_http_url("http://example.com/a"))
+        self.assertFalse(generate_daily.valid_http_url("javascript:alert(1)"))
+        self.assertFalse(generate_daily.valid_http_url("data:text/html,hi"))
+        self.assertFalse(generate_daily.valid_http_url("vbscript:msgbox(1)"))
+        self.assertFalse(generate_daily.valid_http_url("//evil.example/x"))
+        self.assertFalse(generate_daily.valid_http_url("https://"))
+
+    def test_validate_snapshot_accepts_well_formed_payload(self):
+        generate_daily.validate_snapshot(_valid_snapshot(), self._cfg())
+
+    def test_validate_snapshot_rejects_invalid_protocol_missing_columns_empty_and_overlength(self):
+        cfg = self._cfg()
+        bad_href = _valid_snapshot()
+        bad_href["columns"][0]["items"][0]["href"] = "javascript:alert(1)"
+        with self.assertRaises(generate_daily.SnapshotValidationError):
+            generate_daily.validate_snapshot(bad_href, cfg)
+
+        missing = _valid_snapshot()
+        missing["columns"] = [missing["columns"][0]]
+        with self.assertRaises(generate_daily.SnapshotValidationError):
+            generate_daily.validate_snapshot(missing, cfg)
+
+        empty = _valid_snapshot()
+        for col in empty["columns"]:
+            col["items"] = []
+            col["status"] = "error"
+        with self.assertRaises(generate_daily.SnapshotValidationError):
+            generate_daily.validate_snapshot(empty, cfg)
+
+        long_title = _valid_snapshot()
+        long_title["columns"][0]["items"][0]["title"] = "T" * 201
+        with self.assertRaises(generate_daily.SnapshotValidationError):
+            generate_daily.validate_snapshot(long_title, cfg)
+
+        long_note = _valid_snapshot()
+        long_note["columns"][0]["items"][0]["note"] = "N" * 501
+        with self.assertRaises(generate_daily.SnapshotValidationError):
+            generate_daily.validate_snapshot(long_note, cfg)
+
+    def test_write_snapshot_refuses_to_overwrite_existing_latest_on_validation_failure(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            data_dir = tmpdir / "data"
+            data_dir.mkdir()
+            latest = data_dir / "latest.json"
+            dated = data_dir / f"{DATE}.json"
+            valid = _valid_snapshot()
+            latest.write_text(json.dumps(valid, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            dated.write_text(latest.read_text(encoding="utf-8"), encoding="utf-8")
+            before_latest = latest.read_bytes()
+            before_dated = dated.read_bytes()
+
+            bad = _valid_snapshot()
+            bad["columns"][0]["items"][0]["href"] = "javascript:alert(1)"
+            with self.assertRaises(generate_daily.SnapshotValidationError):
+                generate_daily.write_snapshot(data_dir, DATE, bad, self._cfg())
+            self.assertEqual(latest.read_bytes(), before_latest)
+            self.assertEqual(dated.read_bytes(), before_dated)
+
+            too_long = _valid_snapshot()
+            too_long["columns"][0]["items"][0]["title"] = "X" * 201
+            with self.assertRaises(generate_daily.SnapshotValidationError):
+                generate_daily.write_snapshot(data_dir, DATE, too_long, self._cfg())
+            self.assertEqual(latest.read_bytes(), before_latest)
+
+    def test_generate_empty_candidates_does_not_overwrite_latest(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            config_path, cand_path, data_dir = _write_fixture(tmpdir)
+            latest = data_dir / "latest.json"
+            dated = data_dir / f"{DATE}.json"
+            valid = _valid_snapshot()
+            latest.write_text(json.dumps(valid, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            dated.write_text(latest.read_text(encoding="utf-8"), encoding="utf-8")
+            before = latest.read_bytes()
+            cand_path.write_text(
+                json.dumps({"columns": [{"id": "us_stocks", "items": []}, {"id": "a_shares", "items": []}]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with EnvGuard(), mock.patch("sys.stdout", stdout), mock.patch("sys.stderr", stderr):
+                code = generate_daily.main(
+                    [
+                        "--config",
+                        str(config_path),
+                        "--candidates",
+                        str(cand_path),
+                        "--data-dir",
+                        str(data_dir),
+                        "--date",
+                        DATE,
+                    ]
+                )
+            self.assertNotEqual(code, 0)
+            self.assertIn("snapshot validation failed", stderr.getvalue())
+            self.assertEqual(latest.read_bytes(), before)
+            self.assertEqual(dated.read_bytes(), before)
+
+    def test_patch_column_rejects_overlength_title_without_overwriting_latest(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmpdir = Path(raw)
+            config_path, _cand, data_dir = _write_hybrid_fixture(tmpdir)
+            us_items = [_valid_item(1, "US keep 1", "https://example.com/us/keep-1", "us-1")]
+            cn_items = [_valid_item(1, "CN keep 1", "https://example.com/cn/keep-1", "cn-1")]
+            old_x = _x_ai_items(3, "oldx")
+            _write_snapshot(
+                data_dir / "latest.json",
+                [
+                    _board_column("us_stocks", "美股", us_items),
+                    _board_column("x_ai", "X · AI", old_x),
+                    _board_column("a_shares", "A 股", cn_items),
+                ],
+            )
+            _write_snapshot(
+                data_dir / f"{DATE}.json",
+                [
+                    _board_column("us_stocks", "美股", us_items),
+                    _board_column("x_ai", "X · AI", old_x),
+                    _board_column("a_shares", "A 股", cn_items),
+                ],
+            )
+            before = (data_dir / "latest.json").read_bytes()
+            patch_path = tmpdir / "bad_patch.json"
+            patch_path.write_text(
+                json.dumps(
+                    {"items": [{"title": "Z" * 201, "href": "https://x.com/nibble/status/1", "note": "n1"}]},
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with mock.patch("sys.stdout", stdout), mock.patch("sys.stderr", stderr):
+                code = generate_daily.main(
+                    [
+                        "--config",
+                        str(config_path),
+                        "--data-dir",
+                        str(data_dir),
+                        "--date",
+                        DATE,
+                        "--patch-column",
+                        "x_ai",
+                        "--patch-file",
+                        str(patch_path),
+                    ]
+                )
+            self.assertNotEqual(code, 0)
+            self.assertIn("snapshot validation failed", stderr.getvalue())
+            self.assertEqual((data_dir / "latest.json").read_bytes(), before)
+
+
 if __name__ == "__main__":
     unittest.main()
