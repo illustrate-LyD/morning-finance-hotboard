@@ -6,9 +6,11 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -37,6 +39,14 @@ EMPTY_SUB_ERROR = "本次抓取异常，稍后或次日 07:00 重试"
 # Single source of truth for per-column Top N (and fetcher limits): columns_config.json
 CONFIG_PATH = ROOT / "columns_config.json"
 DEFAULT_TOP_N = 10
+ALLOWED_URL_SCHEMES = frozenset({"http", "https"})
+# Meta CSP cannot enforce frame-ancestors; omit it so browsers stay console-clean.
+CSP_META = (
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+    "img-src 'self' data:; font-src 'self' data:; connect-src 'none'; "
+    "base-uri 'none'; form-action 'none'"
+)
+_SAFE_FRAGMENT_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 
 
 def load_columns_config() -> dict[str, dict[str, Any]]:
@@ -138,6 +148,37 @@ def normalize_columns(columns: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return merged + extras
 
 
+def safe_http_url(raw: Any) -> str | None:
+    """Return a stripped http(s) URL, or None if the value is not a safe link target."""
+    if raw is None:
+        return None
+    url = str(raw).strip()
+    if not url or any(ch.isspace() for ch in url):
+        return None
+    if url.startswith("//") or "\\" in url:
+        return None
+    try:
+        parts = urlsplit(url)
+    except Exception:
+        return None
+    scheme = (parts.scheme or "").lower()
+    if scheme not in ALLOWED_URL_SCHEMES:
+        return None
+    if not parts.netloc or parts.username is not None or parts.password is not None:
+        return None
+    host = parts.hostname or ""
+    if not host or host.startswith(".") or ".." in host:
+        return None
+    return url
+
+
+def safe_fragment_id(raw: Any) -> str:
+    cid = str(raw or "").strip()
+    if _SAFE_FRAGMENT_RE.fullmatch(cid):
+        return cid
+    return ""
+
+
 def load_data(date: str | None) -> dict[str, Any]:
     if date:
         path = DATA_DIR / f"{date}.json"
@@ -185,22 +226,27 @@ def render_items(col: dict[str, Any]) -> str:
     for it in sorted(items, key=lambda x: int(x.get("rank") or 0))[:top_n]:
         rank = int(it.get("rank") or 0)
         title = html.escape(str(it.get("title") or ""))
-        href = html.escape(str(it.get("href") or "#"), quote=True)
+        safe_href = safe_http_url(it.get("href"))
         note = html.escape(str(it.get("note") or ""))
         top_rank_cls = f" top rank-{rank}" if 1 <= rank <= 3 else ""
         row_top_cls = " is-top" if 1 <= rank <= 3 else ""
         note_html = f"<p>{note}</p>" if note else ""
-        parts.append(
-            f"""      <li>
-        <a class="row-link{row_top_cls}" href="{href}" target="_blank" rel="noopener noreferrer">
-          <span class="rank{top_rank_cls}">{rank}</span>
-          <div class="body">
-            <span class="item-title">{title}</span>
-            {note_html}
-          </div>
-        </a>
-      </li>"""
+        inner = (
+            f'<span class="rank{top_rank_cls}">{rank}</span>'
+            f'<div class="body">'
+            f'<span class="item-title">{title}</span>'
+            f"{note_html}"
+            f"</div>"
         )
+        if safe_href:
+            href = html.escape(safe_href, quote=True)
+            row = (
+                f'<a class="row-link{row_top_cls}" href="{href}" '
+                f'target="_blank" rel="noopener noreferrer">{inner}</a>'
+            )
+        else:
+            row = f'<div class="row-link{row_top_cls}">{inner}</div>'
+        parts.append(f"      <li>\n        {row}\n      </li>")
     parts.append("      </ol>")
     return "\n".join(parts)
 
@@ -208,7 +254,8 @@ def render_items(col: dict[str, Any]) -> str:
 def render_columns(columns: list[dict[str, Any]]) -> str:
     blocks: list[str] = []
     for col in columns:
-        cid = html.escape(str(col.get("id") or ""), quote=True)
+        raw_id = safe_fragment_id(col.get("id"))
+        cid = html.escape(raw_id, quote=True)
         title = html.escape(str(col.get("title") or col.get("id") or "—"))
         id_attr = f' id="{cid}"' if cid else ""
         body = render_items(col)
@@ -234,7 +281,7 @@ def render_columns(columns: list[dict[str, Any]]) -> str:
 def render_source_rail(columns: list[dict[str, Any]]) -> str:
     links: list[str] = []
     for col in columns:
-        cid = str(col.get("id") or "")
+        cid = safe_fragment_id(col.get("id"))
         if not cid:
             continue
         label = RAIL_LABELS.get(cid) or str(col.get("title") or cid)
@@ -259,13 +306,19 @@ def render_footer_links(footer: list[dict[str, Any]]) -> str:
     for link in footer:
         name = html.escape(str(link.get("name") or ""))
         sub = html.escape(str(link.get("sub") or ""))
-        href = html.escape(str(link.get("href") or "#"), quote=True)
-        parts.append(
-            f"""      <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">
-        <span class="ext-name">{name}</span>
-        <span class="ext-sub">{sub}</span>
-      </a>"""
+        inner = (
+            f'<span class="ext-name">{name}</span>'
+            f'<span class="ext-sub">{sub}</span>'
         )
+        safe_href = safe_http_url(link.get("href"))
+        if safe_href:
+            href = html.escape(safe_href, quote=True)
+            parts.append(
+                f'      <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">'
+                f"{inner}</a>"
+            )
+        else:
+            parts.append(f'      <div class="ext">{inner}</div>')
     return "\n".join(parts)
 
 
@@ -1504,29 +1557,51 @@ REORDER_JS = r"""(function () {
   }
 
   function renderList(focusId, focusDir) {
-    list.innerHTML = "";
+    while (list.firstChild) list.removeChild(list.firstChild);
     current.forEach(function (id, i) {
       var li = document.createElement("li");
       li.className = "reorder-item";
       li.setAttribute("draggable", "true");
       li.setAttribute("data-id", id);
       var t = titleOf(id);
-      var pending = cardById[id] && cardById[id].classList.contains("is-empty")
-        ? '<span class="reorder-pending">待更新</span>' : "";
-      li.innerHTML =
-        '<span class="reorder-handle" aria-hidden="true">⋮⋮</span>' +
-        '<span class="reorder-index"></span>' +
-        '<span class="reorder-title"></span>' + pending +
-        '<span class="reorder-moves">' +
-        '<button type="button" class="reorder-move" data-dir="-1">↑</button>' +
-        '<button type="button" class="reorder-move" data-dir="1">↓</button></span>';
-      li.querySelector(".reorder-index").textContent = String(i + 1);
-      li.querySelector(".reorder-title").textContent = t;
-      var up = li.querySelector('[data-dir="-1"]'), down = li.querySelector('[data-dir="1"]');
+      var handle = document.createElement("span");
+      handle.className = "reorder-handle";
+      handle.setAttribute("aria-hidden", "true");
+      handle.textContent = "⋮⋮";
+      var indexEl = document.createElement("span");
+      indexEl.className = "reorder-index";
+      indexEl.textContent = String(i + 1);
+      var titleEl = document.createElement("span");
+      titleEl.className = "reorder-title";
+      titleEl.textContent = t;
+      li.appendChild(handle);
+      li.appendChild(indexEl);
+      li.appendChild(titleEl);
+      if (cardById[id] && cardById[id].classList.contains("is-empty")) {
+        var pending = document.createElement("span");
+        pending.className = "reorder-pending";
+        pending.textContent = "待更新";
+        li.appendChild(pending);
+      }
+      var moves = document.createElement("span");
+      moves.className = "reorder-moves";
+      var up = document.createElement("button");
+      up.type = "button";
+      up.className = "reorder-move";
+      up.setAttribute("data-dir", "-1");
+      up.textContent = "↑";
+      var down = document.createElement("button");
+      down.type = "button";
+      down.className = "reorder-move";
+      down.setAttribute("data-dir", "1");
+      down.textContent = "↓";
       up.setAttribute("aria-label", "上移 " + t);
       down.setAttribute("aria-label", "下移 " + t);
       up.disabled = i === 0;
       down.disabled = i === current.length - 1;
+      moves.appendChild(up);
+      moves.appendChild(down);
+      li.appendChild(moves);
       list.appendChild(li);
     });
     if (focusId) {
@@ -1729,6 +1804,7 @@ def render_html(data: dict[str, Any]) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#070a12" />
 <meta name="color-scheme" content="dark" />
+<meta http-equiv="Content-Security-Policy" content="{CSP_META}" />
 <script>
 {THEME_FOUC_JS}
 </script>

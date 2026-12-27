@@ -45,6 +45,8 @@ DEFAULT_CANDIDATES = ROOT / "data" / "raw_candidates.json"
 DEFAULT_DATA_DIR = ROOT / "data"
 BJ = dt.timezone(dt.timedelta(hours=8))
 NOTE_MAX = 120
+TITLE_MAX = 200
+NOTE_PUBLISH_MAX = 500
 SOURCE_SOFT_CAP = 3
 TITLE_JACCARD = 0.72
 TOKEN_JACCARD = 0.80
@@ -128,6 +130,180 @@ def valid_https(u: str) -> bool:
     except Exception:
         return False
     return bool(p.netloc) and "." in p.netloc
+
+
+def valid_http_url(u: Any) -> bool:
+    """Allow only absolute http:// or https:// URLs with a host and no credentials."""
+    raw = str(u or "").strip()
+    if not raw or re.search(r"\s", raw) or raw.startswith("//") or "\\" in raw:
+        return False
+    try:
+        parts = urllib.parse.urlsplit(raw)
+    except Exception:
+        return False
+    scheme = (parts.scheme or "").lower()
+    if scheme not in ("http", "https"):
+        return False
+    if not parts.netloc or parts.username is not None or parts.password is not None:
+        return False
+    host = parts.hostname or ""
+    return bool(host) and "." in host
+
+
+class SnapshotValidationError(ValueError):
+    """Raised when a snapshot must not be written over existing published JSON."""
+
+
+def _enabled_column_cfgs(columns_cfg: Any) -> list[dict[str, Any]]:
+    if isinstance(columns_cfg, dict):
+        cols = columns_cfg.get("columns") or []
+    elif isinstance(columns_cfg, list):
+        cols = columns_cfg
+    else:
+        cols = []
+    out: list[dict[str, Any]] = []
+    for col in cols:
+        if not isinstance(col, dict) or not col.get("id"):
+            continue
+        if col.get("enabled", True) is False:
+            continue
+        out.append(col)
+    return out
+
+
+def validate_snapshot(snapshot: Any, columns_cfg: Any) -> None:
+    """Reject structurally unsafe snapshots before any published JSON is overwritten."""
+    if not isinstance(snapshot, dict):
+        raise SnapshotValidationError("snapshot must be an object")
+    for field in ("date", "updated_at", "timezone", "columns"):
+        value = snapshot.get(field)
+        if value is None or value == "":
+            raise SnapshotValidationError(f"missing required field: {field}")
+    try:
+        dt.date.fromisoformat(str(snapshot.get("date")))
+    except ValueError as exc:
+        raise SnapshotValidationError(f"invalid date: {snapshot.get('date')}") from exc
+    columns = snapshot.get("columns")
+    if not isinstance(columns, list) or not columns:
+        raise SnapshotValidationError("empty snapshot: columns must be a non-empty array")
+
+    enabled = _enabled_column_cfgs(columns_cfg)
+    enabled_ids = [str(c.get("id")) for c in enabled]
+    present: dict[str, dict[str, Any]] = {}
+    for col in columns:
+        if not isinstance(col, dict):
+            raise SnapshotValidationError("column entries must be objects")
+        cid = str(col.get("id") or "")
+        if not cid:
+            raise SnapshotValidationError("column missing id")
+        if cid in present:
+            raise SnapshotValidationError(f"duplicate column id: {cid}")
+        present[cid] = col
+    missing = [cid for cid in enabled_ids if cid not in present]
+    if missing:
+        raise SnapshotValidationError("missing enabled columns: " + ", ".join(missing))
+
+    rss_ids = [
+        str(c.get("id"))
+        for c in enabled
+        if str(c.get("source_mode") or "") != EXTERNAL_SOURCE_MODE
+    ]
+    rss_with_items = 0
+    any_items = 0
+    for cid, col in present.items():
+        items = col.get("items")
+        if items is None:
+            items = []
+        if not isinstance(items, list):
+            raise SnapshotValidationError(f"{cid}: items must be an array")
+        if items:
+            any_items += 1
+        if cid in rss_ids and items:
+            rss_with_items += 1
+        title = str(col.get("title") or "").strip()
+        if not title:
+            raise SnapshotValidationError(f"{cid}: column title is empty")
+        if len(title) > TITLE_MAX:
+            raise SnapshotValidationError(f"{cid}: column title exceeds {TITLE_MAX} characters")
+        seen_ranks: set[int] = set()
+        for idx, item in enumerate(items, start=1):
+            if not isinstance(item, dict):
+                raise SnapshotValidationError(f"{cid}: item {idx} must be an object")
+            try:
+                rank = int(item.get("rank"))
+            except (TypeError, ValueError) as exc:
+                raise SnapshotValidationError(f"{cid}: item {idx} has invalid rank") from exc
+            if rank < 1 or rank in seen_ranks:
+                raise SnapshotValidationError(f"{cid}: item {idx} has invalid rank {rank}")
+            seen_ranks.add(rank)
+            item_title = str(item.get("title") or "").strip()
+            if not item_title:
+                raise SnapshotValidationError(f"{cid}: item {idx} title is empty")
+            if len(item_title) > TITLE_MAX:
+                raise SnapshotValidationError(
+                    f"{cid}: item {idx} title exceeds {TITLE_MAX} characters"
+                )
+            href = str(item.get("href") or "").strip()
+            if not valid_http_url(href):
+                raise SnapshotValidationError(
+                    f"{cid}: item {idx} href is not a valid http:// or https:// URL"
+                )
+            note = str(item.get("note") or "")
+            if len(note) > NOTE_PUBLISH_MAX:
+                raise SnapshotValidationError(
+                    f"{cid}: item {idx} note exceeds {NOTE_PUBLISH_MAX} characters"
+                )
+
+    if not any_items:
+        raise SnapshotValidationError("empty snapshot: no column contains items")
+    if rss_ids and rss_with_items == 0:
+        raise SnapshotValidationError("empty snapshot: all RSS/API columns are empty")
+
+    footer = snapshot.get("footer")
+    if footer is None:
+        return
+    if not isinstance(footer, list):
+        raise SnapshotValidationError("footer must be an array")
+    for idx, link in enumerate(footer, start=1):
+        if not isinstance(link, dict):
+            raise SnapshotValidationError(f"footer link {idx} must be an object")
+        href = str(link.get("href") or "").strip()
+        if href and not valid_http_url(href):
+            raise SnapshotValidationError(
+                f"footer link {idx} href is not a valid http:// or https:// URL"
+            )
+
+
+def assert_rss_hrefs_from_candidates(
+    columns_out: list[dict[str, Any]],
+    candidates_by_id: dict[str, dict[str, Any]],
+    enabled_cols: list[dict[str, Any]],
+) -> None:
+    """Ensure RSS/API hrefs were backfilled from original candidates, never model-invented."""
+    enabled_by_id = {str(c.get("id")): c for c in enabled_cols}
+    for col in columns_out:
+        cid = str(col.get("id") or "")
+        cfg = enabled_by_id.get(cid) or {}
+        if str(cfg.get("source_mode") or "") == EXTERNAL_SOURCE_MODE:
+            continue
+        allowed: set[str] = set()
+        src_col = candidates_by_id.get(cid) or {}
+        for raw in src_col.get("items") or []:
+            if not isinstance(raw, dict):
+                continue
+            href = norm_url(str(raw.get("url") or raw.get("href") or ""))
+            if valid_https(href):
+                allowed.add(href)
+        for item in col.get("items") or []:
+            href = str((item or {}).get("href") or "")
+            if href not in allowed:
+                raise SnapshotValidationError(
+                    f"{cid}: href was not backfilled from original candidates: {href}"
+                )
+            if not valid_http_url(href):
+                raise SnapshotValidationError(
+                    f"{cid}: href failed http/https protocol validation: {href}"
+                )
 
 
 def title_norm(t: str) -> str:
@@ -1030,6 +1206,8 @@ def normalize_board_items(
             href = norm_url(href)
         if not title or not valid_https(href):
             continue
+        if not valid_http_url(href):
+            continue
         note = clean_text(raw.get("note") or raw.get("snippet") or "")
         out.append({"rank": len(out) + 1, "title": title, "href": href, "note": note})
         if len(out) >= top_n:
@@ -1104,7 +1282,14 @@ def invoke_build(data_dir: Path, date: str) -> None:
     subprocess.check_call(cmd, cwd=str(ROOT))
 
 
-def write_snapshot(data_dir: Path, date: str, payload: dict[str, Any]) -> tuple[Path, Path]:
+def write_snapshot(
+    data_dir: Path,
+    date: str,
+    payload: dict[str, Any],
+    columns_cfg: dict[str, Any] | None = None,
+) -> tuple[Path, Path]:
+    if columns_cfg is not None:
+        validate_snapshot(payload, columns_cfg)
     dated = data_dir / f"{date}.json"
     latest = data_dir / "latest.json"
     atomic_write_json(dated, payload)
@@ -1200,7 +1385,11 @@ def patch_column_main(args: argparse.Namespace, cfg: dict[str, Any], date: str) 
         "columns": columns_out,
         "footer": footer,
     }
-    dated, latest = write_snapshot(data_dir, date, payload)
+    try:
+        dated, latest = write_snapshot(data_dir, date, payload, cfg)
+    except SnapshotValidationError as exc:
+        print(f"snapshot validation failed: {exc}", file=sys.stderr)
+        return 1
     print(
         f"patched {col_id} in {dated} and {latest} "
         f"({dated.stat().st_size} bytes) date={date} items={len(items)} status={patched['status']}"
@@ -1368,7 +1557,12 @@ def main(argv: list[str] | None = None) -> int:
         "footer": existing_footer(data_dir),
     }
 
-    dated, latest = write_snapshot(data_dir, date, payload)
+    try:
+        assert_rss_hrefs_from_candidates(columns_out, by_id, enabled_cols)
+        dated, latest = write_snapshot(data_dir, date, payload, cfg)
+    except SnapshotValidationError as exc:
+        print(f"snapshot validation failed: {exc}", file=sys.stderr)
+        return 1
 
     print(f"wrote {dated} and {latest} ({dated.stat().st_size} bytes) date={date}")
     for col, stat in zip(columns_out, stats):
