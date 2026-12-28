@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-28T10:22:05+08:00",
+  "updated_at": "2026-12-29T07:18:25+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -278,63 +278,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "Google AI Studio 将支持从外部编程 Agent 免费一键部署",
-          "href": "https://x.com/OfficialLoganK/status/2137237622418530322",
-          "note": "Logan Kilpatrick 透露即将支持从 Antigravity、Codex、Claude Code 等编程 Agent 免费部署应用，目前已开启早期测试。"
+          "title": "OpenAI Codex Cloud 上线手机端直接开发并实时预览 iOS 应用",
+          "href": "https://x.com/OpenAIDevs/status/2137619257206976604",
+          "note": "Codex Cloud 支持手机或桌面免 Xcode 生成并实时交互预览 iOS 应用，上线即获近 1.5 万赞。"
         },
         {
           "rank": 2,
-          "title": "马斯克宣布 Grok Bot 现已打通 Grok Build 云端编程能力",
-          "href": "https://x.com/elonmusk/status/2137246492700094800",
-          "note": "Elon Musk 发文确认 Grok Bot 可直接调用 Grok Build，推动对话助手与端到端云端开发代理深度联动，获超 6000 赞。"
+          "title": "马斯克呼吁将 Grok Bot 当作高阶员工处理最难任务",
+          "href": "https://x.com/elonmusk/status/2137416651914317937",
+          "note": "Elon Musk 称应把最难任务交给 Grok Bot，视作高阶员工而非普通聊天机器人，阅读超千万。"
         },
         {
           "rank": 3,
-          "title": "OpenAI 总裁 Greg Brockman 分享 BSD 猜想完整证明进展",
-          "href": "https://x.com/gdb/status/2137109245749575957",
-          "note": "Greg Brockman 晒出 Birch–Swinnerton-Dyer 猜想完整证明及相关理论拓展链接，引发社区对 AI 数学推理热议。"
+          "title": "Google Cloud 预计下季超越 Azure，AI 驱动三大云年增速达 60%",
+          "href": "https://x.com/deedydas/status/2137359308333756543",
+          "note": "三大云商年化收入预计从 5000 亿增至明年 8000 亿美元，Google Cloud 有望明年底登顶。"
         },
         {
           "rank": 4,
-          "title": "2026 年全球开源权重 LLM 发布数达 102 个创纪录",
-          "href": "https://x.com/rasbt/status/2137203059608416596",
-          "note": "AI 研究者 Sebastian Raschka 盘点 2026 全年共有 102 款开源权重模型发布，开源大模型生态迭代持续提速。"
+          "title": "开源大模型注意力架构盘点：GQA 仍为主流，MLA 与混合循环崛起",
+          "href": "https://x.com/rasbt/status/2137562319932498005",
+          "note": "Sebastian Raschka 总结开源模型趋势：GQA 仍是默认方案，前沿大模型正转向 MLA 与循环混合。"
         },
         {
           "rank": 5,
-          "title": "多 Agent 集群 24 小时扫描数十年卫星影像发现隐秘城市兴衰",
-          "href": "https://x.com/deedydas/status/2137077449053676030",
-          "note": "Deedy 释放多 Agent 集群连续 24 小时分析历史卫星图，自动挖掘出非洲矿业村落等互联网几乎无记录的城市变迁。"
+          "title": "FT：OpenAI 预计 2027 年广告收入将全额覆盖免费用户算力成本",
+          "href": "https://x.com/testingcatalog/status/2137547265153569203",
+          "note": "ChatGPT 广告上线半年年化收入破 10 亿美元并覆盖 89 国，2027 年预期达 110 亿美元以铺路 IPO。"
         },
         {
           "rank": 6,
-          "title": "李开复呼吁企业保护专有数据，基于开源模型构建自有闭环",
-          "href": "https://x.com/rohanpaul_ai/status/2137005548390449588",
-          "note": "零一万物创始人称头部模型趋同、专有数据才是护城河，建议远离闭源应用栈并用开源模型跑通递归自改进。"
+          "title": "学者用 AI 核查 32 张 Gartner 炒作周期图：未见完整周期规律",
+          "href": "https://x.com/emollick/status/2137568257704165653",
+          "note": "Ethan Mollick 用 Astra 核查 1061 个点位并比对招聘数据，发现 AI 炒作曲线缺乏实证规律。"
         },
         {
           "rank": 7,
-          "title": "Grok 4.8 内部基准曝光：1.8T 循环架构候选版得分大涨",
-          "href": "https://x.com/testingcatalog/status/2137096617652019669",
-          "note": "爆料显示其 1.8T 候选版在 Artificial Analysis v5.1.1 达 56.8 分（第 6），较 Grok 4.7 跃升 22.4 分并领先 Opus 5.5。"
+          "title": "月之暗面 Kimi K3.2 Flash 上线 API：百万上下文且支持原生视频",
+          "href": "https://x.com/testingcatalog/status/2137599319574216724",
+          "note": "输入定价 0.30 美元/百万 Token，在 APEX-Agents 等多项 Agent 基准上领先同级竞品。"
         },
         {
           "rank": 8,
-          "title": "Yann LeCun 警示美国拟议法案或重罚下载中国开源 AI 模型",
-          "href": "https://x.com/rohanpaul_ai/status/2136997996319703265",
-          "note": "LeCun 指出美国国会拟议法案对下载中国开源模型或开源分发追责重罚，恐将摧毁中美之外的开源生态与 AI 主权。"
+          "title": "Perplexity 推出官方学院，免费开放 Agent 自动化与技能教程",
+          "href": "https://x.com/perplexity_ai/status/2137616924444078101",
+          "note": "Perplexity Academy 面向 Perplexity Computer 提供免费视频与文档，涵盖协作体搭建与工具联动。"
         },
         {
           "rank": 9,
-          "title": "DeepMind 为 Gemini Carbon 与 Neon 上线密码分析安全护栏",
-          "href": "https://x.com/testingcatalog/status/2137206228300300321",
-          "note": "Google DeepMind 同步更新禁止使用政策，拦截利用 Gemini 破解主流加密方案或削弱密码学安全假设的尝试。"
+          "title": "联邦法官令 OpenAI 与 io Products 在 1 月 4 日前向苹果交出文件",
+          "href": "https://x.com/testingcatalog/status/2137656344710631616",
+          "note": "围绕前高管 Tang Tan 商业机密案，法院要求按 15 项核心代号检索并提交相关硬件资料，驳回苹果宽泛诉求。"
         },
         {
           "rank": 10,
-          "title": "Perplexity 多模型编程套件上线 9 天消耗突破 2 万亿 Token",
-          "href": "https://x.com/AravSrinivas/status/2137038547534401676",
-          "note": "CEO Aravind Srinivas 公布其 Mac/Windows 与 CLI 多 Agent 编程套件 9 天破 2 万亿 Token，近一日独占 1 万亿。"
+          "title": "Anthropic Opus 5.6 广泛拦截 AI 训练相关任务，引发安全研究者退订",
+          "href": "https://x.com/theinformation/status/2137598232507175120",
+          "note": "The Information 报道新模型过度拒答模型训练工作，令长期支持的安全研究者不满并转向竞品。"
         }
       ]
     },
