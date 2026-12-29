@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-29T12:24:36+08:00",
+  "updated_at": "2026-12-30T07:16:12+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -278,63 +278,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "OpenAI Codex Cloud 上线手机端直接开发并实时预览 iOS 应用",
-          "href": "https://x.com/OpenAIDevs/status/2137619257206976604",
-          "note": "Codex Cloud 支持手机或桌面免 Xcode 生成并实时交互预览 iOS 应用，上线即获近 1.5 万赞。"
+          "title": "Addy Osmani 就 Claude 应用设备指纹检测公开致歉",
+          "href": "https://x.com/addyosmani/status/2137782466043654191",
+          "note": "他承认检测范围过宽且沟通不足，称测试已关闭，并把重建信任列为新年首要任务。"
         },
         {
           "rank": 2,
-          "title": "马斯克呼吁将 Grok Bot 当作高阶员工处理最难任务",
-          "href": "https://x.com/elonmusk/status/2137416651914317937",
-          "note": "Elon Musk 称应把最难任务交给 Grok Bot，视作高阶员工而非普通聊天机器人，阅读超千万。"
+          "title": "Google 确认黑客圣诞期间窃取 Gemini 4 两款模型代码",
+          "href": "https://x.com/kimmonismus/status/2137935337619902566",
+          "note": "攻击者借员工凭证进入隔离测试环境，取走两款 Gemini 4 代码，权重是否失窃未确认。"
         },
         {
           "rank": 3,
-          "title": "Google Cloud 预计下季超越 Azure，AI 驱动三大云年增速达 60%",
-          "href": "https://x.com/deedydas/status/2137359308333756543",
-          "note": "三大云商年化收入预计从 5000 亿增至明年 8000 亿美元，Google Cloud 有望明年底登顶。"
+          "title": "OpenAI 用 Codex 与 GPT-6.3 Astra 为虚拟世界生成音景",
+          "href": "https://x.com/OpenAIDevs/status/2137989116163707147",
+          "note": "官方演示用声音生成和 GPT-6.3 Astra，为泳池、空间站和滑翔翼游戏搭建音景。"
         },
         {
           "rank": 4,
-          "title": "开源大模型注意力架构盘点：GQA 仍为主流，MLA 与混合循环崛起",
-          "href": "https://x.com/rasbt/status/2137562319932498005",
-          "note": "Sebastian Raschka 总结开源模型趋势：GQA 仍是默认方案，前沿大模型正转向 MLA 与循环混合。"
+          "title": "匿名账号上传 Langlands 互反律等 Lean 证明，疑与 Claude 有关",
+          "href": "https://x.com/AndrewCurran_/status/2137961740851900485",
+          "note": "匿名账号放出多项重大猜想的 Lean 证明，外界猜测来自 Alpöge 与 Claude。"
         },
         {
           "rank": 5,
-          "title": "FT：OpenAI 预计 2027 年广告收入将全额覆盖免费用户算力成本",
-          "href": "https://x.com/testingcatalog/status/2137547265153569203",
-          "note": "ChatGPT 广告上线半年年化收入破 10 亿美元并覆盖 89 国，2027 年预期达 110 亿美元以铺路 IPO。"
+          "title": "DeepSeek 疑似准备发布新模型",
+          "href": "https://x.com/AndrewCurran_/status/2137947761891045734",
+          "note": "Andrew Curran 称 DeepSeek 似乎正准备推出新模型，尚无官方发布。"
         },
         {
           "rank": 6,
-          "title": "学者用 AI 核查 32 张 Gartner 炒作周期图：未见完整周期规律",
-          "href": "https://x.com/emollick/status/2137568257704165653",
-          "note": "Ethan Mollick 用 Astra 核查 1061 个点位并比对招聘数据，发现 AI 炒作曲线缺乏实证规律。"
+          "title": "Perplexity CEO：用量已需按千万亿 Token 计量",
+          "href": "https://x.com/AravSrinivas/status/2137809436303622604",
+          "note": "Aravind Srinivas 称如今要以千万亿而非万亿来衡量 Token 用量。"
         },
         {
           "rank": 7,
-          "title": "月之暗面 Kimi K3.2 Flash 上线 API：百万上下文且支持原生视频",
-          "href": "https://x.com/testingcatalog/status/2137599319574216724",
-          "note": "输入定价 0.30 美元/百万 Token，在 APEX-Agents 等多项 Agent 基准上领先同级竞品。"
+          "title": "Bindu Reddy：Google Neon 复杂数据分析几乎一次完成",
+          "href": "https://x.com/bindureddy/status/2137969801016557762",
+          "note": "她称用 Opus 与 Fable 折腾近 50 轮未果，改用 Neon 后一次做完。"
         },
         {
           "rank": 8,
-          "title": "Perplexity 推出官方学院，免费开放 Agent 自动化与技能教程",
-          "href": "https://x.com/perplexity_ai/status/2137616924444078101",
-          "note": "Perplexity Academy 面向 Perplexity Computer 提供免费视频与文档，涵盖协作体搭建与工具联动。"
+          "title": "Ethan Mollick 让 Opus 5.6 用代码生成大猩猩抛车入太空短片",
+          "href": "https://x.com/emollick/status/2137931410090385566",
+          "note": "他重提近四年前问 GPT-4 的问题，这次 Opus 5.6 完全用代码生成了短片。"
         },
         {
           "rank": 9,
-          "title": "联邦法官令 OpenAI 与 io Products 在 1 月 4 日前向苹果交出文件",
-          "href": "https://x.com/testingcatalog/status/2137656344710631616",
-          "note": "围绕前高管 Tang Tan 商业机密案，法院要求按 15 项核心代号检索并提交相关硬件资料，驳回苹果宽泛诉求。"
+          "title": "Meta 超级智能负责人称 AI 将取代所有人类劳动者",
+          "href": "https://x.com/kimmonismus/status/2138036812509589616",
+          "note": "据纽约时报，Alexandr Wang 称 AI 将取代全部人类工作，需要新的经济安排。"
         },
         {
           "rank": 10,
-          "title": "Anthropic Opus 5.6 广泛拦截 AI 训练相关任务，引发安全研究者退订",
-          "href": "https://x.com/theinformation/status/2137598232507175120",
-          "note": "The Information 报道新模型过度拒答模型训练工作，令长期支持的安全研究者不满并转向竞品。"
+          "title": "MiniMax M4 在 GB300 上实现高并发推理吞吐",
+          "href": "https://x.com/MiniMax__AI/status/2137724823216517544",
+          "note": "官方称单会话约每秒 900 Token，960 并发时每用户仍超每秒 130 Token。"
         }
       ]
     },
