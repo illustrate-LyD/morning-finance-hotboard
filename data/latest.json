@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-30T10:59:13+08:00",
+  "updated_at": "2026-12-31T07:22:32+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -278,63 +278,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "Addy Osmani 就 Claude 应用设备指纹检测公开致歉",
-          "href": "https://x.com/addyosmani/status/2137782466043654191",
-          "note": "他承认检测范围过宽且沟通不足，称测试已关闭，并把重建信任列为新年首要任务。"
+          "title": "阿里通义发布图像生成与编辑模型 Qwen-Image-3.5",
+          "href": "https://x.com/Alibaba_Qwen/status/2138184689110405281",
+          "note": "官方称支持文生图、图生图和多轮编辑，可经百轮修改仍保持像素级一致，并原生输出透明图。"
         },
         {
           "rank": 2,
-          "title": "Google 确认黑客圣诞期间窃取 Gemini 4 两款模型代码",
-          "href": "https://x.com/kimmonismus/status/2137935337619902566",
-          "note": "攻击者借员工凭证进入隔离测试环境，取走两款 Gemini 4 代码，权重是否失窃未确认。"
+          "title": "Kimi 推出生命科学插件，覆盖 20 项科研技能",
+          "href": "https://x.com/Kimi_Moonshot/status/2138113841242529881",
+          "note": "月之暗面在 Kimi Work 上线生命科学插件，含 20 项科学技能并接入十余个数据库。"
         },
         {
           "rank": 3,
-          "title": "OpenAI 用 Codex 与 GPT-6.3 Astra 为虚拟世界生成音景",
-          "href": "https://x.com/OpenAIDevs/status/2137989116163707147",
-          "note": "官方演示用声音生成和 GPT-6.3 Astra，为泳池、空间站和滑翔翼游戏搭建音景。"
+          "title": "据报 Anthropic 上月切断 SpaceX 与 Tesla 的 Claude 访问",
+          "href": "https://x.com/kimmonismus/status/2138305950477881835",
+          "note": "援引纽约时报：SpaceX 一年多来秘密用 Claude 训练 Grok，并多次绕过限制。"
         },
         {
           "rank": 4,
-          "title": "匿名账号上传 Langlands 互反律等 Lean 证明，疑与 Claude 有关",
-          "href": "https://x.com/AndrewCurran_/status/2137961740851900485",
-          "note": "匿名账号放出多项重大猜想的 Lean 证明，外界猜测来自 Alpöge 与 Claude。"
+          "title": "Logan Kilpatrick：容易把行业顺风误当成个人天才",
+          "href": "https://x.com/OfficialLoganK/status/2138359792116875559",
+          "note": "他提醒，当下做 AI 很容易把宏观行业红利误认成自己的能力。"
         },
         {
           "rank": 5,
-          "title": "DeepSeek 疑似准备发布新模型",
-          "href": "https://x.com/AndrewCurran_/status/2137947761891045734",
-          "note": "Andrew Curran 称 DeepSeek 似乎正准备推出新模型，尚无官方发布。"
+          "title": "Google 仍未说明 Gemini 模型权重是否被盗",
+          "href": "https://x.com/kimmonismus/status/2138280756510117986",
+          "note": "评论者追问谷歌为何不公布权重是否失窃，并表示自己倾向于认为已经泄露。"
         },
         {
           "rank": 6,
-          "title": "Perplexity CEO：用量已需按千万亿 Token 计量",
-          "href": "https://x.com/AravSrinivas/status/2137809436303622604",
-          "note": "Aravind Srinivas 称如今要以千万亿而非万亿来衡量 Token 用量。"
+          "title": "实测多款常驻智能体后，认为 GrokBot 更适合多任务分工",
+          "href": "https://x.com/kimmonismus/status/2138364062819918143",
+          "note": "作者对比多款常驻智能体，称可分设多个 GrokBot，各自承担不同任务。"
         },
         {
           "rank": 7,
-          "title": "Bindu Reddy：Google Neon 复杂数据分析几乎一次完成",
-          "href": "https://x.com/bindureddy/status/2137969801016557762",
-          "note": "她称用 Opus 与 Fable 折腾近 50 轮未果，改用 Neon 后一次做完。"
+          "title": "Andrew Curran：三大实验室已做到较充分的自主科研",
+          "href": "https://x.com/AndrewCurran_/status/2138372261656830429",
+          "note": "他称模型已能选择研究什么以及如何研究，实验室手头积压了数千个已解决问题。"
         },
         {
           "rank": 8,
-          "title": "Ethan Mollick 让 Opus 5.6 用代码生成大猩猩抛车入太空短片",
-          "href": "https://x.com/emollick/status/2137931410090385566",
-          "note": "他重提近四年前问 GPT-4 的问题，这次 Opus 5.6 完全用代码生成了短片。"
+          "title": "路透：Anthropic 也发现并挫败了类似的系统入侵企图",
+          "href": "https://x.com/AndrewCurran_/status/2138347726614269997",
+          "note": "谷歌称已看到多起窃取或蒸馏模型代码的尝试，路透补充 Anthropic 也挡住了同类攻击。"
         },
         {
           "rank": 9,
-          "title": "Meta 超级智能负责人称 AI 将取代所有人类劳动者",
-          "href": "https://x.com/kimmonismus/status/2138036812509589616",
-          "note": "据纽约时报，Alexandr Wang 称 AI 将取代全部人类工作，需要新的经济安排。"
+          "title": "OpenAI 或有朝一日自建芯片工厂",
+          "href": "https://x.com/AndrewCurran_/status/2138316265865552155",
+          "note": "援引 Semafor 采访，OpenAI 未来可能建设自己的芯片晶圆厂。"
         },
         {
           "rank": 10,
-          "title": "MiniMax M4 在 GB300 上实现高并发推理吞吐",
-          "href": "https://x.com/MiniMax__AI/status/2137724823216517544",
-          "note": "官方称单会话约每秒 900 Token，960 并发时每用户仍超每秒 130 Token。"
+          "title": "Kimi K3.2 Flash 据透露为 335B 参数，即将推出",
+          "href": "https://x.com/kimmonismus/status/2138383005869654109",
+          "note": "评论者转发称 Kimi K3.2 Flash 参数规模为 335B，该型号尚未正式发布。"
         }
       ]
     },
