@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-31T11:03:04+08:00",
+  "updated_at": "2027-01-01T07:18:48+08:00",
   "columns": [
     {
       "id": "us_stocks",
@@ -278,63 +278,63 @@
       "items": [
         {
           "rank": 1,
-          "title": "阿里通义发布图像生成与编辑模型 Qwen-Image-3.5",
-          "href": "https://x.com/Alibaba_Qwen/status/2138184689110405281",
-          "note": "官方称支持文生图、图生图和多轮编辑，可经百轮修改仍保持像素级一致，并原生输出透明图。"
+          "title": "马斯克宣布 Grok 5 开启内测，部分工程基准超越公开前沿模型",
+          "href": "https://x.com/elonmusk/status/2138440381725319215",
+          "note": "马斯克称新模型在特斯拉与 SpaceX 真实工程基准上超越现有公开模型，已向部分用户开放 Beta 测试。"
         },
         {
           "rank": 2,
-          "title": "Kimi 推出生命科学插件，覆盖 20 项科研技能",
-          "href": "https://x.com/Kimi_Moonshot/status/2138113841242529881",
-          "note": "月之暗面在 Kimi Work 上线生命科学插件，含 20 项科学技能并接入十余个数据库。"
+          "title": "River AI 开源 2.66T 参数基础模型 River-1-Base",
+          "href": "https://x.com/river_ai_inc/status/2138699333369495631",
+          "note": "激活参数 52.8B、支持 100 万上下文，从零预训练完成，官方称超越其测试的所有开源模型。"
         },
         {
           "rank": 3,
-          "title": "据报 Anthropic 上月切断 SpaceX 与 Tesla 的 Claude 访问",
-          "href": "https://x.com/kimmonismus/status/2138305950477881835",
-          "note": "援引纽约时报：SpaceX 一年多来秘密用 Claude 训练 Grok，并多次绕过限制。"
+          "title": "阿里通义发布 Qwen-Audio-4 语音模型系列",
+          "href": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
+          "note": "包含 Live 全双工实时语音、153 语种 ASR 与 138 语种可控 TTS 三款专用模型，现已上线。"
         },
         {
           "rank": 4,
-          "title": "Logan Kilpatrick：容易把行业顺风误当成个人天才",
-          "href": "https://x.com/OfficialLoganK/status/2138359792116875559",
-          "note": "他提醒，当下做 AI 很容易把宏观行业红利误认成自己的能力。"
+          "title": "Artificial Analysis 实测：Grok 5 综合指数达 60 分",
+          "href": "https://x.com/ArtificialAnlys/status/2138740972381184323",
+          "note": "较 Grok 4.7 暴涨 25 分，追平 Gemini 4 Neon，仅次于 Anthropic 与 OpenAI 旗舰模型。"
         },
         {
           "rank": 5,
-          "title": "Google 仍未说明 Gemini 模型权重是否被盗",
-          "href": "https://x.com/kimmonismus/status/2138280756510117986",
-          "note": "评论者追问谷歌为何不公布权重是否失窃，并表示自己倾向于认为已经泄露。"
+          "title": "特斯拉展示 Optimus Gen 3 全自主作业实拍",
+          "href": "https://x.com/elonmusk/status/2138723985147982294",
+          "note": "马斯克强调演示并非摆拍，Optimus 已可全天自主执行多项任务，展示新一代人形机器人进展。"
         },
         {
           "rank": 6,
-          "title": "实测多款常驻智能体后，认为 GrokBot 更适合多任务分工",
-          "href": "https://x.com/kimmonismus/status/2138364062819918143",
-          "note": "作者对比多款常驻智能体，称可分设多个 GrokBot，各自承担不同任务。"
+          "title": "OpenAI 确认 Codex 桌面端曾误传本地 Git 改动",
+          "href": "https://x.com/kimmonismus/status/2138708396538835365",
+          "note": "官方证实自 6 月起存在漏洞，关闭统计后仍会上传本地代码 diff，目前已完成修复。"
         },
         {
           "rank": 7,
-          "title": "Andrew Curran：三大实验室已做到较充分的自主科研",
-          "href": "https://x.com/AndrewCurran_/status/2138372261656830429",
-          "note": "他称模型已能选择研究什么以及如何研究，实验室手头积压了数千个已解决问题。"
+          "title": "微软纳德拉宣布 MAI Cyber 2 Flash 上线 MDASH",
+          "href": "https://x.com/satyanadella/status/2138738489374245137",
+          "note": "微软持续向网络安全防御团队提供高性价比专用模型与系统，强化 2027 年安全防护能力。"
         },
         {
           "rank": 8,
-          "title": "路透：Anthropic 也发现并挫败了类似的系统入侵企图",
-          "href": "https://x.com/AndrewCurran_/status/2138347726614269997",
-          "note": "谷歌称已看到多起窃取或蒸馏模型代码的尝试，路透补充 Anthropic 也挡住了同类攻击。"
+          "title": "OpenAI 年末再发 55 篇数学论文，涉爱因斯坦方程",
+          "href": "https://x.com/kimmonismus/status/2138772048495391073",
+          "note": "OpenAI 批量更新数学研究成果，其中一篇探讨广义相对论方程在黑洞奇点附近的预测边界。"
         },
         {
           "rank": 9,
-          "title": "OpenAI 或有朝一日自建芯片工厂",
-          "href": "https://x.com/AndrewCurran_/status/2138316265865552155",
-          "note": "援引 Semafor 采访，OpenAI 未来可能建设自己的芯片晶圆厂。"
+          "title": "FCC 批准 Starcloud 部署最多 8.8 万颗轨道算力中心",
+          "href": "https://x.com/AndrewCurran_/status/2138693169424527402",
+          "note": "继 SpaceX 后成为第二家获批企业，FCC 并称将加速审批蓝色起源等其他太空算力方案。"
         },
         {
           "rank": 10,
-          "title": "Kimi K3.2 Flash 据透露为 335B 参数，即将推出",
-          "href": "https://x.com/kimmonismus/status/2138383005869654109",
-          "note": "评论者转发称 Kimi K3.2 Flash 参数规模为 335B，该型号尚未正式发布。"
+          "title": "弗吉尼亚州宣布网络紧急状态，引关注 AI 算力限流提案",
+          "href": "https://x.com/AndrewCurran_/status/2138726429466771456",
+          "note": "州长因网络攻击升级发布紧急声明，外界关注其 AI 提案或赋予州政府限制当地数据中心算力权限。"
         }
       ]
     },
